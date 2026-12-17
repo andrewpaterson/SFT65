@@ -6,7 +6,7 @@
 
 #define SFT_PADS_CLOCK		256			//CPU clocks to a bit, at either speed.
 #define SFT_PADS_BITS		16
-#define SFT_PADS_LAST_BITS	0xF000		//The four bits after the buttons, as SNES_* are: 1s (EmulatorPlan.txt Q6).
+#define SFT_PADS_LAST_BITS	0xF000		//The four bits after the buttons, as SNES_* are: 1s, which is a guess.
 
 
 //The board's two SNES pads.  The board reads the one chosen by itself, over and over, a bit every SFT_PADS_CLOCK of the

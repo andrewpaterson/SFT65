@@ -41,14 +41,21 @@ class CSFTVideo : public CEmulatorScreen
 {
 protected:
 	uint8*	mpuiMemory;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8	muiPage;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool	mbFast;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool	mbTimerInterrupt;
 
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint64	muiFrameStart;			//The cycle of the frame being drawn's first line.
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	int		miRow;					//The next row to read.
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint64	muiTimerDue;
 
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8*	mpuiDrawing;			//The rows read of the frame being drawn.
 	uint8*	mpuiShown;				//The last whole frame, under mcFrameMutex with muiFrames.
 	uint64	muiFrames;

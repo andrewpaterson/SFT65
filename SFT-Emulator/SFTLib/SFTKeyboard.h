@@ -5,7 +5,7 @@
 #include "BaseLib/QueueTemplate.h"
 
 
-//EmulatorPlan.txt Q1 to Q3: guesses, until Andre answers.
+//Guesses: the microcontroller sends ASCII and the modifiers, but not how it tells the two apart.
 #define SFT_KEYBOARD_NONE			0x00		//What is read when no key is waiting.
 #define SFT_KEYBOARD_MODIFIERS		0x80		//With the modifiers held: sent when they change.
 #define SFT_KEYBOARD_SHIFT			0x01
@@ -43,10 +43,15 @@ protected:
 	CMutex							mcEventsMutex;
 	CQueueTemplate<SSFTKeyEvent>	mcEvents;			//Under it.
 
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	CQueueTemplate<uint8>			mcBytes;			//The rest is the board's thread's.
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8							muiModifiers;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool							mbCapsLock;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	const SSFTKey*					mpsHeld;			//The key that repeats: the last to go down.  NULL for none.
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint64							muiRepeat;			//When it next does.
 
 public:

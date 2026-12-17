@@ -64,6 +64,7 @@ void CSFTDebugTarget::SetProfilers(CDebugProfilers* pcProfilers)
 //
 //
 //////////////////////////////////////////////////////////////////////////
+//noinspection NearDuplicate: the copy's direction is the function.
 size CSFTDebugTarget::PeekMemory(uint32 uiAddress, void* pvDest, size uiSize)
 {
 	uint8*	puiMemory;

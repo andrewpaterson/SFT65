@@ -37,7 +37,7 @@
 #define SFT_IO_CONTROL_CARD		0x10		//The SD card is selected.
 #define SFT_IO_CONTROL_PAD_1	0x20		//The pad registers are the first pad's, not the second's.
 #define SFT_IO_CONTROL_LED		0x40
-#define SFT_IO_CONTROL_NO_CARD	0x80		//Read only: the socket's switch, which a card closes (EmulatorPlan.txt Q9).
+#define SFT_IO_CONTROL_NO_CARD	0x80		//Read only: the socket's switch, which a card closes.
 #define SFT_IO_CONTROL_WRITTEN	0x77		//The bits that read back as they were written.
 
 #define SFT_CLOCK_RATE			12500000	//Ticks a second: a tick is a cycle of the fast clock.

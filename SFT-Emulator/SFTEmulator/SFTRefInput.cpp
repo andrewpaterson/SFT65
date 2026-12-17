@@ -74,6 +74,7 @@ void CSFTRefInput::AddDevicesTo(CInputDevices* pcDevices)
 }
 
 
+//noinspection NearDuplicate: CWinRefInput presses nothing, so it doesn't keep the devices' IDs.
 int CSFTRefInput::AddDevice(CInputDevices* pcDevices, const char* szDescription)
 {
 	CInputDeviceDesc*	pcDesc;

@@ -1,10 +1,6 @@
 #include "BaseLib/GlobalMemoryAllocator.h"
 #ifdef LINUX_GNU
 #include "BaseLib/Logger.h"
-#include "BaseLib/TypeNames.h"
-#include "BaseLib/TypeConverter.h"
-#include "BaseLib/GlobalMemory.h"
-#include "BaseLib/GlobalDataTypesIO.h"
 #include "BaseLib/StringHelper.h"
 #include "StandardLib/Objects.h"
 #include "InputLib/Input.h"
@@ -26,12 +22,7 @@
 //////////////////////////////////////////////////////////////////////////
 int main(int argc, char* argv[])
 {
-	gcLogger.Init();
-	TypesInit();
-	TypeConverterInit();
-	MemoryInit();
-	DataIOInit();
-	ObjectsInit();
+	SFTEmulatorInit();
 
 	bool	bResult;
 	bool	bVulkan;
@@ -73,14 +64,7 @@ int main(int argc, char* argv[])
 		pNativeFactory = NULL;
 	}
 
-	ObjectsFlush();
-	ObjectsKill();
-	DataIOKill();
-	MemoryKill();
-	TypeConverterKill();
-	TypesKill();
-
-	gcLogger.Kill();
+	SFTEmulatorKill();
 
 	return bResult ? 0 : 1;
 }

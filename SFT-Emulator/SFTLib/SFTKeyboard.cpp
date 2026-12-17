@@ -223,6 +223,7 @@ void CSFTKeyboard::SendKey(const SSFTKey* psKey)
 	{
 		return;
 	}
+	//noinspection HelperBypassed: the islower it finds is Libc65's, for the programs the board runs.
 	bLetter = (psKey->uiCharacter >= 'a') && (psKey->uiCharacter <= 'z');
 	bShift = (muiModifiers & SFT_KEYBOARD_SHIFT) != 0;
 	if (bLetter && (muiModifiers & SFT_KEYBOARD_CONTROL))

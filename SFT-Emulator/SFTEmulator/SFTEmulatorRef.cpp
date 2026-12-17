@@ -1,9 +1,5 @@
 #include <stdlib.h>
 #include "BaseLib/Logger.h"
-#include "BaseLib/TypeNames.h"
-#include "BaseLib/TypeConverter.h"
-#include "BaseLib/GlobalMemory.h"
-#include "BaseLib/GlobalDataTypesIO.h"
 #include "BaseLib/GlobalMemoryAllocator.h"
 #include "StandardLib/ClassDefines.h"
 #include "StandardLib/Objects.h"
@@ -61,12 +57,7 @@ public:
 //////////////////////////////////////////////////////////////////////////
 int __cdecl main(int argc, char* argv[])
 {
-	gcLogger.Init();
-	TypesInit();
-	TypeConverterInit();
-	MemoryInit();
-	DataIOInit();
-	ObjectsInit();
+	SFTEmulatorInit();
 
 	bool	bResult;
 
@@ -84,14 +75,7 @@ int __cdecl main(int argc, char* argv[])
 		pNativeFactory = NULL;
 	}
 
-	ObjectsFlush();
-	ObjectsKill();
-	DataIOKill();
-	MemoryKill();
-	TypeConverterKill();
-	TypesKill();
-
-	gcLogger.Kill();
+	SFTEmulatorKill();
 
 	return bResult ? 0 : 1;
 }

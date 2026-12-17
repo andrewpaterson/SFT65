@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "BaseLib/GlobalDataTypesIO.h"
+#include "BaseLib/GlobalMemory.h"
 #include "BaseLib/Logger.h"
+#include "BaseLib/TypeConverter.h"
+#include "BaseLib/TypeNames.h"
 #include "StandardLib/ClassDefines.h"
 #include "StandardLib/Objects.h"
 #include "SupportLib/FontColours.h"
@@ -136,6 +140,7 @@ bool CSFTEmulatorApp::JoinSerialLine(int argc, char* argv[])
 // the board is then left as it was.  The runner is paused, or not started.
 //
 //////////////////////////////////////////////////////////////////////////
+//noinspection NearDuplicate: what is loaded, what is said if it can't be and the reset are all there is of either.
 bool CSFTEmulatorApp::LoadROM(const char* szFilename)
 {
 	CChars	szError;
@@ -432,6 +437,7 @@ void CSFTEmulatorApp::ShowOpenROM(void)
 // the card were pushed in while it runs.
 //
 //////////////////////////////////////////////////////////////////////////
+//noinspection NearDuplicate: one reads the file and one writes it; the rest of each is its words.
 void CSFTEmulatorApp::ShowInsertCard(void)
 {
 	CChars	szFilename;
@@ -595,6 +601,36 @@ void CSFTEmulatorApp::ShowMessage(const char* szTitle, const char* szMessage)
 	mpMessageDialog->GetDialog()->SetCancelCaption(NULL);
 	mpMessageDialog->Show();
 	mpMessageDialog = NULL;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The libraries the emulator needs, before a main makes anything, and after
+// it has let go of it all.
+//
+//////////////////////////////////////////////////////////////////////////
+void SFTEmulatorInit(void)
+{
+	gcLogger.Init();
+	TypesInit();
+	TypeConverterInit();
+	MemoryInit();
+	DataIOInit();
+	ObjectsInit();
+}
+
+
+void SFTEmulatorKill(void)
+{
+	ObjectsFlush();
+	ObjectsKill();
+	DataIOKill();
+	MemoryKill();
+	TypeConverterKill();
+	TypesKill();
+
+	gcLogger.Kill();
 }
 
 

@@ -111,6 +111,8 @@ protected:
 };
 
 
+void SFTEmulatorInit(void);
+void SFTEmulatorKill(void);
 bool SFTEmulatorRun(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[]);
 
 

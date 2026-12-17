@@ -2,11 +2,7 @@
 #include <windows.h>
 #include "BaseLib/LeakDetector.h"
 #include "BaseLib/Logger.h"
-#include "BaseLib/TypeNames.h"
-#include "BaseLib/TypeConverter.h"
-#include "BaseLib/GlobalMemory.h"
 #include "BaseLib/GlobalMemoryAllocator.h"
-#include "BaseLib/GlobalDataTypesIO.h"
 #include "BaseLib/StringHelper.h"
 #include "StandardLib/Objects.h"
 #include "InputLib/Input.h"
@@ -29,12 +25,7 @@ int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLin
 {
 	BreakOnAllocation(0);
 
-	gcLogger.Init();
-	TypesInit();
-	TypeConverterInit();
-	MemoryInit();
-	DataIOInit();
-	ObjectsInit();
+	SFTEmulatorInit();
 
 	bool	bResult;
 	bool	bVulkan;
@@ -73,14 +64,7 @@ int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLin
 		pNativeFactory = NULL;
 	}
 
-	ObjectsFlush();
-	ObjectsKill();
-	DataIOKill();
-	MemoryKill();
-	TypeConverterKill();
-	TypesKill();
-
-	gcLogger.Kill();
+	SFTEmulatorKill();
 
 	LeakDetection();
 

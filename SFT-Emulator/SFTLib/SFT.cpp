@@ -312,8 +312,8 @@ void CSFT::DevicesChanged(void)
 //////////////////////////////////////////////////////////////////////////
 //
 // The processor's /IRQ: the video's timer.  The serial chip's line is
-// thought to be connected, but its interrupts didn't work on the board
-// (EmulatorPlan.txt Q5), so a program has to poll it.
+// thought to be connected, but its interrupts didn't work on the board,
+// so a program has to poll it.
 //
 //////////////////////////////////////////////////////////////////////////
 bool CSFT::IsInterrupting(void) const { return mcVideo.IsInterrupting(); }

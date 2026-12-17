@@ -52,20 +52,33 @@ class CSFTSerial
 {
 protected:
 	CSFTSerialHost*			mpcHost;			//NULL for none.
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8					muiCommand;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8					muiControl;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool					mbInterrupt;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool					mbOverrun;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool					mbReceived;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8					muiReceived;		//The last byte received, read or not.
 
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool					mbSending;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8					muiSending;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint64					muiSent;			//When it will have been sent.
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	bool					mbArriving;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint8					muiArriving;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint64					muiArrived;
 	uint64					muiLost;
+	//noinspection LockConsistency: the board's thread's; the window's only in a pause (CEmulatorRunner) or before it starts.
 	uint64					muiOverruns;
 
 	CMutex					mcWaitingMutex;
