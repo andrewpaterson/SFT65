@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Images">
+      <UniqueIdentifier>{0b7c6c35-5a0e-4f0e-8a55-0f1a6a0f4c11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SFTBoardLib">
+      <UniqueIdentifier>{5c0f3f5b-38f0-4c0b-9d0e-6a4a3f7f2d12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{f2d84a0c-7c6d-4d53-b5a0-1c9e0d5b7a13}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\SFTBoardLib\SFTBoardStart.asm">
+      <Filter>SFTBoardLib</Filter>
+    </ClCompile>
+    <ClCompile Include="..\SFTBoardLib\SFTBoard.cpp">
+      <Filter>SFTBoardLib</Filter>
+    </ClCompile>
+    <ClCompile Include="Pictures.asm">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Sprites.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\SFTBoardLib\SFTBoard.h">
+      <Filter>SFTBoardLib</Filter>
+    </ClInclude>
+    <ClInclude Include="Sprites.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\MakePictures.py">
+      <Filter>Images</Filter>
+    </None>
+    <None Include="Images\Pictures.hex">
+      <Filter>Images</Filter>
+    </None>
+  </ItemGroup>
+</Project>

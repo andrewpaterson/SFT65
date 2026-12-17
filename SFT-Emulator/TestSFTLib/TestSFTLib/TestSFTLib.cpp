@@ -13,6 +13,7 @@ void TestSFTSerialLine(void);
 void TestSFTInput(void);
 void TestSFTSDCard(void);
 void TestSFTDebug(void);
+void TestSFTSprites(void);
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -37,6 +38,7 @@ int __cdecl main(void)
 	TestSFTInput();
 	TestSFTSDCard();
 	TestSFTDebug();
+	TestSFTSprites();
 
 	MemoryKill();
 	TypeConverterKill();

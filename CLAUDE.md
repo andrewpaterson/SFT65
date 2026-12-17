@@ -1,7 +1,8 @@
 # SFT
 
 Andre's SFT board, a single-board W65C816 computer, and the emulator for it.  It needs CommonLibraries checked out
-beside it (`../CommonLibraries`), and nothing from HCP65.  The board's own software is the Andre65 repository.
+beside it (`../CommonLibraries`), and nothing from HCP65 but for the programs in `Sprites`.  The board's own software is
+the Andre65 repository.
 
 ## Layout
 
@@ -11,6 +12,10 @@ beside it (`../CommonLibraries`), and nothing from HCP65.  The board's own softw
   `Board Reconstruction.md` is the chips and how sure each connection is.  Andre's CPLD projects are kept as he wrote
   them: don't edit them.
 - `SFT-Emulator/`: `SFTLib` (the machine), `SFTEmulator` (the window) and `TestSFTLib`, all in `SFTEmulator.sln`.
+- `SFTBoardLib/`: what a program for the board starts with: its start up and time, the pages, the pad.  A program's project
+  lists its files.
+- `Sprites/`: a program for the board, Maki walking, built by HCP65-IDE into a ROM (its `README.md`).  It needs HCP65
+  beside SFT.
 
 ## Building and testing
 
@@ -22,6 +27,9 @@ beside it (`../CommonLibraries`), and nothing from HCP65.  The board's own softw
   configuration is for a W65C816 (HCP65Kernal.sln's Release|HCP65C816).
   The Reference build, `SFTEmulatorRef`, draws in memory, for checks: `SFT_EMULATOR_FRAMES=<folder>` saves pictures of its
   window and `SFT_EMULATOR_INPUT` presses keys and moves the pointer (`SFTRefInput.h`).
+- `Sprites/SFTSprites.sln` is built by HCP65-IDE (F5 debugs it in the emulator) or
+  `hcp65build SFTSprites.sln -config "Release|HCP65C816"`, not by Visual Studio.  TestSFTLib runs the ROM in its
+  `Input/Sprites.hex`: copy the Release build's there when the program changes.
 - HCP65's `Tests/Sweep.py` runs TestSFTLib with the other repositories' suites.
 
 ## Rules for the code

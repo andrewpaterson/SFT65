@@ -84,6 +84,7 @@
     <ClCompile Include="TestSFTSDCard.cpp" />
     <ClCompile Include="TestSFTSerial.cpp" />
     <ClCompile Include="TestSFTSerialLine.cpp" />
+    <ClCompile Include="TestSFTSprites.cpp" />
     <ClCompile Include="TestSFTVideo.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -22,6 +22,9 @@
     <ClCompile Include="TestSFTSerialLine.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="TestSFTSprites.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="TestSFTVideo.cpp">
       <Filter>Source</Filter>
     </ClCompile>
