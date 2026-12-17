@@ -27,6 +27,14 @@ static SFileChooserType gasSFTEmulatorROMTypes[] =
 };
 
 
+//Insert Card's and Save Card's.
+static SFileChooserType gasSFTEmulatorCardTypes[] =
+{
+	{ "Card images (*.img)", "img" },
+	{ "All files", NULL },
+};
+
+
 //////////////////////////////////////////////////////////////////////////
 //
 // The board, before anything is in its ROM.
@@ -45,6 +53,8 @@ void CSFTEmulatorApp::Init(void)
 	mcSNESKeys.Attach(mcSFT.GetPads());
 	mcSNESKeys.SetController(0, mcSNESKeys.FindMapping(SFT_EMULATOR_PAD_KEYS));
 	mszROM.Init();
+	mszCard.Init();
+	mszKeepCard.Init();
 	memset(&msDialogLook, 0, sizeof(msDialogLook));
 	mbValid = false;
 	mbInputs = false;
@@ -76,6 +86,8 @@ bool CSFTEmulatorApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeSoundF
 bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 {
 	const char*	szROM;
+	const char*	szCard;
+	const char*	szKeepCard;
 	int			i;
 
 	for (i = 1; i < argc; i++)
@@ -86,7 +98,13 @@ bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 		}
 	}
 	szROM = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_ROM);
-	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM) && JoinSerialLine(argc, argv);
+	szCard = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_CARD);
+	szKeepCard = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_KEEP);
+	if (szKeepCard)
+	{
+		mszKeepCard.Set(szKeepCard);
+	}
+	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM) && (!szCard || InsertCard(szCard)) && JoinSerialLine(argc, argv);
 }
 
 
@@ -139,6 +157,48 @@ bool CSFTEmulatorApp::LoadROM(const char* szFilename)
 
 //////////////////////////////////////////////////////////////////////////
 //
+// A copy of szFilename in the card socket, in place of any card there.
+// Logged if it can't be.  The runner is paused, or not started.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::InsertCard(const char* szFilename)
+{
+	CChars	szError;
+	bool	bResult;
+
+	szError.Init();
+	bResult = mcSFT.GetCard()->Insert(szFilename, &szError);
+	if (bResult)
+	{
+		mszCard.Set(szFilename);
+	}
+	else
+	{
+		gcLogger.Error2(__METHOD__, " Could not insert the card [", szFilename, "]: ", szError.Text(), NULL);
+	}
+	szError.Kill();
+	return bResult;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// --keep-card's copy of the card, once the board has stopped.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::KeepCard(void)
+{
+	if (mszKeepCard.Empty() || mcSFT.GetCard()->Save(mszKeepCard.Text()))
+	{
+		return true;
+	}
+	gcLogger.Error2(__METHOD__, " Could not write the card to [", mszKeepCard.Text(), "].", NULL);
+	return false;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
 // The menu bar along the top, over the board's screen.
 //
 //////////////////////////////////////////////////////////////////////////
@@ -147,6 +207,7 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	Ptr<CGridContainer>		pMain;
 	Ptr<CClearCanvasDraw>	pBackground;
 	Ptr<CFont>				pWhite;
+	Ptr<CFont>				pDimFont;
 	Ptr<CFontColours>		pFontColours;
 
 	OMallocHeld<CEmulatorScreenDraw>(mpScreenDraw, (ARGB32)0);  //Coloured once there is a theme.
@@ -167,7 +228,9 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	mpTheme = CJewelTheme::CreateDarkTheme(mpWindow, pFontColours);
 	pBackground->SetColour(mpTheme->GetColour(TC_Panel));
 	mpScreenDraw->SetBackground(mpTheme->GetColour(TC_Editor));
-	msDialogLook.Init(&mpTheme, &mpTheme->GetFont());
+	pDimFont = pFontColours->GetFont(mpTheme->GetColour(TC_DimText));
+	mpTheme->GetMenuStyle()->SetDimFont(pDimFont);
+	msDialogLook.Init(&mpTheme, &pDimFont);
 
 	OMallocHeld<CMenuBar>(mpMenuBar, mpWindow, mpTheme);
 	mpMenuBar->SetAlignment(CSH_Stretch, CSV_Stretch);
@@ -196,6 +259,7 @@ bool CSFTEmulatorApp::MakeInput(CNativeInput* pcNativeInput, const char* szInput
 	bool	bResult;
 
 	mcMenuListener.Init(mpWindow, mpMenuBar, this, &mcRunner, &mcSNESKeys);
+	mcMenuListener.ShowCard(mcSFT.GetCard()->HasCard());
 	mpMenuBar->GetItemClickEvent()->Add(&mcMenuListener, &CSFTMenuListener::MenuItemClicked);
 
 	OMallocHeld<CInput>(mpInput, (CNativeInput*)NULL);
@@ -224,6 +288,8 @@ void CSFTEmulatorApp::Class(void)
 	U_Unknown(CSFTSerialLine, mcSerialLine);
 	U_Unknown(CSNESKeys, mcSNESKeys);
 	U_String(mszROM);
+	U_String(mszCard);
+	U_String(mszKeepCard);
 	M_Pointer(mpWindow);
 	M_Pointer(mpTheme);
 	U_Pointer(msDialogLook.pcTheme);
@@ -263,6 +329,8 @@ void CSFTEmulatorApp::Free(void)
 		mcComponentInput.Kill();
 	}
 	msDialogLook.Kill();
+	mszKeepCard.Kill();
+	mszCard.Kill();
 	mszROM.Kill();
 	mcRunner.Kill();
 	mcSNESKeys.Kill();
@@ -293,6 +361,10 @@ bool CSFTEmulatorApp::Run(void)
 		mpWindow->Show();
 	}
 	mcRunner.Stop();
+	if (mbValid)
+	{
+		mbValid = KeepCard();
+	}
 
 	if (mbInputs)
 	{
@@ -330,26 +402,114 @@ void CSFTEmulatorApp::Tick(void)
 //////////////////////////////////////////////////////////////////////////
 void CSFTEmulatorApp::ShowOpenROM(void)
 {
-	CColourFormatHelper	cFormat;
-	Ptr<CImageCel>		pFolderIcon;
-	Ptr<CImageCel>		pFileIcon;
-	bool				bLoaded;
+	CChars	szFilename;
+	bool	bLoaded;
 
-	mpWindow->GetColourFormat(&cFormat);
-	pFolderIcon = CJewelImageGenerator::CreateFolder(mpTheme->GetColour(TC_Icon), &cFormat);
-	pFileIcon = CJewelImageGenerator::CreateFile(mpTheme->GetColour(TC_Icon), &cFormat);
-	OMallocHeld<CFileChooser>(mpFileChooser, mpWindow, &msDialogLook, "Open ROM", false, mszROM.Text(), gasSFTEmulatorROMTypes, sizeof(gasSFTEmulatorROMTypes) / sizeof(SFileChooserType), pFolderIcon, pFileIcon);
-	if (mpFileChooser->Show())
+	szFilename.Init(mszROM);
+	if (ChooseFile("Open ROM", false, gasSFTEmulatorROMTypes, sizeof(gasSFTEmulatorROMTypes) / sizeof(SFileChooserType), &szFilename))
 	{
 		mcRunner.Pause();
-		bLoaded = LoadROM(mpFileChooser->GetChosen());
+		bLoaded = LoadROM(szFilename.Text());
 		mcRunner.Resume();
 		if (!bLoaded)
 		{
 			ShowMessage("Open ROM", "That file is not an Intel hex file that fits in the ROM.");
 		}
 	}
+	szFilename.Kill();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The Insert Card dialog, from a tick.  The board isn't reset: it's as if
+// the card were pushed in while it runs.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::ShowInsertCard(void)
+{
+	CChars	szFilename;
+	bool	bInserted;
+
+	szFilename.Init(mszCard);
+	if (ChooseFile("Insert Card", false, gasSFTEmulatorCardTypes, sizeof(gasSFTEmulatorCardTypes) / sizeof(SFileChooserType), &szFilename))
+	{
+		mcRunner.Pause();
+		bInserted = InsertCard(szFilename.Text());
+		mcRunner.Resume();
+		mcMenuListener.ShowCard(mcSFT.GetCard()->HasCard());
+		if (!bInserted)
+		{
+			ShowMessage("Insert Card", "That file is not an image of a card: a whole number of 512 byte sectors.");
+		}
+	}
+	szFilename.Kill();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The Save Card dialog, from a tick: the card as it is now, to any file.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::ShowSaveCard(void)
+{
+	CChars	szFilename;
+	bool	bSaved;
+
+	szFilename.Init(mszCard);
+	if (ChooseFile("Save Card", true, gasSFTEmulatorCardTypes, sizeof(gasSFTEmulatorCardTypes) / sizeof(SFileChooserType), &szFilename))
+	{
+		mcRunner.Pause();
+		bSaved = mcSFT.GetCard()->Save(szFilename.Text());
+		mcRunner.Resume();
+		if (!bSaved)
+		{
+			ShowMessage("Save Card", "Could not write that file.");
+		}
+	}
+	szFilename.Kill();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Takes the card out, and what was written to it since it was last saved
+// with it.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::RemoveCard(void)
+{
+	mcRunner.Pause();
+	mcSFT.GetCard()->Remove();
+	mcRunner.Resume();
+	mcMenuListener.ShowCard(false);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// A file chooser at pszFilename, which is the file chosen if one was.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::ChooseFile(const char* szTitle, bool bSave, SFileChooserType* asTypes, size uiNumTypes, CChars* pszFilename)
+{
+	CColourFormatHelper	cFormat;
+	Ptr<CImageCel>		pFolderIcon;
+	Ptr<CImageCel>		pFileIcon;
+	bool				bChosen;
+
+	mpWindow->GetColourFormat(&cFormat);
+	pFolderIcon = CJewelImageGenerator::CreateFolder(mpTheme->GetColour(TC_Icon), &cFormat);
+	pFileIcon = CJewelImageGenerator::CreateFile(mpTheme->GetColour(TC_Icon), &cFormat);
+	OMallocHeld<CFileChooser>(mpFileChooser, mpWindow, &msDialogLook, szTitle, bSave, pszFilename->Text(), asTypes, uiNumTypes, pFolderIcon, pFileIcon);
+	bChosen = mpFileChooser->Show();
+	if (bChosen)
+	{
+		pszFilename->Set(mpFileChooser->GetChosen());
+	}
 	mpFileChooser = NULL;
+	return bChosen;
 }
 
 

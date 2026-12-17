@@ -71,6 +71,8 @@
     <ClCompile Include="SFT.cpp" />
     <ClCompile Include="SFTKeyboard.cpp" />
     <ClCompile Include="SFTPads.cpp" />
+    <ClCompile Include="SFTSDCard.cpp" />
+    <ClCompile Include="SFTSPI.cpp" />
     <ClCompile Include="SFTSerial.cpp" />
     <ClCompile Include="SFTSerialLine.cpp" />
     <ClCompile Include="SFTVideo.cpp" />
@@ -79,6 +81,8 @@
     <ClInclude Include="SFT.h" />
     <ClInclude Include="SFTKeyboard.h" />
     <ClInclude Include="SFTPads.h" />
+    <ClInclude Include="SFTSDCard.h" />
+    <ClInclude Include="SFTSPI.h" />
     <ClInclude Include="SFTSerial.h" />
     <ClInclude Include="SFTSerialLine.h" />
     <ClInclude Include="SFTVideo.h" />

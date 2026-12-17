@@ -10,6 +10,9 @@
     <ClCompile Include="TestSFTInput.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="TestSFTSDCard.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="TestSFTSerial.cpp">
       <Filter>Source</Filter>
     </ClCompile>

@@ -22,6 +22,7 @@ void CSFT::Init(void)
 	mcSerial.Init();
 	mcKeyboard.Init();
 	mcPads.Init();
+	mcSPI.Init();
 	muiControl = 0;
 	muiInstructions = 0;
 	muiChunkEnd = 0;
@@ -39,6 +40,7 @@ void CSFT::Init(void)
 void CSFT::Kill(void)
 {
 	mcMPU.Kill();
+	mcSPI.Kill();
 	mcPads.Kill();
 	mcKeyboard.Kill();
 	mcSerial.Kill();
@@ -102,6 +104,7 @@ void CSFT::Reset(void)
 	mcKeyboard.Reset();
 	mcPads.Reset(mcMPU.NumCycles());
 	WriteControl(0);
+	mcSPI.Reset(mcMPU.NumCycles());
 	DevicesChanged();
 	mcMPU.Reset();
 }
@@ -163,6 +166,7 @@ CSFTVideo* CSFT::GetVideo(void) { return &mcVideo; }
 CSFTSerial* CSFT::GetSerial(void) { return &mcSerial; }
 CSFTKeyboard* CSFT::GetKeyboard(void) { return &mcKeyboard; }
 CSFTPads* CSFT::GetPads(void) { return &mcPads; }
+CSFTSDCard* CSFT::GetCard(void) { return mcSPI.GetCard(); }
 bool CSFT::IsLEDOn(void) const { return (muiControl & SFT_IO_CONTROL_LED) != 0; }
 bool CSFT::IsSwapped(void) const { return mbSwapped; }
 uint64 CSFT::NumCycles(void) const { return mcMPU.NumCycles(); }
@@ -400,12 +404,14 @@ uint8 CSFT::ReadIO(uint32 uiRegister)
 {
 	switch (uiRegister)
 	{
+	case SFT_IO_SPI_DATA:
+		return mcSPI.Read(mcMPU.NumCycles());
 	case SFT_IO_PAD_LOW:
 		return (uint8)mcPads.Read(mcMPU.NumCycles());
 	case SFT_IO_PAD_HIGH:
 		return (uint8)(mcPads.Read(mcMPU.NumCycles()) >> 8);
 	case SFT_IO_CONTROL:
-		return muiControl;
+		return ReadControl();
 	case SFT_IO_KEYBOARD:
 		return mcKeyboard.Read(GetTicks());
 	default:
@@ -425,10 +431,31 @@ void CSFT::WriteIO(uint32 uiRegister, uint8 uiValue)
 	case SFT_IO_SWAP:
 		SetSwapped((uiValue & SFT_IO_SWAP_ON) != 0);
 		break;
+	case SFT_IO_SPI_DATA:
+		mcSPI.Load(uiValue, mcMPU.NumCycles());
+		break;
+	case SFT_IO_SPI_START:
+		mcSPI.Start(mcMPU.NumCycles());
+		break;
 	case SFT_IO_CONTROL:
 		WriteControl(uiValue);
 		break;
 	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+//
+//////////////////////////////////////////////////////////////////////////
+uint8 CSFT::ReadControl(void)
+{
+	uint8	uiValue;
+
+	uiValue = muiControl;
+	uiValue |= mcSPI.IsDone(mcMPU.NumCycles()) ? SFT_IO_CONTROL_DONE : 0;
+	uiValue |= mcSPI.GetCard()->HasCard() ? 0 : SFT_IO_CONTROL_NO_CARD;
+	return uiValue;
 }
 
 
@@ -440,5 +467,6 @@ void CSFT::WriteIO(uint32 uiRegister, uint8 uiValue)
 void CSFT::WriteControl(uint8 uiValue)
 {
 	muiControl = uiValue & SFT_IO_CONTROL_WRITTEN;
+	mcSPI.Choose((muiControl & SFT_IO_CONTROL_CARD) != 0, muiControl & SFT_IO_CONTROL_CLOCK, mcMPU.NumCycles());
 	mcPads.Choose((muiControl & SFT_IO_CONTROL_PAD_1) ? 0 : 1, mcMPU.NumCycles());
 }

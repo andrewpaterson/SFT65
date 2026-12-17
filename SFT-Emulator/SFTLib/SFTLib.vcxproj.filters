@@ -10,6 +10,12 @@
     <ClCompile Include="SFTPads.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="SFTSDCard.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTSPI.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="SFTSerial.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -28,6 +34,12 @@
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="SFTPads.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTSDCard.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTSPI.h">
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="SFTSerial.h">

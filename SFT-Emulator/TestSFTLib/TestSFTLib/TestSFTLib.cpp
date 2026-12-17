@@ -11,6 +11,7 @@ void TestSFTVideo(void);
 void TestSFTSerial(void);
 void TestSFTSerialLine(void);
 void TestSFTInput(void);
+void TestSFTSDCard(void);
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -33,6 +34,7 @@ int __cdecl main(void)
 	TestSFTSerial();
 	TestSFTSerialLine();
 	TestSFTInput();
+	TestSFTSDCard();
 
 	MemoryKill();
 	TypeConverterKill();

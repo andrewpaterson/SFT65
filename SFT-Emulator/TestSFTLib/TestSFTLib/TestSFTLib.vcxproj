@@ -80,6 +80,7 @@
     <ClCompile Include="TestSFTLib.cpp" />
     <ClCompile Include="TestSFT.cpp" />
     <ClCompile Include="TestSFTInput.cpp" />
+    <ClCompile Include="TestSFTSDCard.cpp" />
     <ClCompile Include="TestSFTSerial.cpp" />
     <ClCompile Include="TestSFTSerialLine.cpp" />
     <ClCompile Include="TestSFTVideo.cpp" />

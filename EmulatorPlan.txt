@@ -1,6 +1,6 @@
-Status: in progress 2026-12-17 — steps 1 to 6 built (the repository, the machine's memory, its video, its window, serial, the keyboard and
-	the pads)
-Next: step 7, the SD card
+Status: in progress 2026-12-17 — steps 1 to 7 built (the repository, the machine's memory, its video, its window, serial, the keyboard,
+	the pads and the SD card)
+Next: step 8, the debugger
 Waiting on the user: the questions at the end, none of which stops the work
 
 SFT65816 emulator
@@ -44,7 +44,9 @@ Steps
 6	The keyboard and the SNES pads.  BUILT 2026-12-17: the host's keys type on the board's keyboard and, by the
 	Controllers menu's mappings, press the pads' buttons too.  The pads' registers fill as the board fills them, a bit at
 	a time.  SFTEmulatorRef takes a script of keys and the pointer (SFT_EMULATOR_INPUT) to check them with.
-7	The SD card: a card image over SPI.
+7	The SD card: a card image over SPI.  BUILT 2026-12-17: the port is modelled a clock at a time, as its two shift
+	registers and counter work, so a byte started too soon does what it does on the board.  The card is an SDHC one
+	(CMD0 to CMD59's, reads, writes and runs of them).  File > Insert, Save and Remove Card, --card and --keep-card.
 8	The debugger: breakpoints, stepping and memory from HCP65-IDE.
 
 The five expansion slots read as empty.
@@ -68,7 +70,9 @@ Questions for the user
 
 The work carries on with the answer in brackets.
 
-Q1	What does the keyboard's microcontroller give when there is no key?  (0.)
+Q1	What does the keyboard's microcontroller give when there is no key?  (0, and reading a key takes it.  It is also
+	guessed that a held key repeats after half a second, 11 times a second, that 16 keys can wait, and that the
+	keyboard is an American one.)
 Q2	How does it send the modifiers?  (A byte with bit 7 set when they change: bit 0 Shift, bit 1 Control, bit 2 Alt.)
 Q3	What does it send for the arrows, the function keys and Control with a letter?  (Nothing for the first two;
 	Control and a letter is 1 to 26.)
@@ -78,3 +82,7 @@ Q6	Are the pads' second byte's bits the right way up?  It depends on a detail of
 	this machine.  (Yes: pressed is 1 in both bytes.)
 Q7	Should SFT go on GitHub, and if so public or private?  (Nothing is pushed until the user says.)
 Q8	Should the emulator have a page on the documentation website?  (Not yet.)
+Q9	Which way up is the card socket's detect switch, $380005 bit 7?  (0 with a card in and 1 without, the usual switch to
+	ground with a pull-up.)
+Q10	Should what a program writes to the SD card go back to the card's own file?  (No, as with HCP65's emulator: File >
+	Save Card or --keep-card writes it to the file they're given.)

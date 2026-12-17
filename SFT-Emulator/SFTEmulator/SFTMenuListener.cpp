@@ -24,6 +24,10 @@ void CSFTMenuListener::Init(Ptr<CWindow> pWindow, Ptr<CMenuBar> pMenuBar, CSFTEm
 	mpcOpenROM = &pFile->AddItem("Open ROM...");
 	mpcReset = &pFile->AddItem("Reset");
 	pFile->AddSeparator();
+	mpcInsertCard = &pFile->AddItem("Insert Card...");
+	mpcSaveCard = &pFile->AddItem("Save Card...");
+	mpcRemoveCard = &pFile->AddItem("Remove Card");
+	pFile->AddSeparator();
 	mpcExit = &pFile->AddItem("Exit");
 	pControllers = pMenuBar->CreateMenu("Controllers");
 	for (i = 0; i < SNES_CONTROLLERS; i++)
@@ -52,6 +56,9 @@ void CSFTMenuListener::Kill(void)
 	}
 	mpcKeys = NULL;
 	mpcExit = NULL;
+	mpcRemoveCard = NULL;
+	mpcSaveCard = NULL;
+	mpcInsertCard = NULL;
 	mpcReset = NULL;
 	mpcOpenROM = NULL;
 	mpcRunner = NULL;
@@ -74,6 +81,18 @@ void CSFTMenuListener::MenuItemClicked(CMenuItem* pcItem)
 	else if (mpcReset == pcItem)
 	{
 		mpcRunner->Reset();
+	}
+	else if (mpcInsertCard == pcItem)
+	{
+		mpcWindow->Post(mpcApp, &CSFTEmulatorApp::ShowInsertCard);
+	}
+	else if (mpcSaveCard == pcItem)
+	{
+		mpcWindow->Post(mpcApp, &CSFTEmulatorApp::ShowSaveCard);
+	}
+	else if (mpcRemoveCard == pcItem)
+	{
+		mpcApp->RemoveCard();
 	}
 	else if (mpcKeyMappings == pcItem)
 	{
@@ -120,6 +139,18 @@ void CSFTMenuListener::PadItemClicked(CMenuItem* pcItem)
 			}
 		}
 	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Whether there is a card to save or remove.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTMenuListener::ShowCard(bool bCard)
+{
+	mpcSaveCard->SetEnabled(bCard);
+	mpcRemoveCard->SetEnabled(bCard);
 }
 
 

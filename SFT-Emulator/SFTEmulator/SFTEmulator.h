@@ -32,6 +32,8 @@
 #define SFT_EMULATOR_ARGUMENT_OUT	"--serial-out"	//A file what the board sends on its serial line is written to.
 #define SFT_EMULATOR_ARGUMENT_IN	"--serial-in"	//A file sent to the board on it.
 #define SFT_EMULATOR_ARGUMENT_PORT	"--serial-tcp"	//A port of this computer for a terminal program (PuTTY's Raw) to join it at.
+#define SFT_EMULATOR_ARGUMENT_CARD	"--card"		//The SD card: an image of a whole one.  The file isn't changed.
+#define SFT_EMULATOR_ARGUMENT_KEEP	"--keep-card"	//A file the card is written to as the emulator closes.
 #define SFT_EMULATOR_ARGUMENT_GDI	"--gdi"			//The window drawn and presented through GDI (X11Lib on Linux), not Vulkan.
 
 
@@ -49,6 +51,8 @@ protected:
 	CSFTSerialLine				mcSerialLine;		//What the board sends is printed, whatever else is joined to it.
 	CSNESKeys					mcSNESKeys;			//The host's keys that are the pads' buttons.
 	CChars						mszROM;				//The file the ROM was read from.
+	CChars						mszCard;			//The SD card's, or empty.
+	CChars						mszKeepCard;		//--keep-card's file, or empty.
 	Ptr<CWindow>				mpWindow;
 	Ptr<CWindowTheme>			mpTheme;
 	SDialogLook					msDialogLook;
@@ -79,6 +83,9 @@ public:
 
 	void	Tick(void);
 	void	ShowOpenROM(void);
+	void	ShowInsertCard(void);
+	void	ShowSaveCard(void);
+	void	RemoveCard(void);
 	void	ShowKeyMappings(void);
 
 	void	KeyDownAction(SComponentInputEvent* psEvent);
@@ -88,8 +95,11 @@ protected:
 	bool	ParseArguments(int argc, char* argv[]);
 	bool	JoinSerialLine(int argc, char* argv[]);
 	bool	LoadROM(const char* szFilename);
+	bool	InsertCard(const char* szFilename);
+	bool	KeepCard(void);
 	bool	MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory);
 	bool	MakeInput(CNativeInput* pcNativeInput, const char* szInputDirectory);
+	bool	ChooseFile(const char* szTitle, bool bSave, SFileChooserType* asTypes, size uiNumTypes, CChars* pszFilename);
 	void	ShowMessage(const char* szTitle, const char* szMessage);
 };
 

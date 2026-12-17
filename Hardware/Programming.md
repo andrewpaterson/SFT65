@@ -95,7 +95,8 @@ Control, `$380005`, cleared by reset:
 
 - **SD card:** SPI mode 0, highest bit first.  A byte takes 64 CPU clocks at setting 0 and 8,192 at setting 7.  The sent
   byte is shifted out of its register with zeros behind it, so write `$380001` before every `$380002`, with `$FF` to
-  read.
+  read.  Wait for bit 3 before writing either: `$380002` only sets the bit counter back, so a byte started too soon
+  leaves the card part of the way through one until it is deselected.  The board sends eight clocks by itself at a reset.
 - **Pads:** the board reads the chosen pad over and over by itself, every 4,096 CPU clocks.  A pressed button is 1.
   After choosing the other pad, wait for two whole reads (8,192 clocks) before believing the registers.
 - **Keyboard:** the microcontroller sends ASCII on key down, with repeat, and the modifiers.  How it codes the
