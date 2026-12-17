@@ -1,0 +1,53 @@
+Status: not started 2026-12-17 — planned and tried, nothing built
+Waiting on the user: the questions at the end, then to be told to build
+
+Programs for the SFT board, built by the IDE
+============================================
+
+Goal: open a solution in HCP65-IDE, press F5, and step through a board program's own source in the SFT emulator.  The
+user chose this on 2026-12-17 (EmulatorPlan.txt Q11) over reading the symbol files of WDC's compiler.
+
+
+Tried
+-----
+
+2026-12-17, in a scratch folder: Andre65's Circle.c and Image.c, unchanged but for their names (.cpp), with a 100 line
+start up, built by hcp65build into a 512K ROM image and run in the emulator.  It draws its circles.  So the compiler, its
+linker's images and the emulator need nothing new for a program like that.  Debugging one from the IDE wasn't tried.
+
+
+What there is already
+---------------------
+
+- A project's <HCP65Link><Image> writes a ROM of a fixed size with its vectors: HCP65/Boot is built that way.
+- A run configuration's tool is the emulator F5 starts.  It loads the image into it and debugs it by its .debug file.  The
+  SFT emulator takes the same arguments as HCP65's.
+- MathTables false and NoFloats build a program that needs nothing in memory but itself.
+
+
+Steps
+-----
+
+1	A library for the board, SFTBoardLib: the start up (the copy into RAM, the ROM and RAM0 swap, bss, the heap, the
+	globals' constructors, the timer's interrupt), the registers by name, and the screen, keyboard, pads, serial and SPI.
+	Test: each from a small program run in TestSFTLib.
+2	A first solution, Circles, with Debug|HCP65C816 and Release|HCP65C816 and a run configuration with the SFT emulator.
+	Test: F5 in the IDE stops at main, steps by source line and shows the locals.
+3	printf and the other stdio calls (Q4).  Libc65 sends them to the HCP65's kernal, so the board needs its own way out.
+4	Andre65's Tide/Video: MainCircles and MainSprites.  The C is compiled as C++ (CConversions true, files named .cpp).
+	Its assembly is in WDC's syntax and takes its parameters WDC's way, so what is still needed is written again, or in
+	C++.
+	Test: Maki's 64,000 pixels are the ones the WDC build draws.
+5	The image as Intel hex as well, for the programmer that writes the board's ROM and for the emulator's --rom.
+
+
+Questions for the user
+----------------------
+
+Q1	Where should the programs live?  (a) In the SFT repository, beside the emulator, Andre65 staying as it is with its WDC
+	build.  (b) In Andre65, with the board's other software.
+Q2	The compiler's runtime library, Libc65, is in HCP65.  (a) The programs need HCP65 checked out beside SFT; the emulator
+	still doesn't.  (b) Libc65 moves to CommonLibraries, a bigger change that touches every HCP65 project.
+Q3	Which programs are brought over?  (a) Circles and Maki.  (b) Circles only.
+Q4	Where should printf go?  (a) To the serial port, which the emulator can send to a file or a terminal.  (b) To the
+	screen, with Andre65's font.

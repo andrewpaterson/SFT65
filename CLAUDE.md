@@ -5,7 +5,8 @@ beside it (`../CommonLibraries`), and nothing from HCP65.  The board's own softw
 
 ## Layout
 
-- `EmulatorPlan.txt`: the plan, its decisions and its questions for the user.
+- `EmulatorPlan.txt`: the emulator's plan, its decisions and its questions.  `ProgramsPlan.txt`: programs for the board
+  built by HCP65-IDE.
 - `Hardware/`: what is known of the board.  `Programming.md` is what a program sees, and what the emulator does;
   `Board Reconstruction.md` is the chips and how sure each connection is.  Andre's CPLD projects are kept as he wrote
   them: don't edit them.
