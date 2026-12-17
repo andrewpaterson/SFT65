@@ -87,7 +87,7 @@ Answered.
 Q4	An address with nothing at it reads $FF: that is what the resistor array is for.
 Q5	The serial chip's interrupt is thought to be connected, but interrupts didn't work, sending or receiving.  So it
 	doesn't reach the processor here.
-Q7	Not on GitHub yet.
+Q7	On GitHub as SFT65, a repository the user made (public, LGPL with the GPL in COPYING).  The folder is still SFT.
 Q8	No pages on the HCP65 website, ever: the board is unrelated to the HCP65.
 Q9	The detect switch is taken to be 0 with a card in.  A card has never been connected to the board.
 Q10	What a program writes to the SD card doesn't go back to the card's own file.
