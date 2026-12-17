@@ -4,6 +4,9 @@
     <ClCompile Include="SFT.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="SFTDebugTarget.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="SFTKeyboard.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -28,6 +31,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTDebugTarget.h">
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="SFTKeyboard.h">

@@ -69,6 +69,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ClCompile Include="SFT.cpp" />
+    <ClCompile Include="SFTDebugTarget.cpp" />
     <ClCompile Include="SFTKeyboard.cpp" />
     <ClCompile Include="SFTPads.cpp" />
     <ClCompile Include="SFTSDCard.cpp" />
@@ -79,6 +80,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h" />
+    <ClInclude Include="SFTDebugTarget.h" />
     <ClInclude Include="SFTKeyboard.h" />
     <ClInclude Include="SFTPads.h" />
     <ClInclude Include="SFTSDCard.h" />

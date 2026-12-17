@@ -1,6 +1,4 @@
-Status: in progress 2026-12-17 — steps 1 to 7 built (the repository, the machine's memory, its video, its window, serial, the keyboard,
-	the pads and the SD card)
-Next: step 8, the debugger
+Status: finished 2026-12-17 — all eight steps built and tested
 Waiting on the user: the questions at the end, none of which stops the work
 
 SFT65816 emulator
@@ -47,7 +45,10 @@ Steps
 7	The SD card: a card image over SPI.  BUILT 2026-12-17: the port is modelled a clock at a time, as its two shift
 	registers and counter work, so a byte started too soon does what it does on the board.  The card is an SDHC one
 	(CMD0 to CMD59's, reads, writes and runs of them).  File > Insert, Save and Remove Card, --card and --keep-card.
-8	The debugger: breakpoints, stepping and memory from HCP65-IDE.
+8	The debugger: breakpoints, stepping and memory from HCP65-IDE.  BUILT 2026-12-17: CSFTDebugTarget, with the
+	debugging arguments of HCP65's emulator.  The disassembly is EmulatorDebugLib's CW65C816DebugDecoder, in the
+	manufacturer's syntax, every opcode checked against HCP65's.  HCP65-IDE needed no changes, and was run attached to
+	the emulator: it stopped, stepped, ran, broke in and showed the disassembly and registers.
 
 The five expansion slots read as empty.
 
@@ -86,3 +87,6 @@ Q9	Which way up is the card socket's detect switch, $380005 bit 7?  (0 with a ca
 	ground with a pull-up.)
 Q10	Should what a program writes to the SD card go back to the card's own file?  (No, as with HCP65's emulator: File >
 	Save Card or --keep-card writes it to the file they're given.)
+Q11	HCP65-IDE attaches only while a W65C816 configuration is chosen, so debugging Andre's programs, which WDC's
+	compiler builds, means opening another solution, and shows addresses and disassembly but no source lines.  Is that
+	enough?  (Yes: source lines would need WDC's symbol files read, or the programs built by the IDE's compiler.)

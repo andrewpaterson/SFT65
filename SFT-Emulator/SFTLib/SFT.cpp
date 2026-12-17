@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "BaseLib/IntelHex.h"
+#include "EmulatorDebugLib/FlatW65C816DebugTarget.h"
 #include "SFT.h"
 
 
@@ -25,6 +26,7 @@ void CSFT::Init(void)
 	mcSPI.Init();
 	muiControl = 0;
 	muiInstructions = 0;
+	mpcProfiler = NULL;
 	muiChunkEnd = 0;
 	muiClockCycle = 0;
 	muiClockTick = 0;
@@ -122,7 +124,6 @@ uint64 CSFT::Run(uint64 uiCycles)
 {
 	uint64	uiStart;
 	uint64	uiEnd;
-	bool	bWaiting;
 	bool	bStepped;
 
 	uiStart = mcMPU.NumCycles();
@@ -139,25 +140,79 @@ uint64 CSFT::Run(uint64 uiCycles)
 		}
 		do
 		{
-			bWaiting = mcMPU.IsWaiting();
-			if (bWaiting && !IsInterrupting())
+			if (mcMPU.IsWaiting() && !IsInterrupting())
 			{
 				//WAI: nothing happens before the chunk's end.
 				mcMPU.Idle(muiChunkEnd - mcMPU.NumCycles());
 				break;
 			}
-			bStepped = mcMPU.Step();
-			if (!bWaiting && !mcMPU.IsAtBreakpoint())
-			{
-				//Not a cycle of waiting, nor a return before an instruction at a breakpoint.
-				muiInstructions++;
-			}
+			bStepped = StepMPU();
 		}
 		while (bStepped && (mcMPU.NumCycles() < muiChunkEnd));
 		CatchUpDevices();
 		mcMPU.SetIRQ(IsInterrupting());
 	}
 	return mcMPU.NumCycles() - uiStart;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// One instruction, or a cycle of waiting for an interrupt, for a debugger.
+// False at a breakpoint, after a watched access or if it stopped.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFT::Step(void)
+{
+	bool	bStepped;
+
+	CatchUpDevices();
+	DevicesChanged();
+	bStepped = StepMPU();
+	CatchUpDevices();
+	DevicesChanged();
+	return bStepped;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The processor's step, counted unless it was a cycle of waiting or it
+// stayed at a breakpoint.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFT::StepMPU(void)
+{
+	bool	bWaiting;
+	bool	bStepped;
+	uint8*	puiOpcode;
+
+	bWaiting = mcMPU.IsWaiting();
+	if (mpcProfiler)
+	{
+		puiOpcode = MemoryAt(mcMPU.GetProgramAddress());
+		bStepped = StepW65C816Profiled(&mcMPU, puiOpcode ? *puiOpcode : SFT_OPEN_BUS, mpcProfiler);
+	}
+	else
+	{
+		bStepped = mcMPU.Step();
+	}
+	if (!bWaiting && !mcMPU.IsAtBreakpoint())
+	{
+		muiInstructions++;
+	}
+	return bStepped;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// NULL for none.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFT::SetProfiler(CDebugProfiler* pcProfiler)
+{
+	mpcProfiler = pcProfiler;
 }
 
 

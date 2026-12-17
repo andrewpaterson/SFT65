@@ -13,10 +13,13 @@
 #include "WindowLib/NativeWindowFactory.h"
 #include "WindowLib/Window.h"
 #include "WindowLib/WindowInputSource.h"
+#include "EmulatorDebugLib/DebugLaunch.h"
+#include "EmulatorDebugLib/EmulatorDebugger.h"
 #include "EmulatorLib/EmulatorScreenDraw.h"
 #include "EmulatorLib/SNESKeys.h"
 #include "EmulatorLib/SNESMappingDialog.h"
 #include "SFTLib/SFT.h"
+#include "SFTLib/SFTDebugTarget.h"
 #include "SFTLib/SFTSerialLine.h"
 #include "SFTEmulatorRunner.h"
 #include "SFTEmulatorTick.h"
@@ -32,7 +35,7 @@
 #define SFT_EMULATOR_ARGUMENT_OUT	"--serial-out"	//A file what the board sends on its serial line is written to.
 #define SFT_EMULATOR_ARGUMENT_IN	"--serial-in"	//A file sent to the board on it.
 #define SFT_EMULATOR_ARGUMENT_PORT	"--serial-tcp"	//A port of this computer for a terminal program (PuTTY's Raw) to join it at.
-#define SFT_EMULATOR_ARGUMENT_CARD	"--card"		//The SD card: an image of a whole one.  The file isn't changed.
+#define SFT_EMULATOR_ARGUMENT_CARD	DEBUG_ARGUMENT_CARD	//The SD card: an image of a whole one.  The file isn't changed.
 #define SFT_EMULATOR_ARGUMENT_KEEP	"--keep-card"	//A file the card is written to as the emulator closes.
 #define SFT_EMULATOR_ARGUMENT_GDI	"--gdi"			//The window drawn and presented through GDI (X11Lib on Linux), not Vulkan.
 
@@ -41,12 +44,16 @@
 //by a whole number.  SFTEmulatorRun makes it, adds it to the root, runs it and removes it from the root.  The board runs
 //on a thread of its own (CSFTEmulatorRunner) while the window shows, and anything else that changes it pauses that first, but
 //for what can be given to it as it runs: its keys, its pads' buttons and its serial line's bytes.
+//
+//With one of DebugLaunch.h's arguments a debugger (HCP65-IDE) can attach to it, and then runs it.
 class CSFTEmulatorApp : public CObject
 {
 CONSTRUCTABLE(CSFTEmulatorApp);
 DESTRUCTABLE(CSFTEmulatorApp);
 protected:
 	CSFT						mcSFT;
+	CSFTDebugTarget				mcDebugTarget;
+	CEmulatorDebugger			mcDebugger;
 	CSFTEmulatorRunner			mcRunner;
 	CSFTSerialLine				mcSerialLine;		//What the board sends is printed, whatever else is joined to it.
 	CSNESKeys					mcSNESKeys;			//The host's keys that are the pads' buttons.

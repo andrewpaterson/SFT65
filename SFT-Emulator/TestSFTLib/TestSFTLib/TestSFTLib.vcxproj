@@ -79,6 +79,7 @@
   <ItemGroup>
     <ClCompile Include="TestSFTLib.cpp" />
     <ClCompile Include="TestSFT.cpp" />
+    <ClCompile Include="TestSFTDebug.cpp" />
     <ClCompile Include="TestSFTInput.cpp" />
     <ClCompile Include="TestSFTSDCard.cpp" />
     <ClCompile Include="TestSFTSerial.cpp" />
@@ -89,6 +90,9 @@
     <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\BaseLib\BaseLib.vcxproj">
       <Project>{e25d2dac-0e80-42b2-8fa7-99b837cf7588}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\AssemblerLib\AssemblerLib.vcxproj">
+      <Project>{67a3fe1d-ffc1-4cc5-ae4a-1eb0beba7e9c}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\StandardLib\StandardLib.vcxproj">
       <Project>{2cfa23fa-6565-4744-8b75-9790b21cc0e5}</Project>
     </ProjectReference>
@@ -97,6 +101,12 @@
     </ProjectReference>
     <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\TestLib\TestLib.vcxproj">
       <Project>{d06d265e-a503-42f8-a93a-a0a1c0b058ff}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\ThreadLib\ThreadLib.vcxproj">
+      <Project>{7269d64f-994a-4233-9add-bad415a07b64}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\EmulatorDebugLib\EmulatorDebugLib.vcxproj">
+      <Project>{f13e4923-1574-4f23-984b-ae4b0b4e7d24}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\SFTLib\SFTLib.vcxproj">
       <Project>{4e9d2f73-51c8-4a06-b1e7-8d26c3f0a954}</Project>

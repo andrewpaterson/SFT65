@@ -5,7 +5,6 @@
 #include "StandardLib/ClassDefines.h"
 #include "StandardLib/Objects.h"
 #include "SupportLib/FontColours.h"
-#include "EmulatorDebugLib/DebugLaunch.h"
 #include "EmulatorLib/EmulatorFont.h"
 #include "WindowLib/ClearCanvasDraw.h"
 #include "WindowLib/GridContainer.h"
@@ -45,7 +44,9 @@ void CSFTEmulatorApp::Init(void)
 	PreInit();
 
 	mcSFT.Init();
-	mcRunner.Init(&mcSFT, NULL);
+	mcDebugTarget.Init(&mcSFT);
+	mcDebugger.Init();
+	mcRunner.Init(&mcSFT, &mcDebugger);
 	mcSerialLine.Init(mcSFT.GetSerial());
 	mcSerialLine.SetPrint(stdout);
 	mcSNESKeys.Init();
@@ -104,7 +105,8 @@ bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 	{
 		mszKeepCard.Set(szKeepCard);
 	}
-	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM) && (!szCard || InsertCard(szCard)) && JoinSerialLine(argc, argv);
+	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM) && (!szCard || InsertCard(szCard)) && JoinSerialLine(argc, argv) &&
+		   mcDebugger.ParseArguments(argc, argv) && (!mcDebugger.IsEnabled() || mcDebugger.Start(&mcDebugTarget));
 }
 
 
@@ -284,6 +286,8 @@ bool CSFTEmulatorApp::MakeInput(CNativeInput* pcNativeInput, const char* szInput
 void CSFTEmulatorApp::Class(void)
 {
 	U_Unknown(CSFT, mcSFT);
+	U_Unknown(CSFTDebugTarget, mcDebugTarget);
+	U_Unknown(CEmulatorDebugger, mcDebugger);
 	U_Unknown(CSFTEmulatorRunner, mcRunner);
 	U_Unknown(CSFTSerialLine, mcSerialLine);
 	U_Unknown(CSNESKeys, mcSNESKeys);
@@ -333,6 +337,8 @@ void CSFTEmulatorApp::Free(void)
 	mszCard.Kill();
 	mszROM.Kill();
 	mcRunner.Kill();
+	mcDebugger.Kill();
+	mcDebugTarget.Kill();
 	mcSNESKeys.Kill();
 	mcSerialLine.Kill();
 	mcSFT.Kill();

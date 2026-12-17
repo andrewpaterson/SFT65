@@ -46,9 +46,11 @@
 #define SFT_OPEN_BUS			0xFF		//What an address with nothing at it reads (EmulatorPlan.txt Q4: a guess).
 
 
-//Andre's SFT board: a W65C816S, 512KB of ROM, 1MB of RAM, its video, its serial chip, its
-//keyboard, its game pads and its SD card.  It does what
-//Hardware/Programming.md says.
+class CDebugProfiler;
+
+
+//Andre's SFT board: a W65C816S, 512KB of ROM, 1MB of RAM, its video, its serial chip, its keyboard, its game pads and
+//its SD card.  It does what Hardware/Programming.md says.
 //
 //RAM0 and RAM1 are the processor's flat memory, at $000000 and $080000, where they are once a program is running, so
 //an access to them is direct.  Everything else is by the callbacks, the ROM at $000000 before the swap too.
@@ -73,6 +75,7 @@ protected:
 	uint64			muiClockCycle;		//The cycle and tick the clock was last chosen at.
 	uint64			muiClockTick;
 	uint64			muiInstructions;
+	CDebugProfiler*	mpcProfiler;		//Told of each instruction, while there is one.
 
 public:
 	void			Init(void);
@@ -81,6 +84,8 @@ public:
 	bool			LoadROM(const char* szFilename, CChars* pszError);
 	void			Reset(void);
 	uint64			Run(uint64 uiCycles);
+	bool			Step(void);
+	void			SetProfiler(CDebugProfiler* pcProfiler);
 
 	CFastW65C816*	GetMPU(void);
 	CSFTVideo*		GetVideo(void);
@@ -99,6 +104,7 @@ public:
 	uint8*			MemoryAt(uint32 uiAddress);
 
 protected:
+	bool			StepMPU(void);
 	void			SetSwapped(bool bSwapped);
 	void			CatchUpDevices(void);
 	uint64			NextDeviceEvent(void);
