@@ -173,8 +173,8 @@ void TestSFTPads(void)
 {
 	static const uint16	auiShown[12] =
 	{
-		//B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R: the high register, then the low one.
-		0x8000, 0x4000, 0x2000, 0x1000, 0x0800, 0x0400, 0x0200, 0x0100, 0x0080, 0x0040, 0x0020, 0x0010,
+		//B, Y, Select, Start, Up, Down, Left, Right, A, X, L, R: the high register, then the low one, which ends in four 1s.
+		0x800F, 0x400F, 0x200F, 0x100F, 0x080F, 0x040F, 0x020F, 0x010F, 0x008F, 0x004F, 0x002F, 0x001F,
 	};
 	CSFT	cSFT;
 	int		i;
@@ -194,11 +194,11 @@ void TestSFTPads(void)
 	cSFT.GetPads()->SetButtons(1, SNES_Y);
 	cSFT.GetMPU()->Idle(1000000);
 	AssertIntHex(0x80, cSFT.Read(TEST_SFT_PAD_HIGH));
-	AssertIntHex(0x10, cSFT.Read(TEST_SFT_PAD_LOW));
+	AssertIntHex(0x1F, cSFT.Read(TEST_SFT_PAD_LOW));
 	cSFT.Write(TEST_SFT_CONTROL, 0x00);
 	cSFT.GetMPU()->Idle(8192);
 	AssertIntHex(0x40, cSFT.Read(TEST_SFT_PAD_HIGH));
-	AssertIntHex(0x00, cSFT.Read(TEST_SFT_PAD_LOW));
+	AssertIntHex(0x0F, cSFT.Read(TEST_SFT_PAD_LOW));
 	cSFT.GetPads()->SetKeys(1, "");
 	cSFT.GetMPU()->Idle(8192);
 	AssertIntHex(0x00, cSFT.Read(TEST_SFT_PAD_HIGH));
@@ -221,18 +221,18 @@ void TestSFTPadTiming(void)
 	cPads.Reset(0);
 	cPads.Choose(0, 0);
 	cPads.SetButtons(0, SNES_B);
-	AssertIntHex(0, cPads.Read(4096));
-	AssertIntHex(0, cPads.Read(8191));
-	AssertIntHex(0x8000, cPads.Read(8192));
+	AssertIntHex(0x000F, cPads.Read(4096));
+	AssertIntHex(0x000F, cPads.Read(8191));
+	AssertIntHex(0x800F, cPads.Read(8192));
 	cPads.SetButtons(0, SNES_BUTTONS);
 	cPads.SetButtons(1, 0);
-	AssertIntHex(0x8000, cPads.Read(12288));
+	AssertIntHex(0x800F, cPads.Read(12288));
 	cPads.Choose(1, 12288 + 256 * 4);
-	AssertIntHex(0xF000, cPads.Read(16384));
-	AssertIntHex(0x0000, cPads.Read(20480));
+	AssertIntHex(0xF00F, cPads.Read(16384));
+	AssertIntHex(0x000F, cPads.Read(20480));
 	cPads.Choose(0, 20480);
-	AssertIntHex(0x0000, cPads.Read(24575));
-	AssertIntHex(0xFFF0, cPads.Read(24576));
+	AssertIntHex(0x000F, cPads.Read(24575));
+	AssertIntHex(0xFFFF, cPads.Read(24576));
 	cPads.Kill();
 }
 

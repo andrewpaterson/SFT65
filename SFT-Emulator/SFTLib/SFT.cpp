@@ -309,7 +309,14 @@ void CSFT::DevicesChanged(void)
 }
 
 
-bool CSFT::IsInterrupting(void) const { return mcVideo.IsInterrupting() || mcSerial.IsInterrupting(); }
+//////////////////////////////////////////////////////////////////////////
+//
+// The processor's /IRQ: the video's timer.  The serial chip's line is
+// thought to be connected, but its interrupts didn't work on the board
+// (EmulatorPlan.txt Q5), so a program has to poll it.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFT::IsInterrupting(void) const { return mcVideo.IsInterrupting(); }
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -435,8 +442,8 @@ void CSFT::WriteVideo(uint32 uiRegister, uint8 uiValue)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Reading its status lets go of its interrupt (EmulatorPlan.txt Q5: that it
-// reaches the processor is a guess).
+// Reading its status lets go of its interrupt, which the processor never
+// sees (IsInterrupting).
 //
 //////////////////////////////////////////////////////////////////////////
 uint8 CSFT::ReadSerial(uint32 uiRegister)

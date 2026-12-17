@@ -5,7 +5,7 @@
 #include "BaseLib/QueueTemplate.h"
 
 
-//EmulatorPlan.txt Q1 to Q3: guesses, until the microcontroller's program is found.
+//EmulatorPlan.txt Q1 to Q3: guesses, until Andre answers.
 #define SFT_KEYBOARD_NONE			0x00		//What is read when no key is waiting.
 #define SFT_KEYBOARD_MODIFIERS		0x80		//With the modifiers held: sent when they change.
 #define SFT_KEYBOARD_SHIFT			0x01

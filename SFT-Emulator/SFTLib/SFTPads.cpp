@@ -53,7 +53,8 @@ void CSFTPads::Reset(uint64 uiCycle)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Both pads take their buttons at once; only the one chosen is read.
+// Both pads take their buttons at once; only the one chosen is read.  A
+// whole read ends in four 1s, whatever is pressed.
 //
 //////////////////////////////////////////////////////////////////////////
 void CSFTPads::Latch(void)
@@ -62,7 +63,7 @@ void CSFTPads::Latch(void)
 
 	for (i = 0; i < SNES_CONTROLLERS; i++)
 	{
-		mauiLatched[i] = mauiButtons[i];
+		mauiLatched[i] = mauiButtons[i] | SFT_PADS_LAST_BITS;
 	}
 }
 

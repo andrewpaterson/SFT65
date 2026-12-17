@@ -43,7 +43,7 @@
 #define SFT_CLOCK_RATE			12500000	//Ticks a second: a tick is a cycle of the fast clock.
 #define SFT_SLOW_CYCLE_TICKS	2			//A cycle of the slow clock, 6.25MHz.
 
-#define SFT_OPEN_BUS			0xFF		//What an address with nothing at it reads (EmulatorPlan.txt Q4: a guess).
+#define SFT_OPEN_BUS			0xFF		//What an address with nothing at it reads (a resistor array pulls the bus up).
 
 
 class CDebugProfiler;

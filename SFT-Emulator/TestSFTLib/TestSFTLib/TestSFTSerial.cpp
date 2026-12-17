@@ -207,8 +207,9 @@ void TestSFTSerialPutch(void)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Bytes received by interrupt, as Andre65's SF_004_XMODEM does, with the
-// video's timer interrupting too: all of them, in order.
+// Bytes received by polling, all of them in order, with the chip's receive
+// interrupt on: it doesn't reach the processor, so only the video's timer
+// interrupts.
 //
 //////////////////////////////////////////////////////////////////////////
 void TestSFTSerialReceive(void)
@@ -217,32 +218,31 @@ void TestSFTSerialReceive(void)
 	{
 		0xA9, 0x10,					//0200	LDA #$10
 		0x8F, 0x03, 0x00, 0x30,		//0202	STA $300003
-		0xA9, 0x05,					//0206	LDA #$05		;A byte received interrupts.
+		0xA9, 0x05,					//0206	LDA #$05		;A byte received should interrupt.
 		0x8F, 0x02, 0x00, 0x30,		//0208	STA $300002
 		0x58,						//020C	CLI
-		0xCB,						//020D	WAI
-		0x80, 0xFD,					//020E	BRA $020D
+		0xAF, 0x01, 0x00, 0x30,		//020D	LDA $300001
+		0x29, 0x08,					//0211	AND #$08
+		0xF0, 0xF8,					//0213	BEQ $020D
+		0xAF, 0x00, 0x00, 0x30,		//0215	LDA $300000
+		0xA6, 0x10,					//0219	LDX $10
+		0x9D, 0x00, 0x04,			//021B	STA $0400,X
+		0xE6, 0x10,					//021E	INC $10
+		0x80, 0xEB,					//0220	BRA $020D
 	};
 	static const uint8	auiInterrupt[] =
 	{
-		0x48,						//0300	PHA
-		0xDA,						//0301	PHX
-		0xAF, 0x01, 0x00, 0x30,		//0302	LDA $300001
-		0x10, 0x0B,					//0306	BPL $0313
-		0xAF, 0x00, 0x00, 0x30,		//0308	LDA $300000
-		0xA6, 0x10,					//030C	LDX $10
-		0x9D, 0x00, 0x04,			//030E	STA $0400,X
-		0xE6, 0x10,					//0311	INC $10
-		0x8F, 0x02, 0x00, 0x28,		//0313	STA $280002
-		0xFA,						//0317	PLX
-		0x68,						//0318	PLA
-		0x40,						//0319	RTI
+		0x8F, 0x02, 0x00, 0x28,		//0300	STA $280002
+		0xE6, 0x11,					//0304	INC $11
+		0x40,						//0306	RTI
 	};
 	CSFT	cSFT;
 	uint8*	puiRAM;
 	uint8	auiBytes[200];
 	int		i;
 	int		iPass;
+	int		iTimers;
+	uint64	uiCycles;
 
 	for (i = 0; i < 200; i++)
 	{
@@ -253,12 +253,15 @@ void TestSFTSerialReceive(void)
 	{
 		puiRAM = TestSFTSerialProgram(&cSFT, auiProgram, sizeof(auiProgram), auiInterrupt, sizeof(auiInterrupt));
 		puiRAM[0x10] = 0;
+		puiRAM[0x11] = 0;
 		memset(&puiRAM[0x400], 0, 256);
 		cSFT.Write(0x280001, (iPass == 1) ? 0x80 : 0);
 		cSFT.GetSerial()->Send(auiBytes, 200);
 
-		//As long as 200 bytes take, and a timer interrupt more for the first to be noticed.
-		cSFT.Run((200 * TEST_SFT_SERIAL_TICKS) / ((iPass == 1) ? 1 : 2) + 13000);
+		//As long as 200 bytes take, and a little more for the last to be noticed.
+		uiCycles = cSFT.Run((200 * TEST_SFT_SERIAL_TICKS) / ((iPass == 1) ? 1 : 2) + 1000);
+		iTimers = (int)(uiCycles / 12500);
+		AssertTrue((puiRAM[0x11] == iTimers) || (puiRAM[0x11] == iTimers + 1));
 		AssertInt(200, puiRAM[0x10]);
 		AssertInt(0, memcmp(auiBytes, &puiRAM[0x400], 200));
 		AssertSize(0, cSFT.GetSerial()->NumWaiting());

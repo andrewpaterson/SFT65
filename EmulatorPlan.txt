@@ -1,5 +1,5 @@
 Status: finished 2026-12-17 — all eight steps built and tested
-Waiting on the user: the questions at the end, none of which stops the work
+Waiting on the user: Andre's answers to Q1 to Q3 and Q6, none of which stops the work
 
 SFT65816 emulator
 =================
@@ -66,10 +66,11 @@ D5	What HCP65's emulator and this one both need moves to CommonLibraries when th
 	copied.
 
 
-Questions for the user
-----------------------
+Questions, and the user's answers (2026-12-17)
+----------------------------------------------
 
-The work carries on with the answer in brackets.
+For Andre.  The emulator does what is in brackets until he answers; the keyboard microcontroller's source would answer
+the first three.
 
 Q1	What does the keyboard's microcontroller give when there is no key?  (0, and reading a key takes it.  It is also
 	guessed that a held key repeats after half a second, 11 times a second, that 16 keys can wait, and that the
@@ -77,16 +78,17 @@ Q1	What does the keyboard's microcontroller give when there is no key?  (0, and 
 Q2	How does it send the modifiers?  (A byte with bit 7 set when they change: bit 0 Shift, bit 1 Control, bit 2 Alt.)
 Q3	What does it send for the arrows, the function keys and Control with a letter?  (Nothing for the first two;
 	Control and a letter is 1 to 26.)
-Q4	What does reading an address with nothing at it give?  ($FF.)
-Q5	Can the serial chip interrupt the CPU?  (Yes, through U20, which the photos suggest.)
-Q6	Are the pads' second byte's bits the right way up?  It depends on a detail of a Quartus library part that isn't on
-	this machine.  (Yes: pressed is 1 in both bytes.)
-Q7	Should SFT go on GitHub, and if so public or private?  (Nothing is pushed until the user says.)
-Q8	Should the emulator have a page on the documentation website?  (Not yet.)
-Q9	Which way up is the card socket's detect switch, $380005 bit 7?  (0 with a card in and 1 without, the usual switch to
-	ground with a pull-up.)
-Q10	Should what a program writes to the SD card go back to the card's own file?  (No, as with HCP65's emulator: File >
-	Save Card or --keep-card writes it to the file they're given.)
-Q11	HCP65-IDE attaches only while a W65C816 configuration is chosen, so debugging Andre's programs, which WDC's
-	compiler builds, means opening another solution, and shows addresses and disassembly but no source lines.  Is that
-	enough?  (Yes: source lines would need WDC's symbol files read, or the programs built by the IDE's compiler.)
+Q6	With no button pressed, what do $380003 and $380004 read?  (The user: take a pressed button to be 1 in both, as he
+	may have put the pads' backwards bits right in the CPLD, with $380003's last four bits 1 too.  The design makes those
+	four 0 with a standard pad.)
+
+Answered.
+
+Q4	An address with nothing at it reads $FF: that is what the resistor array is for.
+Q5	The serial chip's interrupt is thought to be connected, but interrupts didn't work, sending or receiving.  So it
+	doesn't reach the processor here.
+Q7	Not on GitHub yet.
+Q8	No pages on the HCP65 website, ever: the board is unrelated to the HCP65.
+Q9	The detect switch is taken to be 0 with a card in.  A card has never been connected to the board.
+Q10	What a program writes to the SD card doesn't go back to the card's own file.
+Q11	Programs for the board should be built by the IDE, with their source in the debugger: ProgramsPlan.txt.

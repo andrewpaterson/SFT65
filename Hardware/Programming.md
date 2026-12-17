@@ -68,7 +68,8 @@ The W65C51N, with data, status, command and control at `$300000` to `$300003`.  
 
 - **Transmit empty is always 1** (a fault in the chip), so a program must wait the time a byte takes before sending the
   next, or the byte being sent is spoilt.
-- Whether its interrupt reaches the CPU is not certain.
+- **Its interrupts don't work**, sending or receiving: the line is thought to be connected to the CPU, but they didn't
+  arrive on the board.  Poll the status.
 
 ## Input and output
 
@@ -77,7 +78,7 @@ The W65C51N, with data, status, command and control at `$300000` to `$300003`.  
 | `$380000` | bit 6: 1 swaps the ROM and RAM0 | not driven |
 | `$380001` | the byte to send to the SD card | the byte received |
 | `$380002` | anything: sends and receives a byte | not driven |
-| `$380003` | | SNES pad: bits 7-4 are A, X, L, R; bits 3-0 are 0 |
+| `$380003` | | SNES pad: bits 7-4 are A, X, L, R; bits 3-0 are 1 |
 | `$380004` | | SNES pad: bits 7-0 are B, Y, Select, Start, Up, Down, Left, Right |
 | `$380005` | control, below | control, and bits 3 and 7 |
 | `$380007` | | the keyboard's byte |
@@ -93,11 +94,14 @@ Control, `$380005`, cleared by reset:
 | 6 | 1 lights the LED |
 | 7 | read only: the card socket's detect switch |
 
-- **SD card:** SPI mode 0, highest bit first.  A byte takes 64 CPU clocks at setting 0 and 8,192 at setting 7.  The sent
+- **SD card:** no card has been connected to the board yet, so all of this is from the design alone, with the detect
+  switch taken to be 0 with a card in.  SPI mode 0, highest bit first.  A byte takes 64 CPU clocks at setting 0 and 8,192 at setting 7.  The sent
   byte is shifted out of its register with zeros behind it, so write `$380001` before every `$380002`, with `$FF` to
   read.  Wait for bit 3 before writing either: `$380002` only sets the bit counter back, so a byte started too soon
   leaves the card part of the way through one until it is deselected.  The board sends eight clocks by itself at a reset.
 - **Pads:** the board reads the chosen pad over and over by itself, every 4,096 CPU clocks.  A pressed button is 1.
-  After choosing the other pad, wait for two whole reads (8,192 clocks) before believing the registers.
+  After choosing the other pad, wait for two whole reads (8,192 clocks) before believing the registers.  The design
+  turns the pad's line over once for `$380003`; whether it does for `$380004` depends on a Quartus part, and bits 3-0
+  would be 0 with a standard pad, so both are to be checked on the board.
 - **Keyboard:** the microcontroller sends ASCII on key down, with repeat, and the modifiers.  How it codes the
   modifiers, and what it gives when there is no key, are not known.

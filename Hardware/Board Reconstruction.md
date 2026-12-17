@@ -96,6 +96,7 @@ A UPDI programmer on the 6-pin header can read the chip's signature, which gives
    The wiring fits a dual non-inverting buffer such as a 74LVC2G34, turned half round on the adapter (S). The resistors'
    bands look like 10 ohm (G). It is not known whether the original clock tracks were cut.
 2. **A 9-pin resistor network** on the ACIA: eight pull-ups from D0-D7 (pins 18-25) to VDD (pin 15). Value unknown.
+   It is there so that an address with nothing at it reads `$FF`.
 
 Both changes only strengthen signals; neither changes the logic. The bare wire at CLK on the front is at the same hole as the
 buffer's resistor, so it is probably that resistor's lead.
@@ -223,7 +224,7 @@ So this is a lack of guaranteed margin (a hot board, or a slower replacement chi
 | CS0 | high | G |
 | XTAL1 | 1.8432 MHz | S |
 | RTS (8), CTS (9), TxD (10), RxD (12) | J15 pins 2, 6, 5, 4, counted from the end marked B: the order of a 5 V FTDI cable (TTL-232R-5V) | P |
-| /IRQ | unknown, see below | |
+| /IRQ | CPU /IRQ, probably through U20, see below | G |
 
 - `RAM_TEST.asm` writes control `$10`, commented 115200 baud. That value divides the crystal by 16, and
   1.8432 MHz / 16 = 115,200.
@@ -232,7 +233,8 @@ So this is a lack of guaranteed margin (a hot board, or a slower replacement chi
 - VID drives /IRQ both high and low, not open-drain. An ACIA /IRQ tied straight to the same net would fight it, so it is
   either unconnected or joined through a gate or diode. No software here uses ACIA interrupts on this board.
 - U20 is probably that gate (G): VID 48 and the ACIA's /IRQ on its inputs (pins 1 and 3), its two open-drain outputs
-  (pins 6 and 4) joined on CPU pin 4, and R3 (3K) pulling the line up. Then either chip can interrupt the CPU.
+  (pins 6 and 4) joined on CPU pin 4, and R3 (3K) pulling the line up. The line is thought to be connected, but the
+  ACIA's interrupts, sending and receiving, didn't work on the board.
 
 ## Video output
 
