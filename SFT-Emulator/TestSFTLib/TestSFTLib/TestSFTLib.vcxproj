@@ -74,6 +74,7 @@
   <ItemGroup>
     <ClCompile Include="TestSFTLib.cpp" />
     <ClCompile Include="TestSFT.cpp" />
+    <ClCompile Include="TestSFTVideo.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\CommonLibraries\Libraries\BaseLib\BaseLib.vcxproj">

@@ -7,6 +7,9 @@
     <ClCompile Include="TestSFT.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="TestSFTVideo.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">

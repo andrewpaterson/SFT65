@@ -4,9 +4,15 @@
     <ClCompile Include="SFT.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="SFTVideo.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTVideo.h">
       <Filter>Headers</Filter>
     </ClInclude>
   </ItemGroup>

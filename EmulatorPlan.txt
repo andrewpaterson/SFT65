@@ -1,5 +1,5 @@
-Status: in progress 2026-12-17 — steps 1 and 2 built (the repository, the machine's memory)
-Next: step 3, the video
+Status: in progress 2026-12-17 — steps 1 to 3 built (the repository, the machine's memory, its video)
+Next: step 4, the window
 Waiting on the user: the questions at the end, none of which stops the work
 
 SFT65816 emulator
@@ -29,7 +29,9 @@ Steps
 	HCP65's test sweep.  Test: Start.asm gets past the swap to main.  BUILT 2026-12-17: the loader is BaseLib's
 	CIntelHex.  RAM0 and RAM1 stay put as the processor's flat memory, RAM0's half a hole until the swap.
 3	Video: 320 x 200, 3-3-2 colour with the DAC's weights, eight pages, the two clock speeds and the timer interrupt.
-	Test: Maki matches the worked-out picture exactly, then circles' frames against saved ones.
+	Test: Maki matches the worked-out picture exactly, then circles' frames against saved ones.  BUILT 2026-12-17: all
+	64,000 pixels of Maki match.  A row is read from video RAM as its first line ends; its second line isn't read again,
+	so a page changed between the two shows from the next row.  The tests write their pictures to Output (*.ppm).
 4	The window: the machine on its own thread at real speed, reset, open ROM, --fast.
 5	Serial: the W65C51N with its transmit-empty fault, joined to a console or a file.
 6	The keyboard and the SNES pads.

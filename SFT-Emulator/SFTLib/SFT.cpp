@@ -18,7 +18,11 @@ void CSFT::Init(void)
 	mpuiRAM = (uint8*)calloc(SFT_RAM_SIZE, 1);
 	mpuiROM = (uint8*)malloc(SFT_MEMORY_SIZE);
 	memset(mpuiROM, 0xFF, SFT_MEMORY_SIZE);
+	mcVideo.Init();
 	muiInstructions = 0;
+	muiChunkEnd = 0;
+	muiClockCycle = 0;
+	muiClockTick = 0;
 	mcMPU.Init(SFTReadByte, SFTWriteByte, this, mpuiRAM, SFT_RAM_SIZE);
 	SetSwapped(false);
 }
@@ -31,6 +35,7 @@ void CSFT::Init(void)
 void CSFT::Kill(void)
 {
 	mcMPU.Kill();
+	mcVideo.Kill();
 	free(mpuiROM);
 	free(mpuiRAM);
 	mpuiROM = NULL;
@@ -81,7 +86,12 @@ bool CSFT::LoadROM(const char* szFilename, CChars* pszError)
 //////////////////////////////////////////////////////////////////////////
 void CSFT::Reset(void)
 {
+	CatchUpDevices();
+	muiClockTick = GetTicks();
+	muiClockCycle = mcMPU.NumCycles();
 	SetSwapped(false);
+	mcVideo.Reset(mcMPU.NumCycles());
+	DevicesChanged();
 	mcMPU.Reset();
 }
 
@@ -106,22 +116,98 @@ uint64 CSFT::Run(uint64 uiCycles)
 	bStepped = true;
 	while (bStepped && (mcMPU.NumCycles() < uiEnd))
 	{
-		bWaiting = mcMPU.IsWaiting();
-		bStepped = mcMPU.Step();
-		if (!bWaiting && !mcMPU.IsAtBreakpoint())
+		muiChunkEnd = NextDeviceEvent();
+		if (muiChunkEnd > uiEnd)
 		{
-			//Not a cycle of waiting, nor a return before an instruction at a breakpoint.
-			muiInstructions++;
+			muiChunkEnd = uiEnd;
 		}
+		do
+		{
+			bWaiting = mcMPU.IsWaiting();
+			if (bWaiting && !IsInterrupting())
+			{
+				//WAI: nothing happens before the chunk's end.
+				mcMPU.Idle(muiChunkEnd - mcMPU.NumCycles());
+				break;
+			}
+			bStepped = mcMPU.Step();
+			if (!bWaiting && !mcMPU.IsAtBreakpoint())
+			{
+				//Not a cycle of waiting, nor a return before an instruction at a breakpoint.
+				muiInstructions++;
+			}
+		}
+		while (bStepped && (mcMPU.NumCycles() < muiChunkEnd));
+		CatchUpDevices();
+		mcMPU.SetIRQ(IsInterrupting());
 	}
 	return mcMPU.NumCycles() - uiStart;
 }
 
 
 CFastW65C816* CSFT::GetMPU(void) { return &mcMPU; }
+CSFTVideo* CSFT::GetVideo(void) { return &mcVideo; }
 bool CSFT::IsSwapped(void) const { return mbSwapped; }
 uint64 CSFT::NumCycles(void) const { return mcMPU.NumCycles(); }
 uint64 CSFT::NumInstructions(void) const { return muiInstructions; }
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The board's time, in ticks of SFT_CLOCK_RATE since Init.
+//
+//////////////////////////////////////////////////////////////////////////
+uint64 CSFT::GetTicks(void) const
+{
+	uint64	uiCycles;
+
+	uiCycles = mcMPU.NumCycles() - muiClockCycle;
+	return muiClockTick + (mcVideo.IsFast() ? uiCycles : uiCycles * SFT_SLOW_CYCLE_TICKS);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Each device to the processor's time.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFT::CatchUpDevices(void)
+{
+	mcVideo.CatchUp(mcMPU.NumCycles());
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The next cycle one of the devices does something by itself.
+//
+//////////////////////////////////////////////////////////////////////////
+uint64 CSFT::NextDeviceEvent(void)
+{
+	return mcVideo.NextEvent();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// After the processor has changed a device: whether it interrupts and
+// when it next does something may have changed.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFT::DevicesChanged(void)
+{
+	uint64	uiEvent;
+
+	uiEvent = NextDeviceEvent();
+	if (uiEvent < muiChunkEnd)
+	{
+		muiChunkEnd = uiEvent;
+	}
+	mcMPU.SetIRQ(IsInterrupting());
+}
+
+
+bool CSFT::IsInterrupting(void) const { return mcVideo.IsInterrupting(); }
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -156,6 +242,8 @@ uint8* CSFT::MemoryAt(uint32 uiAddress)
 		return &mpuiRAM[SFT_MEMORY_SIZE + uiOffset];
 	case SFT_RAM0_OR_ROM:
 		return mbSwapped ? &mpuiROM[uiOffset] : &mpuiRAM[uiOffset];
+	case SFT_VIDEO_RAM:
+		return &mcVideo.GetMemory()[uiOffset];
 	default:
 		return NULL;
 	}
@@ -176,11 +264,16 @@ uint8 CSFT::Read(uint32 uiAddress)
 	{
 		return *puiMemory;
 	}
-	if ((uiAddress >> SFT_SELECT_SHIFT) == SFT_IO)
+	switch (uiAddress >> SFT_SELECT_SHIFT)
 	{
+	case SFT_VIDEO:
+		CatchUpDevices();
+		return mcVideo.Read(uiAddress);
+	case SFT_IO:
 		return ReadIO(uiAddress & SFT_IO_REGISTERS);
+	default:
+		return SFT_OPEN_BUS;
 	}
-	return SFT_OPEN_BUS;
 }
 
 
@@ -201,11 +294,33 @@ void CSFT::Write(uint32 uiAddress, uint8 uiValue)
 		{
 			*puiMemory = uiValue;
 		}
+		return;
 	}
-	else if ((uiAddress >> SFT_SELECT_SHIFT) == SFT_IO)
+	switch (uiAddress >> SFT_SELECT_SHIFT)
 	{
+	case SFT_VIDEO:
+		WriteVideo(uiAddress, uiValue);
+		break;
+	case SFT_IO:
 		WriteIO(uiAddress & SFT_IO_REGISTERS, uiValue);
+		break;
 	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// A video register.  One of them chooses the clock, so the time up to now
+// is counted first.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFT::WriteVideo(uint32 uiRegister, uint8 uiValue)
+{
+	CatchUpDevices();
+	muiClockTick = GetTicks();
+	muiClockCycle = mcMPU.NumCycles();
+	mcVideo.Write(uiRegister, uiValue);
+	DevicesChanged();
 }
 
 

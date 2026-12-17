@@ -7,6 +7,7 @@
 
 
 void TestSFT(void);
+void TestSFTVideo(void);
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -25,6 +26,7 @@ int __cdecl main(void)
 	MemoryInit();
 
 	TestSFT();
+	TestSFTVideo();
 
 	MemoryKill();
 	TypeConverterKill();

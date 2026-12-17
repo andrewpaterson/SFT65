@@ -69,9 +69,11 @@
   </PropertyGroup>
   <ItemGroup>
     <ClCompile Include="SFT.cpp" />
+    <ClCompile Include="SFTVideo.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h" />
+    <ClInclude Include="SFTVideo.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
