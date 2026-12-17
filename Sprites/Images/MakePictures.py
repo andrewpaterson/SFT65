@@ -11,7 +11,7 @@
 #less one, then the pixels.  A count of 0x8000 ends them.  Spans are the same without the pixels: one for each row of
 #the picture, from its first pixel to its last, to draw what is behind it again.
 #
-#Run it from this directory, with HCP65 beside SFT: python MakePictures.py
+#Run it from this directory, with HCP65 beside SFT65: python MakePictures.py
 import struct
 import zlib
 

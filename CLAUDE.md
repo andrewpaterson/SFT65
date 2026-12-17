@@ -1,4 +1,4 @@
-# SFT
+# SFT65
 
 Andre's SFT board, a single-board W65C816 computer, and the emulator for it.  It needs CommonLibraries checked out
 beside it (`../CommonLibraries`), and nothing from HCP65 but for the programs in `Sprites`.  The board's own software is
@@ -15,7 +15,7 @@ the Andre65 repository.
 - `SFTBoardLib/`: what a program for the board starts with: its start up and time, the pages, the pad.  A program's project
   lists its files.
 - `Sprites/`: a program for the board, Maki walking, built by HCP65-IDE into a ROM (its `README.md`).  It needs HCP65
-  beside SFT.
+  beside SFT65.
 
 ## Building and testing
 

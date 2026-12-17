@@ -3,9 +3,9 @@
 # Builds 32-bit (-m32, needs g++-multilib) by default.  Add -DBASELIB_64=ON
 # for a 64-bit build, in its own build directory:
 #
-#   cmake -S SFT/SFT-Emulator/TestSFTLib -B build/TestSFTLib64 -DBASELIB_64=ON
+#   cmake -S SFT65/SFT-Emulator/TestSFTLib -B build/TestSFTLib64 -DBASELIB_64=ON
 #
-#   cmake -S SFT/SFT-Emulator/TestSFTLib -B build/TestSFTLib -DCMAKE_BUILD_TYPE=Debug
+#   cmake -S SFT65/SFT-Emulator/TestSFTLib -B build/TestSFTLib -DCMAKE_BUILD_TYPE=Debug
 #   cmake --build build/TestSFTLib
 #   ctest --test-dir build/TestSFTLib -V
 #
@@ -20,7 +20,7 @@ cmake_minimum_required(VERSION 3.24)
 project(TestSFTLib CXX)
 
 
-# The emulator is in the SFT repository, which is beside CommonLibraries.
+# The emulator is in the SFT65 repository, which is beside CommonLibraries.
 get_filename_component(EMULATOR_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 include("${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonLibraries/CMake/Codaphela.cmake")
 

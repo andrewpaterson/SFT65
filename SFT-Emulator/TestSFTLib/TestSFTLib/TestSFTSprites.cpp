@@ -7,7 +7,7 @@
 #include "TestLib/Assert.h"
 
 
-//Input/Sprites.hex is SFT/Sprites' Release build (its Output folder's Sprites.hex): copy it here when that changes.
+//Input/Sprites.hex is SFT65/Sprites' Release build (its Output folder's Sprites.hex): copy it here when that changes.
 #define TEST_SFT_SPRITES_ROM		"Input/Sprites.hex"
 #define TEST_SFT_SPRITES_PICTURES	"../../../Sprites/Images/Pictures.hex"
 #define TEST_SFT_PIXELS				(SFT_VIDEO_WIDTH * SFT_VIDEO_HEIGHT)
@@ -282,7 +282,7 @@ static void TestSFTSpritesStage(STestSFTSprites* ps)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// SFT/Sprites' program: Maki stands, walks to the right edge behind the
+// SFT65/Sprites' program: Maki stands, walks to the right edge behind the
 // flower, all the way to the left one and back, with every frame drawn in
 // time and shown between two of the picture's.
 //

@@ -22,7 +22,7 @@ Circles		MainCircles.c, which make.bat has commented out: page flipping, reading
 Steps
 -----
 
-1	The repository: the board's documents (Hardware), licence, CLAUDE.md; SFT and Andre65 in CommonLibraries' repos.py.
+1	The repository: the board's documents (Hardware), licence, CLAUDE.md; SFT65 and Andre65 in CommonLibraries' repos.py.
 	BUILT 2026-12-17.
 2	The solution, SFTLib and TestSFTLib; memory: the Intel hex loader, ROM, RAM0, RAM1 and the ROM and RAM0 swap.  SFT in
 	HCP65's test sweep.  Test: Start.asm gets past the swap to main.  BUILT 2026-12-17: the loader is BaseLib's
@@ -56,7 +56,7 @@ The five expansion slots read as empty.
 Decided
 -------
 
-D1	The emulator is its own repository, SFT, beside HCP65 and Andre65; it needs only CommonLibraries to build (the
+D1	The emulator is its own repository, SFT65, beside HCP65 and Andre65; it needs only CommonLibraries to build (the
 	user, 2026-12-17).
 D2	Andre's CPLD files are in it.  Andre has agreed to their being published (the user, 2026-12-17).
 D3	The keyboard sends only what the board sends now: ASCII on key down, with repeat, and the modifiers (the user,
@@ -87,7 +87,7 @@ Answered.
 Q4	An address with nothing at it reads $FF: that is what the resistor array is for.
 Q5	The serial chip's interrupt is thought to be connected, but interrupts didn't work, sending or receiving.  So it
 	doesn't reach the processor here.
-Q7	On GitHub as SFT65, a repository the user made (public, LGPL with the GPL in COPYING).  The folder is still SFT.
+Q7	On GitHub as SFT65, a repository the user made (public, LGPL with the GPL in COPYING).  The folder is SFT65 too.
 Q8	No pages on the HCP65 website, ever: the board is unrelated to the HCP65.
 Q9	The detect switch is taken to be 0 with a card in.  A card has never been connected to the board.
 Q10	What a program writes to the SD card doesn't go back to the card's own file.

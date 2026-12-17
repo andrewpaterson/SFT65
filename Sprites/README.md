@@ -5,7 +5,7 @@ right across a stage, behind its flower.  The board has no blitter, so the proce
 the 210,000 clocks of a frame (in the emulator, the Release build).
 
 - `Sprites.cpp` is the program, `Pictures.asm` draws, and `../SFTBoardLib` starts it and keeps its time.
-- It needs HCP65 beside SFT, for Libc65 and the compiler, and HCP65-IDE to build it.  The emulator and its tests don't:
+- It needs HCP65 beside SFT65, for Libc65 and the compiler, and HCP65-IDE to build it.  The emulator and its tests don't:
   the tests run the built ROM in `TestSFTLib/Input/Sprites.hex`.
 
 ## Building and running

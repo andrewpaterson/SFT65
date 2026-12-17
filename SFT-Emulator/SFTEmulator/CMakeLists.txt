@@ -3,9 +3,9 @@
 #
 # 64-bit only: there is no 32-bit libX11 installed.  Needs libx11-dev.
 #
-#   cmake -S SFT/SFT-Emulator/SFTEmulator -B build/SFTEmulator -DCMAKE_BUILD_TYPE=Release
+#   cmake -S SFT65/SFT-Emulator/SFTEmulator -B build/SFTEmulator -DCMAKE_BUILD_TYPE=Release
 #   cmake --build build/SFTEmulator
-#   cd SFT/SFT-Emulator/SFTEmulator && ../../../build/SFTEmulator/SFTEmulator
+#   cd SFT65/SFT-Emulator/SFTEmulator && ../../../build/SFTEmulator/SFTEmulator
 #
 # SFT_EMULATOR_SECONDS=n closes the window after n seconds.
 #
@@ -20,7 +20,7 @@ cmake_minimum_required(VERSION 3.24)
 project(SFTEmulator CXX)
 
 
-# The emulator is in the SFT repository, which is beside CommonLibraries.
+# The emulator is in the SFT65 repository, which is beside CommonLibraries.
 get_filename_component(EMULATOR_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 include("${CMAKE_CURRENT_SOURCE_DIR}/../../../CommonLibraries/CMake/Codaphela.cmake")
 

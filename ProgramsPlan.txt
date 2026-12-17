@@ -57,9 +57,9 @@ Steps
 Questions for the user
 ----------------------
 
-Q1	Where should the programs live?  Answered 2026-12-17: in the SFT repository, Andre65 staying as it is.
+Q1	Where should the programs live?  Answered 2026-12-17: in the SFT65 repository, Andre65 staying as it is.
 Q2	The compiler's runtime library, Libc65, is in HCP65.  Answered 2026-12-17: the programs need HCP65 checked out beside
-	SFT; the emulator and its tests still don't.
+	SFT65; the emulator and its tests still don't.
 Q3	Which programs are brought over?  (a) Circles and Maki.  (b) Circles only.
 Q4	Where should printf go?  (a) To the serial port, which the emulator can send to a file or a terminal.  (b) To the
 	screen, with Andre65's font.
