@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="SFTEmulator.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTEmulatorRef.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTEmulatorRunner.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTEmulatorTick.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTEmulator_Linux.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTEmulator_Windows.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTMenuListener.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="SFTEmulator.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTEmulatorRunner.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTEmulatorTick.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTMenuListener.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source">
+      <UniqueIdentifier>{400f653e-b738-576b-8922-73a9424f6950}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Headers">
+      <UniqueIdentifier>{86e54c32-53af-5c8e-a9ec-a7aa57390a51}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

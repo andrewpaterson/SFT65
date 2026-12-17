@@ -1,0 +1,338 @@
+#include <string.h>
+#include "BaseLib/Logger.h"
+#include "StandardLib/ClassDefines.h"
+#include "StandardLib/Objects.h"
+#include "SupportLib/FontColours.h"
+#include "EmulatorDebugLib/DebugLaunch.h"
+#include "EmulatorLib/EmulatorFont.h"
+#include "WindowLib/ClearCanvasDraw.h"
+#include "WindowLib/GridContainer.h"
+#include "WindowLib/JewelImageGenerator.h"
+#include "WindowLib/JewelTheme.h"
+#include "SFTEmulator.h"
+
+
+//The window to start with: the picture four times as big, and room for the menu bar.
+#define SFT_EMULATOR_WINDOW_WIDTH	(SFT_VIDEO_WIDTH * 4 + 40)
+#define SFT_EMULATOR_WINDOW_HEIGHT	(SFT_VIDEO_HEIGHT * 4 + 80)
+
+
+//Open ROM's types of file.
+static SFileChooserType gasSFTEmulatorROMTypes[] =
+{
+	{ "Intel hex files (*.hex)", "hex" },
+	{ "All files", NULL },
+};
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The board, before anything is in its ROM.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::Init(void)
+{
+	PreInit();
+
+	mcSFT.Init();
+	mcRunner.Init(&mcSFT, NULL);
+	mszROM.Init();
+	memset(&msDialogLook, 0, sizeof(msDialogLook));
+	mbValid = false;
+	mbInputs = false;
+
+	PostInit();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The board's ROM and the window.  The devices are described by the XML
+// in szInputDirectory; pcNativeInput (the platform's keyboard and mouse)
+// is added to them.  Run fails if anything here did.
+// Call it once the app is in the root, so that what is made here is
+// built under the root rather than as an unrooted graph.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[])
+{
+	mbValid = ParseArguments(argc, argv) && MakeWindow(pcNativeFactory, pcSoundFactory) && MakeInput(pcNativeInput, szInputDirectory);
+	return mbValid;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
+{
+	const char*	szROM;
+	int			i;
+
+	for (i = 1; i < argc; i++)
+	{
+		if (strcmp(argv[i], SFT_EMULATOR_ARGUMENT_FAST) == 0)
+		{
+			mcRunner.SetFast(true);
+		}
+	}
+	szROM = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_ROM);
+	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// szFilename into the ROM, and the reset button.  Logged if it can't be:
+// the board is then left as it was.  The runner is paused, or not started.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::LoadROM(const char* szFilename)
+{
+	CChars	szError;
+	bool	bResult;
+
+	szError.Init();
+	bResult = mcSFT.LoadROM(szFilename, &szError);
+	if (bResult)
+	{
+		mcSFT.Reset();
+		mszROM.Set(szFilename);
+	}
+	else
+	{
+		gcLogger.Error2(__METHOD__, " Could not load the ROM [", szFilename, "]: ", szError.Text(), NULL);
+	}
+	szError.Kill();
+	return bResult;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The menu bar along the top, over the board's screen.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory)
+{
+	Ptr<CGridContainer>		pMain;
+	Ptr<CClearCanvasDraw>	pBackground;
+	Ptr<CFont>				pWhite;
+	Ptr<CFontColours>		pFontColours;
+
+	OMallocHeld<CEmulatorScreenDraw>(mpScreenDraw, (ARGB32)0);  //Coloured once there is a theme.
+	mpScreenDraw->SetScreen(mcSFT.GetVideo());
+	OMallocHeld<CSFTEmulatorTick>(mpTick, &mcRunner, mpScreenDraw);
+	pBackground = OMalloc<CClearCanvasDraw>(0);
+	OMallocHeld<CWindow>(mpWindow, "SFT Emulator", pcNativeFactory, pcSoundFactory, mpTick, pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
+	mpWindow->SetContinuous(true);  //The board runs and its screen changes without telling the window.
+	mpWindow->SetPartialRedraw(true);
+
+	//The font is white and coloured as it is drawn.
+	pWhite = GenerateEmulatorFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
+	if (pWhite.IsNull())
+	{
+		return false;
+	}
+	pFontColours = OMalloc<CFontColours>(pWhite);
+	mpTheme = CJewelTheme::CreateDarkTheme(mpWindow, pFontColours);
+	pBackground->SetColour(mpTheme->GetColour(TC_Panel));
+	mpScreenDraw->SetBackground(mpTheme->GetColour(TC_Editor));
+	msDialogLook.Init(&mpTheme, &mpTheme->GetFont());
+
+	OMallocHeld<CMenuBar>(mpMenuBar, mpWindow, mpTheme);
+	mpMenuBar->SetAlignment(CSH_Stretch, CSV_Stretch);
+	OMallocHeld<CCanvas>(mpScreen, mpWindow, mpScreenDraw);
+	mpScreen->SetDrawnEveryPaint(true);  //The board's screen changes without telling the canvas.
+	mpScreen->SetAlignment(CSH_Stretch, CSV_Stretch);
+	mpScreen->SetCanGetFocus(true);
+	pMain = OMalloc<CGridContainer>(mpWindow);
+	pMain->AddComponent(mpMenuBar, 0, 0, 1, 1, 1, 0);
+	pMain->AddComponent(mpScreen, 0, 1, 1, 1, 1, 1);
+	mpWindow->SetContainer(pMain);
+	mpWindow->GetFocus()->SetFocus(mpScreen);
+	return true;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The menus and the host's keyboard and mouse.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::MakeInput(CNativeInput* pcNativeInput, const char* szInputDirectory)
+{
+	bool	bResult;
+
+	mcMenuListener.Init(mpWindow, mpMenuBar, this, &mcRunner);
+	mpMenuBar->GetItemClickEvent()->Add(&mcMenuListener, &CSFTMenuListener::MenuItemClicked);
+
+	OMallocHeld<CInput>(mpInput, (CNativeInput*)NULL);
+	bResult = mpInput->Read((char*)szInputDirectory);
+	mpInput->AddNativeInput(pcNativeInput);
+	OMallocHeld<CWindowInputSource>(mpInputSource, mpInput);
+	mcComponentInput.Init(&mpInputSource, &mpWindow);
+	mbInputs = true;
+	mcComponentInput.AddKeyboards();
+	mcComponentInput.AddMice();
+	mcComponentInput.SetRepeat(COMPONENT_INPUT_REPEAT_DELAY, COMPONENT_INPUT_REPEAT_PERIOD);
+	mpWindow->SetComponentInput(&mcComponentInput);
+	mpWindow->SetWindowSize(SFT_EMULATOR_WINDOW_WIDTH, SFT_EMULATOR_WINDOW_HEIGHT);
+	return bResult;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::Class(void)
+{
+	U_Unknown(CSFT, mcSFT);
+	U_Unknown(CSFTEmulatorRunner, mcRunner);
+	U_String(mszROM);
+	M_Pointer(mpWindow);
+	M_Pointer(mpTheme);
+	U_Pointer(msDialogLook.pcTheme);
+	U_Pointer(msDialogLook.pcDimFont);
+	U_Pointer(msDialogLook.pcWatcher);
+	M_Pointer(mpMenuBar);
+	U_Unknown(CSFTMenuListener, mcMenuListener);
+	M_Pointer(mpTick);
+	M_Pointer(mpScreenDraw);
+	M_Pointer(mpScreen);
+	M_Pointer(mpFileChooser);
+	M_Pointer(mpMessageDialog);
+	M_Pointer(mpInput);
+	M_Pointer(mpInputSource);
+	U_Unknown(CComponentInput, mcComponentInput);
+	U_Bool(mbValid);
+	U_Bool(mbInputs);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Only this object's own members: the window, the menu bar and the input
+// may already be freed (Run let go of them).
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::Free(void)
+{
+	if (mbInputs)
+	{
+		if (mpMenuBar.IsNotNull())
+		{
+			mpMenuBar->GetItemClickEvent()->Remove(&mcMenuListener);
+		}
+		mcMenuListener.Kill();
+		mcComponentInput.Kill();
+	}
+	msDialogLook.Kill();
+	mszROM.Kill();
+	mcRunner.Kill();
+	mcSFT.Kill();
+}
+
+
+bool CSFTEmulatorApp::Save(CObjectWriter* pcFile) { return false; }
+bool CSFTEmulatorApp::Load(CObjectReader* pcFile) { return false; }
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// Runs the board and the window's ticks until the window closes (if Setup
+// worked), then takes the menus' listener and the component input out of
+// the window.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::Run(void)
+{
+	if (mbValid)
+	{
+		mbValid = mcRunner.Start();
+	}
+	if (mbValid)
+	{
+		mpWindow->Show();
+	}
+	mcRunner.Stop();
+
+	if (mbInputs)
+	{
+		mpWindow->CancelPosted(this);
+		mpMenuBar->GetItemClickEvent()->Remove(&mcMenuListener);
+		mpWindow->SetComponentInput(NULL);
+	}
+	return mbValid;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The Open ROM dialog, from a tick.  The board is reset with the ROM
+// chosen in it; with one that can't be read it goes on as it was.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::ShowOpenROM(void)
+{
+	CColourFormatHelper	cFormat;
+	Ptr<CImageCel>		pFolderIcon;
+	Ptr<CImageCel>		pFileIcon;
+	bool				bLoaded;
+
+	mpWindow->GetColourFormat(&cFormat);
+	pFolderIcon = CJewelImageGenerator::CreateFolder(mpTheme->GetColour(TC_Icon), &cFormat);
+	pFileIcon = CJewelImageGenerator::CreateFile(mpTheme->GetColour(TC_Icon), &cFormat);
+	OMallocHeld<CFileChooser>(mpFileChooser, mpWindow, &msDialogLook, "Open ROM", false, mszROM.Text(), gasSFTEmulatorROMTypes, sizeof(gasSFTEmulatorROMTypes) / sizeof(SFileChooserType), pFolderIcon, pFileIcon);
+	if (mpFileChooser->Show())
+	{
+		mcRunner.Pause();
+		bLoaded = LoadROM(mpFileChooser->GetChosen());
+		mcRunner.Resume();
+		if (!bLoaded)
+		{
+			ShowMessage("Open ROM", "That file is not an Intel hex file that fits in the ROM.");
+		}
+	}
+	mpFileChooser = NULL;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// szMessage and an OK button, from a tick.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::ShowMessage(const char* szTitle, const char* szMessage)
+{
+	OMallocHeld<CMessageDialog>(mpMessageDialog, mpWindow, &msDialogLook, szTitle, szMessage);
+	mpMessageDialog->GetDialog()->SetCancelCaption(NULL);
+	mpMessageDialog->Show();
+	mpMessageDialog = NULL;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The emulator, held by the root while it runs.  False if it couldn't.
+//
+//////////////////////////////////////////////////////////////////////////
+bool SFTEmulatorRun(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[])
+{
+	Ptr<CSFTEmulatorApp>	pApp;
+	bool					bResult;
+
+	//Validating every object each time one changes is too slow for the text's glyphs.  They are validated once at the end.
+	gcObjects.DisableValidation();
+
+	pApp = OMallocHeldByRoot<CSFTEmulatorApp>();
+	bResult = pApp->Setup(pcNativeFactory, pcSoundFactory, pcNativeInput, szInputDirectory, argc, argv) && pApp->Run();
+	ORoot()->Remove(pApp);
+	pApp = NULL;
+
+	gcObjects.EnableValidation();
+	gcObjects.ValidateObjectsConsistency();
+	return bResult;
+}

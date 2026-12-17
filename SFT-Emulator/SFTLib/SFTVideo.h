@@ -2,6 +2,7 @@
 #define __SFT_VIDEO_H__
 #include "BaseLib/Mutex.h"
 #include "BaseLib/PrimitiveTypes.h"
+#include "EmulatorLib/EmulatorScreen.h"
 
 
 #define SFT_VIDEO_MEMORY_SIZE		0x80000		//512KB, shown a 64KB page at a time.
@@ -34,9 +35,9 @@
 //each write to a register.  Each row of the picture is read from the video RAM as its first line ends, so a page
 //changed part way down a frame changes the rows below.
 //
-//The frames are for the host: GetFrame gives the last whole one, under a lock, as the host may take them on another
-//thread; NumFrames takes the lock too.
-class CSFTVideo
+//The frames are for the host (CEmulatorScreen): GetFrame gives the last whole one, under a lock, as the host may take them
+//on another thread; NumFrames and IsSignal take the lock too.  There is a picture from the end of the first frame.
+class CSFTVideo : public CEmulatorScreen
 {
 protected:
 	uint8*	mpuiMemory;
@@ -68,8 +69,10 @@ public:
 	uint8	GetPage(void) const;
 	uint8*	GetMemory(void);
 
-	bool	GetFrame(uint32* puiDest, uint32 uiMaxWidth, uint32 uiMaxHeight, uint32* puiWidth, uint32* puiHeight);
-	uint64	NumFrames(void);
+	bool	GetFrame(uint32* puiDest, uint32 uiMaxWidth, uint32 uiMaxHeight, uint32* puiWidth, uint32* puiHeight) override;
+	uint64	NumFrames(void) override;
+	bool	IsSignal(void) override;
+	uint32	GetPixelRepeat(void) const override;
 
 	static uint32	GetColour(uint8 uiPixel);
 

@@ -1,0 +1,82 @@
+#ifndef __SFT_EMULATOR_H__
+#define __SFT_EMULATOR_H__
+#include "StandardLib/Object.h"
+#include "StandardLib/Pointer.h"
+#include "InputLib/Input.h"
+#include "InputLib/NativeInput.h"
+#include "WindowLib/Canvas.h"
+#include "WindowLib/ComponentInput.h"
+#include "WindowLib/FileChooser.h"
+#include "WindowLib/MenuBar.h"
+#include "WindowLib/MessageDialog.h"
+#include "WindowLib/NativeSoundFactory.h"
+#include "WindowLib/NativeWindowFactory.h"
+#include "WindowLib/Window.h"
+#include "WindowLib/WindowInputSource.h"
+#include "EmulatorLib/EmulatorScreenDraw.h"
+#include "SFTLib/SFT.h"
+#include "SFTEmulatorRunner.h"
+#include "SFTEmulatorTick.h"
+#include "SFTMenuListener.h"
+
+
+//Relative to the emulator's directory (SFT-Emulator/SFTEmulator), as Visual Studio runs it.
+#define SFT_EMULATOR_ROM			"../TestSFTLib/TestSFTLib/Input/Maki.hex"	//Without --rom.
+#define SFT_EMULATOR_ARGUMENT_ROM	"--rom"			//The program: an Intel hex file, as Andre65's make.bat makes.
+#define SFT_EMULATOR_ARGUMENT_FAST	"--fast"		//The board runs as fast as the host can, not at its clock's rate.
+#define SFT_EMULATOR_ARGUMENT_GDI	"--gdi"			//The window drawn and presented through GDI (X11Lib on Linux), not Vulkan.
+
+
+//The emulator: the SFT board in a window with a menu bar, which shows what the board's VGA connector does, as big as fits
+//by a whole number.  SFTEmulatorRun makes it, adds it to the root, runs it and removes it from the root.  The board runs
+//on a thread of its own (CSFTEmulatorRunner) while the window shows, and anything else that changes it pauses that first.
+class CSFTEmulatorApp : public CObject
+{
+CONSTRUCTABLE(CSFTEmulatorApp);
+DESTRUCTABLE(CSFTEmulatorApp);
+protected:
+	CSFT						mcSFT;
+	CSFTEmulatorRunner			mcRunner;
+	CChars						mszROM;				//The file the ROM was read from.
+	Ptr<CWindow>				mpWindow;
+	Ptr<CWindowTheme>			mpTheme;
+	SDialogLook					msDialogLook;
+	Ptr<CMenuBar>				mpMenuBar;
+	CSFTMenuListener			mcMenuListener;
+	Ptr<CSFTEmulatorTick>		mpTick;
+	Ptr<CEmulatorScreenDraw>	mpScreenDraw;
+	Ptr<CCanvas>				mpScreen;
+	Ptr<CFileChooser>			mpFileChooser;		//While it's shown.
+	Ptr<CMessageDialog>			mpMessageDialog;	//While it's shown.
+	Ptr<CInput>					mpInput;
+	Ptr<CWindowInputSource>		mpInputSource;
+	CComponentInput				mcComponentInput;
+	bool						mbValid;
+	bool						mbInputs;			//The menu listener and the component input are initialised.
+
+public:
+	void	Init(void);
+	bool	Setup(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[]);
+	void	Class(void) override;
+	void	Free(void) override;
+
+	bool	Save(CObjectWriter* pcFile) override;
+	bool	Load(CObjectReader* pcFile) override;
+
+	bool	Run(void);
+
+	void	ShowOpenROM(void);
+
+protected:
+	bool	ParseArguments(int argc, char* argv[]);
+	bool	LoadROM(const char* szFilename);
+	bool	MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory);
+	bool	MakeInput(CNativeInput* pcNativeInput, const char* szInputDirectory);
+	void	ShowMessage(const char* szTitle, const char* szMessage);
+};
+
+
+bool SFTEmulatorRun(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* pcSoundFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[]);
+
+
+#endif // __SFT_EMULATOR_H__

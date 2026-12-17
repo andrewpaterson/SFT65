@@ -1,5 +1,5 @@
-Status: in progress 2026-12-17 — steps 1 to 3 built (the repository, the machine's memory, its video)
-Next: step 4, the window
+Status: in progress 2026-12-17 — steps 1 to 4 built (the repository, the machine's memory, its video, its window)
+Next: step 5, serial
 Waiting on the user: the questions at the end, none of which stops the work
 
 SFT65816 emulator
@@ -32,7 +32,10 @@ Steps
 	Test: Maki matches the worked-out picture exactly, then circles' frames against saved ones.  BUILT 2026-12-17: all
 	64,000 pixels of Maki match.  A row is read from video RAM as its first line ends; its second line isn't read again,
 	so a page changed between the two shows from the next row.  The tests write their pictures to Output (*.ppm).
-4	The window: the machine on its own thread at real speed, reset, open ROM, --fast.
+4	The window: the machine on its own thread at real speed, reset, open ROM, --fast.  BUILT 2026-12-17: SFTEmulator, on
+	Windows and Linux, and SFTEmulatorRef, drawn in memory, for checks.  The thread, the screen and the window's font are
+	CommonLibraries' new EmulatorLib, moved there from HCP65's emulator (D5), as are the SNES controllers' keys for step
+	6; TestHCP65Lib and the new TestEmulatorLib pass.
 5	Serial: the W65C51N with its transmit-empty fault, joined to a console or a file.
 6	The keyboard and the SNES pads.
 7	The SD card: a card image over SPI.
