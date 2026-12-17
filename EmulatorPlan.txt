@@ -1,5 +1,5 @@
-Status: in progress 2026-12-17 — step 1 built (the repository)
-Next: step 2, the machine's memory
+Status: in progress 2026-12-17 — steps 1 and 2 built (the repository, the machine's memory)
+Next: step 3, the video
 Waiting on the user: the questions at the end, none of which stops the work
 
 SFT65816 emulator
@@ -26,7 +26,8 @@ Steps
 1	The repository: the board's documents (Hardware), licence, CLAUDE.md; SFT and Andre65 in CommonLibraries' repos.py.
 	BUILT 2026-12-17.
 2	The solution, SFTLib and TestSFTLib; memory: the Intel hex loader, ROM, RAM0, RAM1 and the ROM and RAM0 swap.  SFT in
-	HCP65's test sweep.  Test: Start.asm gets past the swap to main.
+	HCP65's test sweep.  Test: Start.asm gets past the swap to main.  BUILT 2026-12-17: the loader is BaseLib's
+	CIntelHex.  RAM0 and RAM1 stay put as the processor's flat memory, RAM0's half a hole until the swap.
 3	Video: 320 x 200, 3-3-2 colour with the DAC's weights, eight pages, the two clock speeds and the timer interrupt.
 	Test: Maki matches the worked-out picture exactly, then circles' frames against saved ones.
 4	The window: the machine on its own thread at real speed, reset, open ROM, --fast.
