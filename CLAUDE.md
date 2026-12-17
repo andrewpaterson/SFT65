@@ -1,0 +1,74 @@
+# SFT
+
+Andre's SFT board, a single-board W65C816 computer, and the emulator for it.  It needs CommonLibraries checked out
+beside it (`../CommonLibraries`), and nothing from HCP65.  The board's own software is the Andre65 repository.
+
+## Layout
+
+- `EmulatorPlan.txt`: the plan, its decisions and its questions for the user.
+- `Hardware/`: what is known of the board.  `Programming.md` is what a program sees, and what the emulator does;
+  `Board Reconstruction.md` is the chips and how sure each connection is.  Andre's CPLD projects are kept as he wrote
+  them: don't edit them.
+- `SFT-Emulator/`: `SFTLib` (the machine), `SFTEmulator` (the window) and `TestSFTLib`, all in `SFTEmulator.sln`.
+
+## Building and testing
+
+- Visual Studio: `SFT-Emulator/SFTEmulator.sln`, Release MSVC-x64.  TestSFTLib runs from its project folder.
+- HCP65's `Tests/Sweep.py` runs TestSFTLib with the other repositories' suites.
+
+## Rules for the code
+
+- Before declaring a class or struct that holds other things (a list, a pool, a cache, a buffer kept) or hands
+  out memory, look for one that exists: read the facilities page
+  (`../CommonLibraries/Libraries/BaseLib/Docs/libraries/facilities.md`) and Choosing a Container (`baselib/choosing.md`
+  beside it), and run `hcp65index -classes <words> [-holds pointer,count,self] <solution.sln>` (HCP65-IDE's
+  `hcp65index`; `../HCP65-IDE/HCP65IDE/HCP65IDE/Docs/ide/analysis.md`, "Finding a class that already exists").  If a
+  new one is written all the same, its commit message says what was looked for and why what was found wouldn't do
+  (CommonLibraries' `ExistingFacilitiesPlan.txt` step 3).
+- What the board does comes from its CPLD projects.  A guess about the board is one constant or one small function,
+  with a question in the plan.
+
+## Working in these repositories
+
+<!-- This section is the same in every Codaphela repository's CLAUDE.md: change them together. -->
+
+- Several Claude sessions work in these checkouts at once, on the main branch (no private branches or worktrees).
+  Run `git status` before touching a file and leave other sessions' uncommitted work alone.  Stage and commit only
+  your own files, by path: `git add <paths>` and `git commit -m "..." -- <paths>`; never `git add -u`/`-A` or
+  `commit -a`, and not `repos.py commit` (it stages everything).  Check `git show --stat HEAD` after.
+- Commit messages have no Co-Authored-By line.  Make commits logical: one change each, its tests with it.
+- Bring work from a copy into the main checkout with a 3-way merge (`git merge-file`, or `diff -u base mine |
+  patch`), never by copying files over it: another session may have changed the target since.
+- Before building a step of a shared plan, `git fetch` and read `git log HEAD..origin/<branch>` for the plan's
+  files: a session on another machine may have done it.
+- Every plan starts with its status lines, before its title: `Status: <state> <date> — <what is done, or why>`, the
+  state one of in progress, not started, parked, finished, won't do or reference (a record or rulings), then
+  `Next:` and `Waiting on the user:` lines when there are any.  A new plan is written with them, and the commit that
+  builds a step of a plan, or parks or ends it, updates them (a finished plan kept as a record has the Status line
+  only).  `python3 ../CommonLibraries/plans.py` lists every repository's plans from them (the plan of plans; `-all` adds the finished
+  ones).
+- The shared build folders (`../build/*`) can hold binaries linked from another session's half-finished edits.  A
+  failure seen only there: build the same sources in a private build folder; if that passes, rebuild the shared one
+  clean.  Tests rewrite `Output/` in their project folder: run from a copy of that folder when another session may
+  be running the same suite.
+- Build, run and measure in Release x64 by default; Debug for full test sweeps or chasing a problem.  Say which build
+  a number came from.  A speed claim that feeds a decision needs a like-for-like A/B (same commit but the change, in
+  the whole test program) judged by instruction counts (callgrind) with the clock beside them.
+- A decision the user states while planning settles that question only: plan with them, and wait to be told to
+  build.
+- Put decisions to the user one at a time, each explained plainly (what changes, what it costs), with the
+  recommended option first, especially outside their speciality.
+- Show images as full `file://` paths to the real files; don't make enlarged copies.
+- Every tracked file says what it is (`HCP65/Website/tools/check_files.py`, in the website's build): an item of its
+  project (plans and notes too), test data, or a row of the `README.md` of a folder above it, whose table
+  (`| Files | Are | From |`) says source, generated (with the command and its inputs) or third-party (with where from
+  and which version).
+- Code files are LF.  `.sln`, `.vcxproj` and `.filters` keep their own line endings and BOM: most are CRLF with a BOM,
+  but some are LF (WindowLib's, the IDE's, LogiCim's, many of HCP65's) and some `.sln` have no BOM.  Edit them as
+  bytes, matching the file (`git ls-files --eol` says which), and check `git diff --stat` shows only your lines.
+  Test `Input` files are kept byte for byte.
+- A thread object (a `CWorkerThreadJobs` or `CNativeThread` field or global) is marked for the Analyse command's
+  ThreadRole check (`BaseLib/ThreadRole.h`; CommonLibraries' `ThreadSafetyPlan.txt` step 26): `THREAD_NAME(Name);`
+  beside it declares its thread and `THREAD_ROLE(Name);` goes on the line above it; a function handing a job on to it
+  through a function pointer has `THREAD_RUNS(Name);` above its declaration, and one waiting for a thread by other
+  means (a condition variable) `THREAD_WAITS(Name);`.  A mark goes before a declaration, never in a function's body.

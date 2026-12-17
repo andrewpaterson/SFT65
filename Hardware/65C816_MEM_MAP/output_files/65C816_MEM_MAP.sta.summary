@@ -1,0 +1,141 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Setup 'CPU_CLOCK'
+Slack : -33.000
+TNS   : -348.000
+
+Type  : Setup '74193:inst54|23'
+Slack : -23.000
+TNS   : -398.500
+
+Type  : Setup '74193:inst58|23'
+Slack : -12.000
+TNS   : -192.000
+
+Type  : Setup '74193:inst58|24'
+Slack : -12.000
+TNS   : -192.000
+
+Type  : Setup '74193:inst58|25'
+Slack : -12.000
+TNS   : -192.000
+
+Type  : Setup '74193:inst58|26'
+Slack : -12.000
+TNS   : -192.000
+
+Type  : Setup '74161:inst19|p74161:sub|8'
+Slack : -12.000
+TNS   : -168.000
+
+Type  : Setup '74161:inst19|p74161:sub|9'
+Slack : -12.000
+TNS   : -168.000
+
+Type  : Setup '74161:inst30|p74161:sub|6'
+Slack : -12.000
+TNS   : -48.000
+
+Type  : Hold '74161:inst30|p74161:sub|6'
+Slack : -20.000
+TNS   : -120.000
+
+Type  : Hold 'CPU_CLOCK'
+Slack : -15.000
+TNS   : -15.000
+
+Type  : Hold '74193:inst54|23'
+Slack : -12.000
+TNS   : -40.000
+
+Type  : Hold '74193:inst58|26'
+Slack : -12.000
+TNS   : -36.000
+
+Type  : Hold '74193:inst58|25'
+Slack : -12.000
+TNS   : -24.000
+
+Type  : Hold '74193:inst58|24'
+Slack : -12.000
+TNS   : -12.000
+
+Type  : Hold '74161:inst19|p74161:sub|8'
+Slack : 5.000
+TNS   : 0.000
+
+Type  : Hold '74161:inst19|p74161:sub|9'
+Slack : 5.000
+TNS   : 0.000
+
+Type  : Hold '74193:inst58|23'
+Slack : 5.000
+TNS   : 0.000
+
+Type  : Recovery '74161:inst19|p74161:sub|8'
+Slack : -9.500
+TNS   : -76.000
+
+Type  : Recovery '74161:inst19|p74161:sub|9'
+Slack : -9.500
+TNS   : -76.000
+
+Type  : Recovery '74161:inst30|p74161:sub|6'
+Slack : 6.500
+TNS   : 0.000
+
+Type  : Removal '74161:inst30|p74161:sub|6'
+Slack : -14.000
+TNS   : -84.000
+
+Type  : Removal '74161:inst19|p74161:sub|8'
+Slack : 2.000
+TNS   : 0.000
+
+Type  : Removal '74161:inst19|p74161:sub|9'
+Slack : 2.000
+TNS   : 0.000
+
+Type  : Minimum Pulse Width '74193:inst54|23'
+Slack : -5.500
+TNS   : -396.000
+
+Type  : Minimum Pulse Width 'CPU_CLOCK'
+Slack : -5.500
+TNS   : -235.000
+
+Type  : Minimum Pulse Width '74193:inst58|26'
+Slack : -5.500
+TNS   : -209.000
+
+Type  : Minimum Pulse Width '74193:inst58|25'
+Slack : -5.500
+TNS   : -198.000
+
+Type  : Minimum Pulse Width '74193:inst58|24'
+Slack : -5.500
+TNS   : -187.000
+
+Type  : Minimum Pulse Width '74161:inst19|p74161:sub|8'
+Slack : -5.500
+TNS   : -176.000
+
+Type  : Minimum Pulse Width '74161:inst19|p74161:sub|9'
+Slack : -5.500
+TNS   : -176.000
+
+Type  : Minimum Pulse Width '74193:inst58|23'
+Slack : -5.500
+TNS   : -176.000
+
+Type  : Minimum Pulse Width 'A0'
+Slack : -5.500
+TNS   : -77.000
+
+Type  : Minimum Pulse Width '74161:inst30|p74161:sub|6'
+Slack : -5.500
+TNS   : -66.000
+
+------------------------------------------------------------

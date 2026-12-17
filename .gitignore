@@ -1,0 +1,34 @@
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.opendb
+*.suo
+*.sdf
+*.opensdf
+*ipch
+*.swp
+*.vcxproj.user
+
+# MSBuild output for every project and platform (Win32: Debug/Release, x64: x64/Debug, x64/Release)
+[Dd]ebug/
+[Rr]elease/
+[Rr]eference/
+x64/
+
+# Logs written by the emulator and the tests
+Log.txt
+
+# Files the emulator and the tests write
+Output/
+
+# Quartus's working folders (Hardware/)
+db/
+incremental_db/
+*.qws
+
+# The HCP65 IDE's own files for whoever opened the solution: what is open and chosen, and their settings.
+*.hcp65workspace
+*.hcp65user
+
+# The counts of the last Analyse Solution run, beside the first solution (the IDE and hcp65index -analyse write them).
+*.analysis

@@ -1,0 +1,105 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Setup 'dff2:inst32|3'
+Slack : -20.500
+TNS   : -699.500
+
+Type  : Setup 'TIMER_IRQ:inst43|dff2:inst24|3'
+Slack : -12.000
+TNS   : -144.000
+
+Type  : Setup 'HSYNC:inst34|74161:inst25|p74161:sub|6'
+Slack : -12.000
+TNS   : -120.000
+
+Type  : Setup '25MHZ'
+Slack : -12.000
+TNS   : -12.000
+
+Type  : Setup 'TIMER_IRQ:inst43|dff2:inst28|3'
+Slack : -3.500
+TNS   : -3.500
+
+Type  : Setup '12'
+Slack : 4.500
+TNS   : 0.000
+
+Type  : Hold '25MHZ'
+Slack : -14.000
+TNS   : -14.000
+
+Type  : Hold '12'
+Slack : -12.000
+TNS   : -12.000
+
+Type  : Hold 'dff2:inst32|3'
+Slack : -4.000
+TNS   : -12.000
+
+Type  : Hold 'TIMER_IRQ:inst43|dff2:inst28|3'
+Slack : -4.000
+TNS   : -4.000
+
+Type  : Hold 'HSYNC:inst34|74161:inst25|p74161:sub|6'
+Slack : 5.000
+TNS   : 0.000
+
+Type  : Hold 'TIMER_IRQ:inst43|dff2:inst24|3'
+Slack : 5.000
+TNS   : 0.000
+
+Type  : Recovery 'TIMER_IRQ:inst43|dff2:inst24|3'
+Slack : -32.000
+TNS   : -384.000
+
+Type  : Recovery 'HSYNC:inst34|74161:inst25|p74161:sub|6'
+Slack : -32.000
+TNS   : -320.000
+
+Type  : Recovery 'dff2:inst32|3'
+Slack : -32.000
+TNS   : -288.000
+
+Type  : Removal 'dff2:inst32|3'
+Slack : 16.000
+TNS   : 0.000
+
+Type  : Removal 'HSYNC:inst34|74161:inst25|p74161:sub|6'
+Slack : 25.000
+TNS   : 0.000
+
+Type  : Removal 'TIMER_IRQ:inst43|dff2:inst24|3'
+Slack : 25.000
+TNS   : 0.000
+
+Type  : Minimum Pulse Width 'dff2:inst32|3'
+Slack : -5.500
+TNS   : -561.000
+
+Type  : Minimum Pulse Width 'TIMER_IRQ:inst43|dff2:inst24|3'
+Slack : -5.500
+TNS   : -132.000
+
+Type  : Minimum Pulse Width 'HSYNC:inst34|74161:inst25|p74161:sub|6'
+Slack : -5.500
+TNS   : -110.000
+
+Type  : Minimum Pulse Width 'A0'
+Slack : -5.500
+TNS   : -99.000
+
+Type  : Minimum Pulse Width '12'
+Slack : -5.500
+TNS   : -22.000
+
+Type  : Minimum Pulse Width '25MHZ'
+Slack : -5.500
+TNS   : -20.000
+
+Type  : Minimum Pulse Width 'TIMER_IRQ:inst43|dff2:inst28|3'
+Slack : -5.500
+TNS   : -11.000
+
+------------------------------------------------------------
