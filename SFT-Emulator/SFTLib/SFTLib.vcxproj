@@ -69,10 +69,18 @@
   </PropertyGroup>
   <ItemGroup>
     <ClCompile Include="SFT.cpp" />
+    <ClCompile Include="SFTKeyboard.cpp" />
+    <ClCompile Include="SFTPads.cpp" />
+    <ClCompile Include="SFTSerial.cpp" />
+    <ClCompile Include="SFTSerialLine.cpp" />
     <ClCompile Include="SFTVideo.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h" />
+    <ClInclude Include="SFTKeyboard.h" />
+    <ClInclude Include="SFTPads.h" />
+    <ClInclude Include="SFTSerial.h" />
+    <ClInclude Include="SFTSerialLine.h" />
     <ClInclude Include="SFTVideo.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

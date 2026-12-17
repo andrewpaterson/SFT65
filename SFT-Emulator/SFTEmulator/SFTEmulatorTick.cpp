@@ -1,21 +1,20 @@
 #include <stdlib.h>
 #include "StandardLib/ClassDefines.h"
 #include "WindowLib/Window.h"
-#include "SFTEmulatorRunner.h"
-#include "SFTEmulatorTick.h"
+#include "SFTEmulator.h"
 
 
 //////////////////////////////////////////////////////////////////////////
 //
 //
 //////////////////////////////////////////////////////////////////////////
-void CSFTEmulatorTick::Init(CSFTEmulatorRunner* pcRunner, Ptr<CEmulatorScreenDraw> pScreen)
+void CSFTEmulatorTick::Init(CSFTEmulatorApp* pcApp, CSFTEmulatorRunner* pcRunner)
 {
 	PreInit();
 
 	CWindowTick::Init();
+	mpcApp = pcApp;
 	mpcRunner = pcRunner;
-	mpScreen = pScreen;
 	miStopTime = getenv("SFT_EMULATOR_SECONDS") ? (int64)atoi(getenv("SFT_EMULATOR_SECONDS")) * 1000 : -1;
 
 	PostInit();
@@ -29,8 +28,8 @@ void CSFTEmulatorTick::Init(CSFTEmulatorRunner* pcRunner, Ptr<CEmulatorScreenDra
 void CSFTEmulatorTick::Class(void)
 {
 	CWindowTick::Class();
+	U_Pointer(mpcApp);
 	U_Pointer(mpcRunner);
-	M_Pointer(mpScreen);
 	U_Int64(miStopTime);
 }
 
@@ -55,5 +54,5 @@ void CSFTEmulatorTick::Tick(Ptr<CWindow> pWindow, int64 iUpdateTimeInMillieconds
 	{
 		pWindow->Stop();
 	}
-	mpScreen->Update();
+	mpcApp->Tick();
 }

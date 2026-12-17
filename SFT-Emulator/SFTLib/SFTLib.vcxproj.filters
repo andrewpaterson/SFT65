@@ -4,12 +4,36 @@
     <ClCompile Include="SFT.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="SFTKeyboard.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTPads.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTSerial.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="SFTSerialLine.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="SFTVideo.cpp">
       <Filter>Source</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTKeyboard.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTPads.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTSerial.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTSerialLine.h">
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="SFTVideo.h">

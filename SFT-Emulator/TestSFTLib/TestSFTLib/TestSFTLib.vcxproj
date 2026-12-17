@@ -71,9 +71,17 @@
     <IncludePath Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir);$(IncludePath)</IncludePath>
     <IncludePath Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(SolutionDir);$(IncludePath)</IncludePath>
   </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'!='GCC-x64'">
+    <Link>
+      <AdditionalDependencies>ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="TestSFTLib.cpp" />
     <ClCompile Include="TestSFT.cpp" />
+    <ClCompile Include="TestSFTInput.cpp" />
+    <ClCompile Include="TestSFTSerial.cpp" />
+    <ClCompile Include="TestSFTSerialLine.cpp" />
     <ClCompile Include="TestSFTVideo.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -19,6 +19,10 @@ void CSFT::Init(void)
 	mpuiROM = (uint8*)malloc(SFT_MEMORY_SIZE);
 	memset(mpuiROM, 0xFF, SFT_MEMORY_SIZE);
 	mcVideo.Init();
+	mcSerial.Init();
+	mcKeyboard.Init();
+	mcPads.Init();
+	muiControl = 0;
 	muiInstructions = 0;
 	muiChunkEnd = 0;
 	muiClockCycle = 0;
@@ -35,6 +39,9 @@ void CSFT::Init(void)
 void CSFT::Kill(void)
 {
 	mcMPU.Kill();
+	mcPads.Kill();
+	mcKeyboard.Kill();
+	mcSerial.Kill();
 	mcVideo.Kill();
 	free(mpuiROM);
 	free(mpuiRAM);
@@ -91,6 +98,10 @@ void CSFT::Reset(void)
 	muiClockCycle = mcMPU.NumCycles();
 	SetSwapped(false);
 	mcVideo.Reset(mcMPU.NumCycles());
+	mcSerial.Reset();
+	mcKeyboard.Reset();
+	mcPads.Reset(mcMPU.NumCycles());
+	WriteControl(0);
 	DevicesChanged();
 	mcMPU.Reset();
 }
@@ -114,6 +125,8 @@ uint64 CSFT::Run(uint64 uiCycles)
 	uiStart = mcMPU.NumCycles();
 	uiEnd = uiStart + uiCycles;
 	bStepped = true;
+	//The host may have sent the board something since the last run.
+	CatchUpDevices();
 	while (bStepped && (mcMPU.NumCycles() < uiEnd))
 	{
 		muiChunkEnd = NextDeviceEvent();
@@ -147,6 +160,10 @@ uint64 CSFT::Run(uint64 uiCycles)
 
 CFastW65C816* CSFT::GetMPU(void) { return &mcMPU; }
 CSFTVideo* CSFT::GetVideo(void) { return &mcVideo; }
+CSFTSerial* CSFT::GetSerial(void) { return &mcSerial; }
+CSFTKeyboard* CSFT::GetKeyboard(void) { return &mcKeyboard; }
+CSFTPads* CSFT::GetPads(void) { return &mcPads; }
+bool CSFT::IsLEDOn(void) const { return (muiControl & SFT_IO_CONTROL_LED) != 0; }
 bool CSFT::IsSwapped(void) const { return mbSwapped; }
 uint64 CSFT::NumCycles(void) const { return mcMPU.NumCycles(); }
 uint64 CSFT::NumInstructions(void) const { return muiInstructions; }
@@ -174,6 +191,7 @@ uint64 CSFT::GetTicks(void) const
 void CSFT::CatchUpDevices(void)
 {
 	mcVideo.CatchUp(mcMPU.NumCycles());
+	mcSerial.CatchUp(GetTicks());
 }
 
 
@@ -184,7 +202,32 @@ void CSFT::CatchUpDevices(void)
 //////////////////////////////////////////////////////////////////////////
 uint64 CSFT::NextDeviceEvent(void)
 {
-	return mcVideo.NextEvent();
+	uint64	uiVideo;
+	uint64	uiSerial;
+
+	uiVideo = mcVideo.NextEvent();
+	uiSerial = TickToCycle(mcSerial.NextEvent());
+	return (uiVideo < uiSerial) ? uiVideo : uiSerial;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The first cycle at or after uiTick, which isn't in the past, at the clock
+// the processor has now.  If the program changes its clock on the way the
+// chunk is cut again (DevicesChanged).
+//
+//////////////////////////////////////////////////////////////////////////
+uint64 CSFT::TickToCycle(uint64 uiTick) const
+{
+	uint64	uiTicks;
+
+	uiTicks = uiTick - GetTicks();
+	if (!mcVideo.IsFast())
+	{
+		uiTicks = uiTicks / SFT_SLOW_CYCLE_TICKS + uiTicks % SFT_SLOW_CYCLE_TICKS;
+	}
+	return (uiTicks > 0xFFFFFFFFFFFFFFFFULL - mcMPU.NumCycles()) ? 0xFFFFFFFFFFFFFFFFULL : mcMPU.NumCycles() + uiTicks;
 }
 
 
@@ -207,7 +250,7 @@ void CSFT::DevicesChanged(void)
 }
 
 
-bool CSFT::IsInterrupting(void) const { return mcVideo.IsInterrupting(); }
+bool CSFT::IsInterrupting(void) const { return mcVideo.IsInterrupting() || mcSerial.IsInterrupting(); }
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -269,6 +312,8 @@ uint8 CSFT::Read(uint32 uiAddress)
 	case SFT_VIDEO:
 		CatchUpDevices();
 		return mcVideo.Read(uiAddress);
+	case SFT_SERIAL:
+		return ReadSerial(uiAddress);
 	case SFT_IO:
 		return ReadIO(uiAddress & SFT_IO_REGISTERS);
 	default:
@@ -301,6 +346,11 @@ void CSFT::Write(uint32 uiAddress, uint8 uiValue)
 	case SFT_VIDEO:
 		WriteVideo(uiAddress, uiValue);
 		break;
+	case SFT_SERIAL:
+		CatchUpDevices();
+		mcSerial.Write(uiAddress, uiValue, GetTicks());
+		DevicesChanged();
+		break;
 	case SFT_IO:
 		WriteIO(uiAddress & SFT_IO_REGISTERS, uiValue);
 		break;
@@ -326,12 +376,41 @@ void CSFT::WriteVideo(uint32 uiRegister, uint8 uiValue)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// The registers at $380000.
+// Reading its status lets go of its interrupt (EmulatorPlan.txt Q5: that it
+// reaches the processor is a guess).
+//
+//////////////////////////////////////////////////////////////////////////
+uint8 CSFT::ReadSerial(uint32 uiRegister)
+{
+	uint8	uiValue;
+
+	CatchUpDevices();
+	uiValue = mcSerial.Read(uiRegister);
+	DevicesChanged();
+	return uiValue;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The registers at $380000.  Reading the keyboard takes the key.
 //
 //////////////////////////////////////////////////////////////////////////
 uint8 CSFT::ReadIO(uint32 uiRegister)
 {
-	return SFT_OPEN_BUS;
+	switch (uiRegister)
+	{
+	case SFT_IO_PAD_LOW:
+		return (uint8)mcPads.Read(mcMPU.NumCycles());
+	case SFT_IO_PAD_HIGH:
+		return (uint8)(mcPads.Read(mcMPU.NumCycles()) >> 8);
+	case SFT_IO_CONTROL:
+		return muiControl;
+	case SFT_IO_KEYBOARD:
+		return mcKeyboard.Read(GetTicks());
+	default:
+		return SFT_OPEN_BUS;
+	}
 }
 
 
@@ -341,8 +420,25 @@ uint8 CSFT::ReadIO(uint32 uiRegister)
 //////////////////////////////////////////////////////////////////////////
 void CSFT::WriteIO(uint32 uiRegister, uint8 uiValue)
 {
-	if (uiRegister == SFT_IO_SWAP)
+	switch (uiRegister)
 	{
+	case SFT_IO_SWAP:
 		SetSwapped((uiValue & SFT_IO_SWAP_ON) != 0);
+		break;
+	case SFT_IO_CONTROL:
+		WriteControl(uiValue);
+		break;
 	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// 0 at a reset.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFT::WriteControl(uint8 uiValue)
+{
+	muiControl = uiValue & SFT_IO_CONTROL_WRITTEN;
+	mcPads.Choose((muiControl & SFT_IO_CONTROL_PAD_1) ? 0 : 1, mcMPU.NumCycles());
 }

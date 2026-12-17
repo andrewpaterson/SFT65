@@ -8,6 +8,9 @@
 
 void TestSFT(void);
 void TestSFTVideo(void);
+void TestSFTSerial(void);
+void TestSFTSerialLine(void);
+void TestSFTInput(void);
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -27,6 +30,9 @@ int __cdecl main(void)
 
 	TestSFT();
 	TestSFTVideo();
+	TestSFTSerial();
+	TestSFTSerialLine();
+	TestSFTInput();
 
 	MemoryKill();
 	TypeConverterKill();

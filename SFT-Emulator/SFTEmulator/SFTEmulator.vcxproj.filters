@@ -22,6 +22,9 @@
     <ClCompile Include="SFTMenuListener.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="SFTRefInput.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFTEmulator.h">
@@ -34,6 +37,9 @@
       <Filter>Headers</Filter>
     </ClInclude>
     <ClInclude Include="SFTMenuListener.h">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="SFTRefInput.h">
       <Filter>Headers</Filter>
     </ClInclude>
   </ItemGroup>

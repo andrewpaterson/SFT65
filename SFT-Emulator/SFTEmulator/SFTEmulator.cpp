@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "BaseLib/Logger.h"
 #include "StandardLib/ClassDefines.h"
@@ -36,6 +38,12 @@ void CSFTEmulatorApp::Init(void)
 
 	mcSFT.Init();
 	mcRunner.Init(&mcSFT, NULL);
+	mcSerialLine.Init(mcSFT.GetSerial());
+	mcSerialLine.SetPrint(stdout);
+	mcSNESKeys.Init();
+	mcSNESKeys.Load(SFT_EMULATOR_KEYS);
+	mcSNESKeys.Attach(mcSFT.GetPads());
+	mcSNESKeys.SetController(0, mcSNESKeys.FindMapping(SFT_EMULATOR_PAD_KEYS));
 	mszROM.Init();
 	memset(&msDialogLook, 0, sizeof(msDialogLook));
 	mbValid = false;
@@ -78,7 +86,27 @@ bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 		}
 	}
 	szROM = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_ROM);
-	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM);
+	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM) && JoinSerialLine(argc, argv);
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// What the arguments say is at the far end of the board's serial line.
+//
+//////////////////////////////////////////////////////////////////////////
+bool CSFTEmulatorApp::JoinSerialLine(int argc, char* argv[])
+{
+	const char*	szOutput;
+	const char*	szInput;
+	const char*	szPort;
+
+	szOutput = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_OUT);
+	szInput = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_IN);
+	szPort = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_PORT);
+	return (!szOutput || mcSerialLine.OpenOutput(szOutput)) &&
+		   (!szInput || mcSerialLine.SendFile(szInput)) &&
+		   (!szPort || mcSerialLine.Listen(atoi(szPort)));
 }
 
 
@@ -123,7 +151,7 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 
 	OMallocHeld<CEmulatorScreenDraw>(mpScreenDraw, (ARGB32)0);  //Coloured once there is a theme.
 	mpScreenDraw->SetScreen(mcSFT.GetVideo());
-	OMallocHeld<CSFTEmulatorTick>(mpTick, &mcRunner, mpScreenDraw);
+	OMallocHeld<CSFTEmulatorTick>(mpTick, this, &mcRunner);
 	pBackground = OMalloc<CClearCanvasDraw>(0);
 	OMallocHeld<CWindow>(mpWindow, "SFT Emulator", pcNativeFactory, pcSoundFactory, mpTick, pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 	mpWindow->SetContinuous(true);  //The board runs and its screen changes without telling the window.
@@ -147,6 +175,8 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	mpScreen->SetDrawnEveryPaint(true);  //The board's screen changes without telling the canvas.
 	mpScreen->SetAlignment(CSH_Stretch, CSV_Stretch);
 	mpScreen->SetCanGetFocus(true);
+	mpScreen->AddInputAction(IAF_AnyKeyDown, NULL, this, &CSFTEmulatorApp::KeyDownAction);
+	mpScreen->AddInputAction(IAF_AnyKeyUp, NULL, this, &CSFTEmulatorApp::KeyUpAction);
 	pMain = OMalloc<CGridContainer>(mpWindow);
 	pMain->AddComponent(mpMenuBar, 0, 0, 1, 1, 1, 0);
 	pMain->AddComponent(mpScreen, 0, 1, 1, 1, 1, 1);
@@ -165,7 +195,7 @@ bool CSFTEmulatorApp::MakeInput(CNativeInput* pcNativeInput, const char* szInput
 {
 	bool	bResult;
 
-	mcMenuListener.Init(mpWindow, mpMenuBar, this, &mcRunner);
+	mcMenuListener.Init(mpWindow, mpMenuBar, this, &mcRunner, &mcSNESKeys);
 	mpMenuBar->GetItemClickEvent()->Add(&mcMenuListener, &CSFTMenuListener::MenuItemClicked);
 
 	OMallocHeld<CInput>(mpInput, (CNativeInput*)NULL);
@@ -191,6 +221,8 @@ void CSFTEmulatorApp::Class(void)
 {
 	U_Unknown(CSFT, mcSFT);
 	U_Unknown(CSFTEmulatorRunner, mcRunner);
+	U_Unknown(CSFTSerialLine, mcSerialLine);
+	U_Unknown(CSNESKeys, mcSNESKeys);
 	U_String(mszROM);
 	M_Pointer(mpWindow);
 	M_Pointer(mpTheme);
@@ -204,6 +236,7 @@ void CSFTEmulatorApp::Class(void)
 	M_Pointer(mpScreen);
 	M_Pointer(mpFileChooser);
 	M_Pointer(mpMessageDialog);
+	M_Pointer(mpMappingDialog);
 	M_Pointer(mpInput);
 	M_Pointer(mpInputSource);
 	U_Unknown(CComponentInput, mcComponentInput);
@@ -232,6 +265,8 @@ void CSFTEmulatorApp::Free(void)
 	msDialogLook.Kill();
 	mszROM.Kill();
 	mcRunner.Kill();
+	mcSNESKeys.Kill();
+	mcSerialLine.Kill();
 	mcSFT.Kill();
 }
 
@@ -271,6 +306,24 @@ bool CSFTEmulatorApp::Run(void)
 
 //////////////////////////////////////////////////////////////////////////
 //
+// The board's new frames for the screen, and its serial line's bytes to
+// and from the host.  The menus give the keys back to their buttons, but
+// here they are the board's whenever no menu is open.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::Tick(void)
+{
+	mcSerialLine.Tick();
+	mpScreenDraw->Update();
+	if (mpMenuBar->GetOpenItem().IsNull() && (mpWindow->GetFocus()->GetFocussedComponent() != mpScreen))
+	{
+		mpWindow->GetFocus()->SetFocus(mpScreen);
+	}
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
 // The Open ROM dialog, from a tick.  The board is reset with the ROM
 // chosen in it; with one that can't be read it goes on as it was.
 //
@@ -297,6 +350,71 @@ void CSFTEmulatorApp::ShowOpenROM(void)
 		}
 	}
 	mpFileChooser = NULL;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The pads' key mappings dialog, at the first pad's, from a tick.  On OK
+// the mapping named is made or changed, they are all written to
+// SFT_EMULATOR_KEYS, and the first pad has it.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::ShowKeyMappings(void)
+{
+	const char*	aszKeys[SNES_KEYS_BUTTONS];
+	size		uiMapping;
+	int			i;
+
+	OMallocHeld<CSNESMappingDialog>(mpMappingDialog, mpWindow, &msDialogLook, mpTheme, &mcSNESKeys, mcSNESKeys.GetController(0));
+	if (mpMappingDialog->Show())
+	{
+		for (i = 0; i < SNES_KEYS_BUTTONS; i++)
+		{
+			aszKeys[i] = mpMappingDialog->GetKey(i);
+		}
+		uiMapping = mcSNESKeys.SetMapping(mpMappingDialog->GetMappingName(), aszKeys);
+		if (uiMapping == SNES_KEYS_NONE)
+		{
+			ShowMessage("Key Mappings", "A mapping needs a name, and there can be only so many.");
+		}
+		else
+		{
+			mcSNESKeys.SetController(0, uiMapping);
+			if (!mcSNESKeys.Save(SFT_EMULATOR_KEYS))
+			{
+				ShowMessage("Key Mappings", "Could not write " SFT_EMULATOR_KEYS ".");
+			}
+		}
+		mcMenuListener.ShowMappings();
+	}
+	mpMappingDialog = NULL;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// One of the host's keys while the screen has the focus: a pad whose
+// mapping has it, and the keyboard too, so that every key still types.
+//
+//////////////////////////////////////////////////////////////////////////
+void CSFTEmulatorApp::KeyDownAction(SComponentInputEvent* psEvent)
+{
+	if (psEvent->szName)
+	{
+		mcSNESKeys.Key(psEvent->szName, true);
+		mcSFT.GetKeyboard()->Key(psEvent->szName, true);
+	}
+}
+
+
+void CSFTEmulatorApp::KeyUpAction(SComponentInputEvent* psEvent)
+{
+	if (psEvent->szName)
+	{
+		mcSNESKeys.Key(psEvent->szName, false);
+		mcSFT.GetKeyboard()->Key(psEvent->szName, false);
+	}
 }
 
 

@@ -3,6 +3,9 @@
 #include "BaseLib/Chars.h"
 #include "BaseLib/PrimitiveTypes.h"
 #include "MicroprocessorLib/FastW65C816.h"
+#include "SFTKeyboard.h"
+#include "SFTPads.h"
+#include "SFTSerial.h"
 #include "SFTVideo.h"
 
 
@@ -16,11 +19,19 @@
 #define SFT_RAM0_OR_ROM			0x02		//$100000
 #define SFT_VIDEO_RAM			0x04		//$200000
 #define SFT_VIDEO				0x05		//$280000
+#define SFT_SERIAL				0x06		//$300000
 #define SFT_IO					0x07		//$380000
 
 #define SFT_IO_REGISTERS		0x07		//A0 to A2 choose one of its registers:
 #define SFT_IO_SWAP				0
+#define SFT_IO_PAD_LOW			3			//A, X, L and R, and four bits of nothing.
+#define SFT_IO_PAD_HIGH			4			//B, Y, Select, Start, Up, Down, Left and Right.
+#define SFT_IO_CONTROL			5
+#define SFT_IO_KEYBOARD			7
 #define SFT_IO_SWAP_ON			0x40		//SFT_IO_SWAP: RAM0 is at $000000 and the ROM at $100000.
+#define SFT_IO_CONTROL_PAD_1	0x20		//SFT_IO_CONTROL: the pad registers are the first pad's, not the second's.
+#define SFT_IO_CONTROL_LED		0x40
+#define SFT_IO_CONTROL_WRITTEN	0x77		//The bits that read back as they were written.
 
 #define SFT_CLOCK_RATE			12500000	//Ticks a second: a tick is a cycle of the fast clock.
 #define SFT_SLOW_CYCLE_TICKS	2			//A cycle of the slow clock, 6.25MHz.
@@ -28,7 +39,8 @@
 #define SFT_OPEN_BUS			0xFF		//What an address with nothing at it reads (EmulatorPlan.txt Q4: a guess).
 
 
-//Andre's SFT board: a W65C816S, 512KB of ROM, 1MB of RAM and its video.  It does what
+//Andre's SFT board: a W65C816S, 512KB of ROM, 1MB of RAM, its video, its serial chip, its
+//keyboard and its game pads.  It does what
 //Hardware/Programming.md says.
 //
 //RAM0 and RAM1 are the processor's flat memory, at $000000 and $080000, where they are once a program is running, so
@@ -44,6 +56,10 @@ protected:
 	uint8*			mpuiRAM;			//RAM0 then RAM1.
 	uint8*			mpuiROM;
 	CSFTVideo		mcVideo;
+	CSFTSerial		mcSerial;
+	CSFTKeyboard	mcKeyboard;
+	CSFTPads		mcPads;
+	uint8			muiControl;			//What was last written to SFT_IO_CONTROL.
 	bool			mbSwapped;
 	uint64			muiChunkEnd;		//Where Run looks at the devices next.
 	uint64			muiClockCycle;		//The cycle and tick the clock was last chosen at.
@@ -60,6 +76,10 @@ public:
 
 	CFastW65C816*	GetMPU(void);
 	CSFTVideo*		GetVideo(void);
+	CSFTSerial*		GetSerial(void);
+	CSFTKeyboard*	GetKeyboard(void);
+	CSFTPads*		GetPads(void);
+	bool			IsLEDOn(void) const;
 	bool			IsSwapped(void) const;
 	uint64			NumCycles(void) const;
 	uint64			GetTicks(void) const;
@@ -73,11 +93,14 @@ protected:
 	void			SetSwapped(bool bSwapped);
 	void			CatchUpDevices(void);
 	uint64			NextDeviceEvent(void);
+	uint64			TickToCycle(uint64 uiTick) const;
 	void			DevicesChanged(void);
 	bool			IsInterrupting(void) const;
 	void			WriteVideo(uint32 uiRegister, uint8 uiValue);
+	uint8			ReadSerial(uint32 uiRegister);
 	uint8			ReadIO(uint32 uiRegister);
 	void			WriteIO(uint32 uiRegister, uint8 uiValue);
+	void			WriteControl(uint8 uiValue);
 };
 
 

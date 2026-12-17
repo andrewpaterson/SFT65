@@ -14,6 +14,10 @@ beside it (`../CommonLibraries`), and nothing from HCP65.  The board's own softw
 ## Building and testing
 
 - Visual Studio: `SFT-Emulator/SFTEmulator.sln`, Release MSVC-x64.  TestSFTLib runs from its project folder.
+- The emulator runs from `SFT-Emulator/SFTEmulator`: `--rom <Intel hex>` (Maki without it), `--fast`, `--gdi`,
+  `--serial-out <file>`, `--serial-in <file>`, `--serial-tcp <port>`; `SFT_EMULATOR_SECONDS=n` closes it after n seconds.
+  The Reference build, `SFTEmulatorRef`, draws in memory, for checks: `SFT_EMULATOR_FRAMES=<folder>` saves pictures of its
+  window and `SFT_EMULATOR_INPUT` presses keys and moves the pointer (`SFTRefInput.h`).
 - HCP65's `Tests/Sweep.py` runs TestSFTLib with the other repositories' suites.
 
 ## Rules for the code

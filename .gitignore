@@ -32,3 +32,6 @@ incremental_db/
 
 # The counts of the last Analyse Solution run, beside the first solution (the IDE and hcp65index -analyse write them).
 *.analysis
+
+# The pads' key mappings, as whoever uses the emulator changed them (Controllers > Key Mappings).
+SNESMappings.xml

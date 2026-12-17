@@ -7,6 +7,15 @@
     <ClCompile Include="TestSFT.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="TestSFTInput.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="TestSFTSerial.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="TestSFTSerialLine.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="TestSFTVideo.cpp">
       <Filter>Source</Filter>
     </ClCompile>
