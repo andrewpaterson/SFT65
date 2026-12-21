@@ -106,5 +106,10 @@ Control, `$380005`, cleared by reset:
   After choosing the other pad, wait for two whole reads (8,192 clocks) before believing the registers.  The design
   turns the pad's line over once for `$380003`; whether it does for `$380004` depends on a Quartus part, and bits 3-0
   would be 0 with a standard pad, so both are to be checked on the board.
-- **Keyboard:** the microcontroller sends ASCII on key down, with repeat, and the modifiers.  How it codes the
-  modifiers, and what it gives when there is no key, are not known.
+- **Keyboard:** reading `$380007` takes the next code, or gives 0 when there is none; up to 16 wait.  The codes are
+  those of Andre's decoder (`Board Reconstruction.md`, "The microcontroller's programs"), sent as a key goes down and
+  again while it's held: capitals without Shift and small letters with it, US punctuation, 8, 9 and 13 for Backspace,
+  Tab and Enter, 1 for Caps Lock, 4-7 for Up, Left, Down and Right, 128-153 for Ctrl and a letter, 160-185 for Alt,
+  192-217 for Escape held, and 224-235 for F1-F12.  Shift, Ctrl, Alt and Escape send nothing themselves.  The codes
+  are certain; the 0 when there is none and the 16 are from his older ATtiny4313 program, as the program in U11 isn't
+  known for certain.  The keyboard microcontroller is to be rewritten.

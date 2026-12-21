@@ -1,5 +1,5 @@
 Status: finished 2026-12-17 — all eight steps built and tested
-Waiting on the user: Andre's answers to Q1 to Q3 and Q6, none of which stops the work
+Waiting on the user: Andre's answer to Q6, which doesn't stop the work
 
 SFT65816 emulator
 =================
@@ -60,7 +60,9 @@ D1	The emulator is its own repository, SFT65, beside HCP65 and Andre65; it needs
 	user, 2026-12-17).
 D2	Andre's CPLD files are in it.  Andre has agreed to their being published (the user, 2026-12-17).
 D3	The keyboard sends only what the board sends now: ASCII on key down, with repeat, and the modifiers (the user,
-	2026-12-17).
+	2026-12-17).  Since 2026-12-21 the codes are those of Andre's decoder, from the keyboard microcontroller's source
+	(Hardware/AVR_PS2_KBD), with its quirks: the host's keys are turned into PS/2 scan codes and run through a copy of
+	it.  The microcontroller is to be rewritten, and the emulator with it (the user, 2026-12-21).
 D4	What the board does is taken from the CPLD projects: Hardware/Programming.md.
 D5	What HCP65's emulator and this one both need moves to CommonLibraries when this one first needs it; nothing is
 	copied.
@@ -69,21 +71,20 @@ D5	What HCP65's emulator and this one both need moves to CommonLibraries when th
 Questions, and the user's answers (2026-12-17)
 ----------------------------------------------
 
-For Andre.  The emulator does what is in brackets until he answers; the keyboard microcontroller's source would answer
-the first three.
+For Andre.  The emulator does what is in brackets until he answers.
 
-Q1	What does the keyboard's microcontroller give when there is no key?  (0, and reading a key takes it.  It is also
-	guessed that a held key repeats after half a second, 11 times a second, that 16 keys can wait, and that the
-	keyboard is an American one.)
-Q2	How does it send the modifiers?  (A byte with bit 7 set when they change: bit 0 Shift, bit 1 Control, bit 2 Alt.)
-Q3	What does it send for the arrows, the function keys and Control with a letter?  (Nothing for the first two;
-	Control and a letter is 1 to 26.)
 Q6	With no button pressed, what do $380003 and $380004 read?  (The user: take a pressed button to be 1 in both, as he
 	may have put the pads' backwards bits right in the CPLD, with $380003's last four bits 1 too.  The design makes those
 	four 0 with a standard pad.)
 
 Answered.
 
+Q1	What does the keyboard's microcontroller give when there is no key?  0, and reading a key takes it, in Andre's
+	ATtiny4313 program; his AVR64DD32 one leaves the last key on its port, but looks unfinished.  The emulator keeps 0.
+	A held key repeating after half a second, 11 times a second, is the keyboard's own; 16 waiting is still a guess.
+Q2	How does it send the modifiers?  It doesn't: it notes Shift, Control, Alt and Escape held and changes the codes of
+	the keys after (Hardware/Board Reconstruction.md, "The microcontroller's programs").
+Q3	What does it send for the arrows, the function keys and Control with a letter?  4 to 7, 224 to 235, and 128 to 153.
 Q4	An address with nothing at it reads $FF: that is what the resistor array is for.
 Q5	The serial chip's interrupt is thought to be connected, but interrupts didn't work, sending or receiving.  So it
 	doesn't reach the processor here.

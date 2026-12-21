@@ -45,7 +45,7 @@ static void TestSFTPress(CSFT* pcSFT, const char* szName)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// A byte as each key goes down, with the modifiers, and nothing after.
+// The codes of Andre's decoder as each key goes down, and nothing after.
 //
 //////////////////////////////////////////////////////////////////////////
 void TestSFTKeyboard(void)
@@ -64,49 +64,96 @@ void TestSFTKeyboard(void)
 	TestSFTPress(&cSFT, "Space");
 	TestSFTPress(&cSFT, "Enter");
 	TestSFTPress(&cSFT, "Backspace");
-	TestSFTPress(&cSFT, "Numpad 7");
-	TestSFTKeys("hi1 \r\b7", &cSFT);
+	TestSFTPress(&cSFT, "Tab");
+	TestSFTPress(&cSFT, "/");
+	TestSFTKeys("HI1 \r\b\t/", &cSFT);
 
-	//The modifiers are sent when they change.
+	//Shift gives small letters and the shifted symbols, and nothing for the keys it has no symbol for.
 	pcKeyboard->Key("Left Shift", true);
 	pcKeyboard->Key("Left Shift", true);
 	TestSFTPress(&cSFT, "H");
 	TestSFTPress(&cSFT, "1");
+	TestSFTPress(&cSFT, "Space");
+	TestSFTPress(&cSFT, "'");
 	pcKeyboard->Key("Left Shift", false);
 	TestSFTPress(&cSFT, "1");
-	TestSFTKeys("\x81H!\x80" "1", &cSFT);
-	pcKeyboard->Key("Right Control", true);
-	TestSFTPress(&cSFT, "C");
-	pcKeyboard->Key("Right Control", false);
+	TestSFTKeys("h!\"1", &cSFT);
+
+	//Control, Alt and Escape held with a letter.
+	pcKeyboard->Key("Left Control", true);
+	TestSFTPress(&cSFT, "A");
+	TestSFTPress(&cSFT, "Z");
+	TestSFTPress(&cSFT, "1");
+	pcKeyboard->Key("Left Control", false);
 	pcKeyboard->Key("Left Alt", true);
+	TestSFTPress(&cSFT, "C");
 	pcKeyboard->Key("Left Alt", false);
-	TestSFTKeys("\x82\x03\x80\x84\x80", &cSFT);
+	pcKeyboard->Key("Escape", true);
+	TestSFTPress(&cSFT, "Z");
+	pcKeyboard->Key("Escape", false);
+	TestSFTPress(&cSFT, "B");
+	AssertIntHex(SFT_KEYBOARD_CONTROL_A, cSFT.Read(TEST_SFT_KEYBOARD));
+	AssertIntHex(SFT_KEYBOARD_CONTROL_A + 25, cSFT.Read(TEST_SFT_KEYBOARD));
+	AssertIntHex(SFT_KEYBOARD_ALT_A + 2, cSFT.Read(TEST_SFT_KEYBOARD));
+	AssertIntHex(SFT_KEYBOARD_ESCAPE_A + 25, cSFT.Read(TEST_SFT_KEYBOARD));
+	TestSFTKeys("B", &cSFT);
 
-	//Caps Lock is for the letters, and Shift undoes it.
+	//The function keys, and Caps Lock, which is a code and not a lock.
+	TestSFTPress(&cSFT, "F1");
+	TestSFTPress(&cSFT, "F12");
 	TestSFTPress(&cSFT, "Caps Lock");
 	TestSFTPress(&cSFT, "A");
-	TestSFTPress(&cSFT, "2");
-	pcKeyboard->Key("Right Shift", true);
-	TestSFTPress(&cSFT, "A");
-	pcKeyboard->Key("Right Shift", false);
-	TestSFTPress(&cSFT, "Caps Lock");
-	TestSFTPress(&cSFT, "A");
-	TestSFTKeys("A2\x81" "a\x80" "a", &cSFT);
+	AssertIntHex(SFT_KEYBOARD_F1, cSFT.Read(TEST_SFT_KEYBOARD));
+	AssertIntHex(SFT_KEYBOARD_F1 + 11, cSFT.Read(TEST_SFT_KEYBOARD));
+	TestSFTKeys("\x01" "A", &cSFT);
 
-	AssertFalse(pcKeyboard->Key("F1", true));
-	AssertFalse(pcKeyboard->Key("Cursor Up", true));
+	//The keypad's arrows as they go down; the grey ones only as they come up.
+	TestSFTPress(&cSFT, "Numpad 8");
+	TestSFTPress(&cSFT, "Numpad 4");
+	TestSFTPress(&cSFT, "Numpad 7");
+	TestSFTKeys("\x04\x05", &cSFT);
+	AssertTrue(pcKeyboard->Key("Cursor Down", true));
+	AssertIntHex(0, cSFT.Read(TEST_SFT_KEYBOARD));
+	pcKeyboard->Key("Cursor Down", false);
+	TestSFTPress(&cSFT, "Numpad Enter");
+	TestSFTPress(&cSFT, "Insert");
+	TestSFTKeys("\x06\r", &cSFT);
+
+	//Right Control coming up is taken as Control going down, until Left Control comes up.
+	TestSFTPress(&cSFT, "Right Control");
+	TestSFTPress(&cSFT, "A");
+	TestSFTPress(&cSFT, "Left Control");
+	TestSFTPress(&cSFT, "A");
+	AssertIntHex(SFT_KEYBOARD_CONTROL_A, cSFT.Read(TEST_SFT_KEYBOARD));
+	TestSFTKeys("A", &cSFT);
+
+	//Print Screen and Pause send nothing.  Print Screen coming up ends in Left Shift's code, taken as Shift going down,
+	//until a Shift comes up.
+	TestSFTPress(&cSFT, "Pause/Break");
+	TestSFTPress(&cSFT, "A");
+	TestSFTPress(&cSFT, "Print Screen");
+	TestSFTPress(&cSFT, "A");
+	TestSFTPress(&cSFT, "Right Shift");
+	TestSFTPress(&cSFT, "A");
+	TestSFTKeys("AaA", &cSFT);
+
+	AssertFalse(pcKeyboard->Key("Volume Up", true));
 	AssertFalse(pcKeyboard->Key("Button 1", true));
 	AssertIntHex(0, cSFT.Read(TEST_SFT_KEYBOARD));
 
-	//What nobody reads is lost after a while, and a reset loses it all.
+	//What nobody reads is lost after a while, and a reset loses it all, and what the decoder took to be held.
 	for (i = 0; i < 30; i++)
 	{
 		TestSFTPress(&cSFT, (i & 1) ? "B" : "A");
 	}
-	TestSFTKeys("abababababababab", &cSFT);
+	TestSFTKeys("ABABABABABABABAB", &cSFT);
 	TestSFTPress(&cSFT, "A");
+	pcKeyboard->Key("Left Shift", true);
 	cSFT.Reset();
 	AssertIntHex(0, cSFT.Read(TEST_SFT_KEYBOARD));
+	TestSFTPress(&cSFT, "A");
+	pcKeyboard->Key("Left Shift", false);
+	TestSFTKeys("A", &cSFT);
 	cSFT.Kill();
 }
 
@@ -127,22 +174,22 @@ void TestSFTKeyboardRepeat(void)
 	uiSecond = SFT_CLOCK_RATE;
 	cKeyboard.Init();
 	cKeyboard.Key("A", true);
-	AssertIntHex('a', cKeyboard.Read(0));
+	AssertIntHex('A', cKeyboard.Read(0));
 	cKeyboard.Key("A", true);
 	AssertIntHex(0, cKeyboard.Read(uiSecond / 2 - 1));
-	AssertIntHex('a', cKeyboard.Read(uiSecond / 2));
+	AssertIntHex('A', cKeyboard.Read(uiSecond / 2));
 	AssertIntHex(0, cKeyboard.Read(uiSecond / 2));
 	iRead = 0;
 	for (i = 1; i <= 1000; i++)
 	{
-		iRead += (cKeyboard.Read(uiSecond / 2 + (uiSecond * i) / 1000) == 'a') ? 1 : 0;
+		iRead += (cKeyboard.Read(uiSecond / 2 + (uiSecond * i) / 1000) == 'A') ? 1 : 0;
 	}
 	AssertInt(11, iRead);
 
 	cKeyboard.Key("B", true);
 	cKeyboard.Key("A", false);
-	AssertIntHex('b', cKeyboard.Read(uiSecond * 2));
-	AssertIntHex('b', cKeyboard.Read(uiSecond * 3));
+	AssertIntHex('B', cKeyboard.Read(uiSecond * 2));
+	AssertIntHex('B', cKeyboard.Read(uiSecond * 3));
 	cKeyboard.Key("B", false);
 	while (cKeyboard.Read(uiSecond * 3) != 0)
 	{
@@ -153,13 +200,13 @@ void TestSFTKeyboardRepeat(void)
 	cKeyboard.Key("C", true);
 	cKeyboard.Read(uiSecond * 10);
 	iRead = 0;
-	while (cKeyboard.Read(uiSecond * 3600) == 'c')
+	while (cKeyboard.Read(uiSecond * 3600) == 'C')
 	{
 		iRead++;
 	}
 	AssertInt(SFT_KEYBOARD_WAITING, iRead);
 	AssertIntHex(0, cKeyboard.Read(uiSecond * 3600 + uiSecond / 12));
-	AssertIntHex('c', cKeyboard.Read(uiSecond * 3600 + uiSecond / 11));
+	AssertIntHex('C', cKeyboard.Read(uiSecond * 3600 + uiSecond / 11));
 	cKeyboard.Kill();
 }
 
