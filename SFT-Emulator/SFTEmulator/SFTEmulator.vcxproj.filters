@@ -28,27 +28,24 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFTEmulator.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTEmulatorRunner.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTEmulatorTick.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTMenuListener.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTRefInput.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">
       <UniqueIdentifier>{400f653e-b738-576b-8922-73a9424f6950}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Headers">
-      <UniqueIdentifier>{86e54c32-53af-5c8e-a9ec-a7aa57390a51}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -31,39 +31,36 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTDebugTarget.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTKeyboard.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTPads.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTSDCard.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTSPI.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTSerial.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTSerialLine.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="SFTVideo.h">
-      <Filter>Headers</Filter>
+      <Filter>Source</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">
       <UniqueIdentifier>{8c831a79-32af-513c-8542-b91e8acb7047}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Headers">
-      <UniqueIdentifier>{9e51fbd9-657d-561a-abf8-28475a72742f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
