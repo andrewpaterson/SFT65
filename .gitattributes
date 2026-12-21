@@ -16,3 +16,6 @@ CMakeLists.txt  text eol=lf
 
 # Andre's CPLD projects are kept as Quartus wrote them.
 Hardware/65C816_*/** -text -eol
+
+# So are Andre's keyboard microcontroller projects, as Microchip Studio wrote them.
+Hardware/AVR_PS2_KBD/** -text -eol

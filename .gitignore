@@ -38,3 +38,8 @@ incremental_db/
 
 # The pads' key mappings, as whoever uses the emulator changed them (Controllers > Key Mappings).
 SNESMappings.xml
+
+# Microchip Studio's own files in the keyboard microcontroller's projects (Hardware/AVR_PS2_KBD): only the sources and
+# the projects are kept.
+*.componentinfo.xml
+Hardware/AVR_PS2_KBD/**/*.zip
