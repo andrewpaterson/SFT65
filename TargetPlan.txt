@@ -1,5 +1,4 @@
-Status: in progress 2026-12-21 — every step built but step 5, which is put to me (Q4)
-Waiting on the user: Q4, whether step 5 is wanted at all
+Status: finished 2026-12-21 — every step built but step 5, dropped (Q4); kept as the record the IDE checks cite
 
 An SFT65C816 target for HCP65-IDE
 =================================
@@ -54,7 +53,7 @@ Steps
 	debugger, as it does the HCP65's.
 5	Edit Configurations: the Card and Load first rows are hidden for a configuration that has an image and no card.
 	Test: a dialog check.
-	Not built: see Q4.  The SFT emulator takes the card the IDE gives (--card, DEBUG_ARGUMENT_CARD) and the debugger
+	Won't do (Q4).  The SFT emulator takes the card the IDE gives (--card, DEBUG_ARGUMENT_CARD) and the debugger
 	loads a Load first file into any emulator, so both rows work for the board as they are.
 6	Sprites moves to SFT65C816: its solution rows, its project's group cut to the image's and hex file's names, its two
 	run configurations without a tool; my private Linux workspace file (Sprites/SFTSprites.hcp65workspace) goes.
@@ -80,15 +79,10 @@ Answered 2026-12-21
 Q1	The platform's name: SFT65C816, as HCP65C816 is named.
 Q2	New Project gets an SFT ROM template in this plan (step 7).
 Q3	Sprites' HCP65C816 configurations are dropped; its ROM builds into Output/SFT65C816.
-
-
-Questions for the user
-----------------------
-
-Q4	Step 5, hiding Card and Load first in Edit Configurations for a configuration with an image and no card: (a) don't
-	build it (recommended): both rows work for the SFT board (its emulator takes the card the IDE gives, the debugger loads
-	a Load first file into any emulator), the rule would hide them for HCP65's Boot too, and an image configuration could
-	never be given a card in the dialog, as the row would show only once it had one.  (b) build it as written.
+Q4	Step 5 is dropped: Card and Load first stay shown for every configuration.  Both rows work for the SFT board (its
+	emulator takes the card the IDE gives, and the debugger loads a Load first file into any emulator), a board program
+	will want the card once SFTBoardLib reads the SD card, the rule would hide the rows for HCP65's Boot too, and an
+	image configuration could never be given a card in the dialog, as the row would show only once it had one.
 
 
 Not in this plan
@@ -96,3 +90,9 @@ Not in this plan
 
 - The board's runtime: stdio, heap, constructors, keyboard, serial and SPI (ProgramsPlan.txt steps 1 and 3).
 - A 65C64 machine other than the HCP65.
+
+
+Finished 2026-12-21.  What was built is described in HCP65-IDE's pages: building.md (the platforms and machine
+defines), debugging.md and design/debugger.md (each platform's default emulator), templates.md (the SFT board
+program), and SFT65's Templates/README.md.  Kept as the record the IDE checks debug-sft-default-emulator and
+debug-sft-new-project cite by step; don't add to it.
