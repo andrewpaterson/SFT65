@@ -226,7 +226,7 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	mpWindow->SetPartialRedraw(true);
 
 	//The font is white and coloured as it is drawn.
-	pWhite = GenerateEmulatorFont(LT_Transient, "Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
+	pWhite = GenerateEmulatorFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
 	if (pWhite.IsNull())
 	{
 		return false;
