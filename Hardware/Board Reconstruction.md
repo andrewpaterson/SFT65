@@ -143,7 +143,7 @@ The codes, the same in both programs:
 | digits and punctuation | ASCII, shifted as on a US keyboard |
 | Backspace, Tab, Enter | 8, 9, 13 |
 | Caps Lock | 1 (it is not a lock: the program doesn't track it) |
-| Up, Left, Down, Right | 4, 5, 6, 7, from the keypad's 8, 4, 2, 6 only (below) |
+| Up, Left, Down, Right | 4, 5, 6, 7: from the keypad's 8, 4, 2, 6, or the grey arrows as they come up (below) |
 | Ctrl A-Z | 128-153 |
 | Alt A-Z | 160-185 |
 | Escape then A-Z | 192-217, while Escape is held |
@@ -151,8 +151,10 @@ The codes, the same in both programs:
 
 Shift, Ctrl, Alt and Escape send nothing themselves; the program only notes them held.  Its table has 27 for Escape
 and 2 and 3 for Ctrl and Alt, but they are caught as modifiers first, so those codes are never sent.  A key-up (`F0`) or
-an extended key's `E0` makes it drop the next byte.  So the grey arrow keys, which send `E0` first, give nothing, and
-the arrows come from the keypad.
+an extended key's `E0` makes it drop the next byte.  So a grey key, which sends `E0` and its code, gives nothing going
+down or repeating, but its code coming up (`E0 F0` and its code, the `F0` dropped): the grey arrows give the arrows as
+they come up, and keypad Enter and `/` likewise.  Right Ctrl and Right Alt coming up (`E0 F0 14`) are taken as Left
+Ctrl and Left Alt going down, so they stay held until the left one is pressed and let go.
 
 - Andrew would rather have key-down and key-up codes, so a rewrite is planned for some time. Notes for it:
   - No board change is needed: U11 already has the PS/2 lines, the 8-bit port and the read strobe.
