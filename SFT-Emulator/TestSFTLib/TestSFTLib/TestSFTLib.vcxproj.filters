@@ -5,33 +5,51 @@
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="TestSFT.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTDebug.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Debug</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTInput.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Input</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTSDCard.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Storage</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTSerial.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Serial</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTSerialLine.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Serial</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTSprites.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Programs</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTVideo.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">
       <UniqueIdentifier>{dbf5ac31-a5d8-5190-88fa-699585e4e3e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Board">
+      <UniqueIdentifier>{c510daab-443e-4118-9eed-d87760e3356d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Input">
+      <UniqueIdentifier>{d17e2d42-c251-4d81-9c62-cfbf2050a4b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Storage">
+      <UniqueIdentifier>{4b425e26-f2e7-4b76-b4df-427c17f08c53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Serial">
+      <UniqueIdentifier>{b9f49223-76f2-42b4-a08e-ddd97392c167}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Debug">
+      <UniqueIdentifier>{6e41f44e-80c4-4a65-b065-0bed9939f794}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Programs">
+      <UniqueIdentifier>{f4c04305-a5da-456b-921c-cebacdb5f3c0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

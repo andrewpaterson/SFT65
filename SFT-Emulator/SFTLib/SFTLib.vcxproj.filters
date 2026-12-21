@@ -2,65 +2,80 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="SFT.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClCompile>
     <ClCompile Include="SFTDebugTarget.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Debug</Filter>
     </ClCompile>
     <ClCompile Include="SFTKeyboard.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Input</Filter>
     </ClCompile>
     <ClCompile Include="SFTPads.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Input</Filter>
     </ClCompile>
     <ClCompile Include="SFTSDCard.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Storage</Filter>
     </ClCompile>
     <ClCompile Include="SFTSPI.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClCompile>
     <ClCompile Include="SFTSerial.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Serial</Filter>
     </ClCompile>
     <ClCompile Include="SFTSerialLine.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Serial</Filter>
     </ClCompile>
     <ClCompile Include="SFTVideo.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFT.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClInclude>
     <ClInclude Include="SFTDebugTarget.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Debug</Filter>
     </ClInclude>
     <ClInclude Include="SFTKeyboard.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Input</Filter>
     </ClInclude>
     <ClInclude Include="SFTPads.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Input</Filter>
     </ClInclude>
     <ClInclude Include="SFTSDCard.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Storage</Filter>
     </ClInclude>
     <ClInclude Include="SFTSPI.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClInclude>
     <ClInclude Include="SFTSerial.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Serial</Filter>
     </ClInclude>
     <ClInclude Include="SFTSerialLine.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Serial</Filter>
     </ClInclude>
     <ClInclude Include="SFTVideo.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Board</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">
       <UniqueIdentifier>{8c831a79-32af-513c-8542-b91e8acb7047}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Board">
+      <UniqueIdentifier>{2ea3f672-35e3-4748-814d-ef7a0fa497b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Input">
+      <UniqueIdentifier>{b999eb94-0a66-4374-98b7-d72b54b87cb9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Storage">
+      <UniqueIdentifier>{3347e55b-dc92-4ccc-be41-770322da0555}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Serial">
+      <UniqueIdentifier>{99e05caa-df09-4c56-ad17-734a54074cd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Debug">
+      <UniqueIdentifier>{4b9c57ab-121d-4637-b1b5-722ade28bcd3}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

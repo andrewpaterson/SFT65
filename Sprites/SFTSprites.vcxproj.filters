@@ -10,6 +10,9 @@
     <Filter Include="Source\SFTBoard">
       <UniqueIdentifier>{c5582a2b-60e0-4cc1-8c1d-e3121e85a78a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Pictures">
+      <UniqueIdentifier>{9fea75c0-d287-44e6-9dd0-c0eaa90b5001}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\SFTBoard\SFTBoardStart.asm">
@@ -19,7 +22,7 @@
       <Filter>Source\SFTBoard</Filter>
     </ClCompile>
     <ClCompile Include="Pictures.asm">
-      <Filter>Source</Filter>
+      <Filter>Source\Pictures</Filter>
     </ClCompile>
     <ClCompile Include="Sprites.cpp">
       <Filter>Source</Filter>
@@ -30,7 +33,7 @@
       <Filter>Source\SFTBoard</Filter>
     </ClInclude>
     <ClInclude Include="Sprites.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Pictures</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

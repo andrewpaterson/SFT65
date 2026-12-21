@@ -2,50 +2,59 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="SFTEmulator.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="SFTEmulatorRef.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="SFTEmulatorRunner.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Runner</Filter>
     </ClCompile>
     <ClCompile Include="SFTEmulatorTick.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Runner</Filter>
     </ClCompile>
     <ClCompile Include="SFTEmulator_Linux.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="SFTEmulator_Windows.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="SFTMenuListener.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Menus</Filter>
     </ClCompile>
     <ClCompile Include="SFTRefInput.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SFTEmulator.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
     <ClInclude Include="SFTEmulatorRunner.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Runner</Filter>
     </ClInclude>
     <ClInclude Include="SFTEmulatorTick.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Runner</Filter>
     </ClInclude>
     <ClInclude Include="SFTMenuListener.h">
-      <Filter>Source</Filter>
+      <Filter>Source\Menus</Filter>
     </ClInclude>
     <ClInclude Include="SFTRefInput.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Source">
       <UniqueIdentifier>{400f653e-b738-576b-8922-73a9424f6950}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\App">
+      <UniqueIdentifier>{ffdfcfed-0b3b-4cbd-9b54-38adbafe85fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Runner">
+      <UniqueIdentifier>{20bf49d1-2592-4df8-8e0a-4ec07841dd13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Menus">
+      <UniqueIdentifier>{2d9ff72d-1aca-425c-9bbc-93e48bbc881b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
