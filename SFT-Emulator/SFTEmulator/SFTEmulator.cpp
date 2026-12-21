@@ -217,21 +217,21 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	Ptr<CFont>				pDimFont;
 	Ptr<CFontColours>		pFontColours;
 
-	OMallocHeld<CEmulatorScreenDraw>(mpScreenDraw, (ARGB32)0);  //Coloured once there is a theme.
+	OTMallocHeld<CEmulatorScreenDraw>(mpScreenDraw, (ARGB32)0);  //Coloured once there is a theme.
 	mpScreenDraw->SetScreen(mcSFT.GetVideo());
-	OMallocHeld<CSFTEmulatorTick>(mpTick, this, &mcRunner);
-	pBackground = OMalloc<CClearCanvasDraw>(0);
-	OMallocHeld<CWindow>(mpWindow, "SFT Emulator", pcNativeFactory, pcSoundFactory, mpTick, pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
+	OTMallocHeld<CSFTEmulatorTick>(mpTick, this, &mcRunner);
+	pBackground = OTMalloc<CClearCanvasDraw>(0);
+	OTMallocHeld<CWindow>(mpWindow, "SFT Emulator", pcNativeFactory, pcSoundFactory, mpTick, pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 	mpWindow->SetContinuous(true);  //The board runs and its screen changes without telling the window.
 	mpWindow->SetPartialRedraw(true);
 
 	//The font is white and coloured as it is drawn.
-	pWhite = GenerateEmulatorFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
+	pWhite = GenerateEmulatorFont(LT_Transient, "Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
 	if (pWhite.IsNull())
 	{
 		return false;
 	}
-	pFontColours = OMalloc<CFontColours>(pWhite);
+	pFontColours = OTMalloc<CFontColours>(pWhite);
 	mpTheme = CJewelTheme::CreateDarkTheme(mpWindow, pFontColours);
 	pBackground->SetColour(mpTheme->GetColour(TC_Panel));
 	mpScreenDraw->SetBackground(mpTheme->GetColour(TC_Editor));
@@ -239,15 +239,15 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	mpTheme->GetMenuStyle()->SetDimFont(pDimFont);
 	msDialogLook.Init(&mpTheme, &pDimFont);
 
-	OMallocHeld<CMenuBar>(mpMenuBar, mpWindow, mpTheme);
+	OTMallocHeld<CMenuBar>(mpMenuBar, mpWindow, mpTheme);
 	mpMenuBar->SetAlignment(CSH_Stretch, CSV_Stretch);
-	OMallocHeld<CCanvas>(mpScreen, mpWindow, mpScreenDraw);
+	OTMallocHeld<CCanvas>(mpScreen, mpWindow, mpScreenDraw);
 	mpScreen->SetDrawnEveryPaint(true);  //The board's screen changes without telling the canvas.
 	mpScreen->SetAlignment(CSH_Stretch, CSV_Stretch);
 	mpScreen->SetCanGetFocus(true);
 	mpScreen->AddInputAction(IAF_AnyKeyDown, NULL, this, &CSFTEmulatorApp::KeyDownAction);
 	mpScreen->AddInputAction(IAF_AnyKeyUp, NULL, this, &CSFTEmulatorApp::KeyUpAction);
-	pMain = OMalloc<CGridContainer>(mpWindow);
+	pMain = OTMalloc<CGridContainer>(mpWindow);
 	pMain->AddComponent(mpMenuBar, 0, 0, 1, 1, 1, 0);
 	pMain->AddComponent(mpScreen, 0, 1, 1, 1, 1, 1);
 	mpWindow->SetContainer(pMain);
@@ -269,10 +269,10 @@ bool CSFTEmulatorApp::MakeInput(CNativeInput* pcNativeInput, const char* szInput
 	mcMenuListener.ShowCard(mcSFT.GetCard()->HasCard());
 	mpMenuBar->GetItemClickEvent()->Add(&mcMenuListener, &CSFTMenuListener::MenuItemClicked);
 
-	OMallocHeld<CInput>(mpInput, (CNativeInput*)NULL);
+	OTMallocHeld<CInput>(mpInput, (CNativeInput*)NULL);
 	bResult = mpInput->Read((char*)szInputDirectory);
 	mpInput->AddNativeInput(pcNativeInput);
-	OMallocHeld<CWindowInputSource>(mpInputSource, mpInput);
+	OTMallocHeld<CWindowInputSource>(mpInputSource, mpInput);
 	mcComponentInput.Init(&mpInputSource, &mpWindow);
 	mbInputs = true;
 	mcComponentInput.AddKeyboards();
@@ -514,7 +514,7 @@ bool CSFTEmulatorApp::ChooseFile(const char* szTitle, bool bSave, SFileChooserTy
 	mpWindow->GetColourFormat(&cFormat);
 	pFolderIcon = CJewelImageGenerator::CreateFolder(mpTheme->GetColour(TC_Icon), &cFormat);
 	pFileIcon = CJewelImageGenerator::CreateFile(mpTheme->GetColour(TC_Icon), &cFormat);
-	OMallocHeld<CFileChooser>(mpFileChooser, mpWindow, &msDialogLook, szTitle, bSave, pszFilename->Text(), asTypes, uiNumTypes, pFolderIcon, pFileIcon);
+	OTMallocHeld<CFileChooser>(mpFileChooser, mpWindow, &msDialogLook, szTitle, bSave, pszFilename->Text(), asTypes, uiNumTypes, pFolderIcon, pFileIcon);
 	bChosen = mpFileChooser->Show();
 	if (bChosen)
 	{
@@ -538,7 +538,7 @@ void CSFTEmulatorApp::ShowKeyMappings(void)
 	size		uiMapping;
 	int			i;
 
-	OMallocHeld<CSNESMappingDialog>(mpMappingDialog, mpWindow, &msDialogLook, mpTheme, &mcSNESKeys, mcSNESKeys.GetController(0));
+	OTMallocHeld<CSNESMappingDialog>(mpMappingDialog, mpWindow, &msDialogLook, mpTheme, &mcSNESKeys, mcSNESKeys.GetController(0));
 	if (mpMappingDialog->Show())
 	{
 		for (i = 0; i < SNES_KEYS_BUTTONS; i++)
@@ -597,7 +597,7 @@ void CSFTEmulatorApp::KeyUpAction(SComponentInputEvent* psEvent)
 //////////////////////////////////////////////////////////////////////////
 void CSFTEmulatorApp::ShowMessage(const char* szTitle, const char* szMessage)
 {
-	OMallocHeld<CMessageDialog>(mpMessageDialog, mpWindow, &msDialogLook, szTitle, szMessage);
+	OTMallocHeld<CMessageDialog>(mpMessageDialog, mpWindow, &msDialogLook, szTitle, szMessage);
 	mpMessageDialog->GetDialog()->SetCancelCaption(NULL);
 	mpMessageDialog->Show();
 	mpMessageDialog = NULL;
@@ -647,7 +647,7 @@ bool SFTEmulatorRun(CNativeWindowFactory* pcNativeFactory, CNativeSoundFactory* 
 	//Validating every object each time one changes is too slow for the text's glyphs.  They are validated once at the end.
 	gcObjects.DisableValidation();
 
-	pApp = OMallocHeldByRoot<CSFTEmulatorApp>();
+	pApp = OTMallocHeldByRoot<CSFTEmulatorApp>();
 	bResult = pApp->Setup(pcNativeFactory, pcSoundFactory, pcNativeInput, szInputDirectory, argc, argv) && pApp->Run();
 	ORoot()->Remove(pApp);
 	pApp = NULL;

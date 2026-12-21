@@ -66,7 +66,7 @@ int __cdecl main(int argc, char* argv[])
 		CSFTRefInput				cRefInput;
 
 		//Rooted while the emulator runs.  Its windows hold it too, so it's freed after the last of them.
-		pNativeFactory = OMallocHeldByRoot<CSFTRefWindowFactory>(&cRefInput);
+		pNativeFactory = OTMallocHeldByRoot<CSFTRefWindowFactory>(&cRefInput);
 		pNativeFactory->SetFrameInterval(SFT_REF_FRAME_INTERVAL);
 		cRefInput.Init(getenv("SFT_EMULATOR_INPUT"));
 		bResult = SFTEmulatorRun(&pNativeFactory, NULL, &cRefInput, "../../../CommonLibraries/Libraries/WinInputLib/xml", argc, argv);
