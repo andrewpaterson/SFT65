@@ -64,6 +64,7 @@ void TestSFTSerialFiles(void)
 	CSFT			cSFT;
 	CSFTSerialLine	cLine;
 	FILE*			pf;
+	SLogConfig		sLogConfig;
 
 	pf = fopen("Output/SerialIn.bin", "wb");
 	AssertNotNull(pf);
@@ -75,7 +76,9 @@ void TestSFTSerialFiles(void)
 	pf = fopen("Output/SerialPrint.bin", "wb");
 	cLine.SetPrint(pf);
 	AssertTrue(cLine.OpenOutput("Output/SerialOut.bin"));
+	sLogConfig = gcLogger.SetSilent();  //A file that can't be read is logged.
 	AssertFalse(cLine.SendFile("Output/Missing.bin"));
+	gcLogger.SetConfig(&sLogConfig);
 	AssertTrue(cLine.SendFile("Output/SerialIn.bin"));
 	cSFT.Run(4000);
 	cLine.Tick();
