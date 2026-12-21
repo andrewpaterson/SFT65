@@ -46,7 +46,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="PropertySheets">
     <Import Project="..\..\CommonLibraries\HCP65Compile.props" />
-    <Import Project="..\SFTBoardLib\SFTBoard.props" />
+    <Import Project="..\SFTBoard\SFTBoard.props" />
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <NMakeIncludeSearchPath>..;..\..\CommonLibraries\Libraries</NMakeIncludeSearchPath>
@@ -87,13 +87,13 @@
     </HCP65Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\SFTBoardLib\SFTBoardStart.asm" />
-    <ClCompile Include="..\SFTBoardLib\SFTBoard.cpp" />
+    <ClCompile Include="..\SFTBoard\SFTBoardStart.asm" />
+    <ClCompile Include="..\SFTBoard\SFTBoard.cpp" />
     <ClCompile Include="Pictures.asm" />
     <ClCompile Include="Sprites.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\SFTBoardLib\SFTBoard.h" />
+    <ClInclude Include="..\SFTBoard\SFTBoard.h" />
     <ClInclude Include="Sprites.h" />
   </ItemGroup>
   <ItemGroup>
@@ -102,7 +102,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\SFTBoardLib\SFTBoard.props" />
+    <None Include="..\SFTBoard\SFTBoard.props" />
     <None Include="Images\MakePictures.py" />
     <None Include="Images\Pictures.hex" />
   </ItemGroup>

@@ -12,7 +12,7 @@ the Andre65 repository.
   `Board Reconstruction.md` is the chips and how sure each connection is.  Andre's CPLD projects are kept as he wrote
   them: don't edit them.
 - `SFT-Emulator/`: `SFTLib` (the machine), `SFTEmulator` (the window) and `TestSFTLib`, all in `SFTEmulator.sln`.
-- `SFTBoardLib/`: what a program for the board starts with: its start up and time, the pages, the pad.  A program's project
+- `SFT65/SFTBoard/`: what a program for the board starts with: its start up and time, the pages, the pad.  A program's project
   lists its files.
 - `Sprites/`: a program for the board, Maki walking, built by HCP65-IDE into a ROM (its `README.md`).  It needs HCP65
   beside SFT65.
@@ -31,7 +31,7 @@ the Andre65 repository.
   window and `SFT_EMULATOR_INPUT` presses keys and moves the pointer (`SFTRefInput.h`).
 - `Sprites/SFTSprites.sln` is built by HCP65-IDE (F5 debugs it in the emulator) or
   `hcp65build SFTSprites.sln -config "Release|SFT65C816"`, not by Visual Studio.  A board program's configurations are
-  `SFT65C816`'s, and its project imports `SFTBoardLib/SFTBoard.props`, the board's ROM layout.  F5 starts the SFT
+  `SFT65C816`'s, and its project imports `SFTBoard/SFTBoard.props`, the board's ROM layout.  F5 starts the SFT
   emulator for them without a tool (`HCP65_IDE_SFT_EMULATOR` names another), and their units are compiled with
   `__SFT65__` defined, where an HCP65's have `__HCP65__`.  HCP65-IDE's check `debug-sft-new-project` makes, builds and
   debugs `Templates/Board`.  TestSFTLib runs the ROM in its

@@ -48,7 +48,7 @@ Reset clears the page, chooses 6.25 MHz and clears the timer interrupt.
 - A program can't read the line being shown, but it can count its way to it: the timer and the picture both start at
   reset, and 84 of the timer's ticks are exactly 5 frames.  A program that has missed no tick since the reset knows
   where the picture is, and can change the page in the 50,000 clocks between the last row of one frame and the first of
-  the next (`SFTBoardLib/SFTBoardStart.asm`).  This is from the design and hasn't been tried on the board.
+  the next (`SFTBoard/SFTBoardStart.asm`).  This is from the design and hasn't been tried on the board.
 
 ### The colours
 

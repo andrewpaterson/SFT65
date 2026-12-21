@@ -6,8 +6,8 @@ lists them when SFT65 is checked out beside it.  Each folder builds as it is, wi
 
 - `Board`: a ROM for the SFT board.  `Stripes.hcp65workspace` opens `Stripes`, which builds `stripes.rom` and the same as
   Intel hex, `stripes.hex`, in its `Debug|SFT65C816` and `Release|SFT65C816` configurations: it draws coloured bars,
-  moved up and down by the first SNES pad.  Its project imports `SFTBoardLib/SFTBoard.props`, the board's ROM layout, and
-  builds SFTBoardLib's start up with it.  F5 debugs it on the SFT emulator, the platform's own: build
+  moved up and down by the first SNES pad.  Its project imports `SFTBoard/SFTBoard.props`, the board's ROM layout, and
+  builds SFT65/SFTBoard's start up with it.  F5 debugs it on the SFT emulator, the platform's own: build
   `SFT-Emulator/SFTEmulator.sln` (Release x64) once first.
 
 | Files | Are | From |

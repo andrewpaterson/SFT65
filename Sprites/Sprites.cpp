@@ -1,5 +1,5 @@
 #include <string.h>
-#include "SFTBoardLib/SFTBoard.h"
+#include "SFTBoard/SFTBoard.h"
 #include "Sprites.h"
 
 

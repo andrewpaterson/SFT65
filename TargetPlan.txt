@@ -18,7 +18,7 @@ Design
 - The platform table gets a row for SFT65C816: the W65C816 toolchain, with two more columns, the machine's define and
   its default emulator.  There is no machine enum, and no code tests the machine's name.
 - What differs in the build is data: the board's link layout goes in a property sheet the board's programs import,
-  SFTBoardLib/SFTBoard.props.  The IDE knows nothing of the board's numbers.  (Not SFT.props, as first written: that is
+  SFTBoard/SFTBoard.props.  The IDE knows nothing of the board's numbers.  (Not SFT.props, as first written: that is
   the emulator's projects' sheet, and a group in it for SFT65C816 would give them SFT65C816 configurations.)
 - The debugger already asks the configuration HasCard, IsOnCard and HasImage (IDEDebugging.cpp), never the machine, so
   a ROM with no card needs no change there.
@@ -45,8 +45,8 @@ Steps
 	checks' Input/DebuggingSFT.  The HCP65 and 65C64 debugger checks find their emulators as before (debug-call-stack-65C64
 	passes; the W65C816's start HCP65EmulatorRef in its folder, then wait on TestHCP65Lib's boot card of 2026-12-09, which
 	a run of TestHCP65Lib would make again: not run here, on the 7.4 GB machine).
-4	SFTBoardLib/SFTBoard.props: an '$(Platform)'=='SFT65C816' group with the 512K ROM image's size, fill, load address, text, regions,
-	NoFloats and MathTables.  A project's own lines still win.
+4	SFTBoard/SFTBoard.props: an '$(Platform)'=='SFT65C816' group with the 512K ROM image's size, fill, load address,
+	text, regions, NoFloats and MathTables.  A project's own lines still win.
 	Test: a project with only its image's name builds Sprites' ROM, byte for byte.
 	Built 2026-12-21, with step 6: Sprites' Release|SFT65C816 ROM and hex are the Release|HCP65C816 build's, byte for
 	byte, and so TestSFTLib's Input/Sprites.hex.  CommonLibraries' HCP65Compile.props compiles Debug|SFT65C816 for the
@@ -59,12 +59,12 @@ Steps
 	run configurations without a tool; my private Linux workspace file (Sprites/SFTSprites.hcp65workspace) goes.
 	Test: TestSFTLib's Sprites.hex is unchanged, and F5 debugs it on Linux.
 	Built 2026-12-21: the ROM is unchanged (step 4).  The run configurations keep their names and lose their tool.
-7	New Project offers an SFT ROM program: a solution with the SFT65C816 configurations, SFT.props, SFTBoardLib's start
+7	New Project offers an SFT ROM program: a solution with the SFT65C816 configurations, SFT.props, SFT65/SFTBoard's start
 	up and a main.  It asks where SFT65 is when it isn't beside the new solution.
 	Test: an IDE check that makes one, builds it and stops at main in SFTEmulatorRef.
 	Built 2026-12-21: the template is SFT65's own, Templates/Board (its program Stripes), and New Project lists the
 	templates of HCP65/Templates and SFT65/Templates, each if it is there.  So nothing need ask where SFT65 is: without
-	SFT65 there is no template, and with it New Project writes the paths to SFTBoardLib again from where the project is
+	SFT65 there is no template, and with it New Project writes the paths to SFT65/SFTBoard again from where the project is
 	made, as it does HCP65's.  debug-sft-new-project; new-project's list of templates has it.
 8	Docs: the IDE's building page (platforms, defines, default emulators) and its New Project page, CLAUDE.md, Sprites'
 	README and ProgramsPlan.txt (its step 2 names the platform; its step 3 gets "the runtime an SFT program links").
@@ -81,7 +81,7 @@ Q2	New Project gets an SFT ROM template in this plan (step 7).
 Q3	Sprites' HCP65C816 configurations are dropped; its ROM builds into Output/SFT65C816.
 Q4	Step 5 is dropped: Card and Load first stay shown for every configuration.  Both rows work for the SFT board (its
 	emulator takes the card the IDE gives, and the debugger loads a Load first file into any emulator), a board program
-	will want the card once SFTBoardLib reads the SD card, the rule would hide the rows for HCP65's Boot too, and an
+	will want the card once SFT65/SFTBoard reads the SD card, the rule would hide the rows for HCP65's Boot too, and an
 	image configuration could never be given a card in the dialog, as the row would show only once it had one.
 
 

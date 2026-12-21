@@ -12,10 +12,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\SFTBoardLib\SFTBoardStart.asm">
+    <ClCompile Include="..\SFTBoard\SFTBoardStart.asm">
       <Filter>SFTBoardLib</Filter>
     </ClCompile>
-    <ClCompile Include="..\SFTBoardLib\SFTBoard.cpp">
+    <ClCompile Include="..\SFTBoard\SFTBoard.cpp">
       <Filter>SFTBoardLib</Filter>
     </ClCompile>
     <ClCompile Include="Pictures.asm">
@@ -26,7 +26,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\SFTBoardLib\SFTBoard.h">
+    <ClInclude Include="..\SFTBoard\SFTBoard.h">
       <Filter>SFTBoardLib</Filter>
     </ClInclude>
     <ClInclude Include="Sprites.h">
@@ -34,7 +34,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\SFTBoardLib\SFTBoard.props">
+    <None Include="..\SFTBoard\SFTBoard.props">
       <Filter>SFTBoardLib</Filter>
     </None>
     <None Include="Images\MakePictures.py">

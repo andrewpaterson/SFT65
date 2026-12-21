@@ -1,7 +1,7 @@
 //stripes.rom, SFT65's Board template (Templates/README.md): a ROM for the SFT board that fills the screen with coloured
 //bars, moved up and down by the first SNES pad.  It draws each frame in the page that isn't shown, then shows it.
 #include <string.h>
-#include "SFTBoardLib/SFTBoard.h"
+#include "SFTBoard/SFTBoard.h"
 
 
 #define STRIPES_ROWS	8		//The rows of each bar.

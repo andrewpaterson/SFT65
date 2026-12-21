@@ -15,7 +15,7 @@ Built: Maki walking
 
 2026-12-17, the first program, before Circles, as the user asked: a ROM like HCP65's SPRITES.EXE (Sprites/README.md).
 
-- SFTBoardLib: the start up (the copy into RAM, the swap, bss), the timer's interrupt, the page shown and the first pad.
+- SFT65/SFTBoard: the start up (the copy into RAM, the swap, bss), the timer's interrupt, the page shown and the first pad.
   It counts the timer from the reset, as that is the only way to know when the picture is between frames.
 - Sprites: the stage, Maki's 14 frames and the flower in one hex file (Images/MakePictures.py), two drawing routines in
   assembly and the program in C++.  A frame takes at most 40,500 of its 210,000 clocks, so none is missed.
@@ -38,7 +38,7 @@ What there is already
 Steps
 -----
 
-1	A library for the board, SFTBoardLib: the start up (the copy into RAM, the ROM and RAM0 swap, bss, the heap, the
+1	A library for the board, SFT65/SFTBoard: the start up (the copy into RAM, the ROM and RAM0 swap, bss, the heap, the
 	globals' constructors, the timer's interrupt), the registers by name, and the screen, keyboard, pads, serial and SPI.
 	Test: each from a small program run in TestSFTLib.
 	Done for Maki walking: the start up, the timer's interrupt, the screen and the first pad.  Not the heap, constructors,
