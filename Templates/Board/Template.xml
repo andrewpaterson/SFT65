@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What HCP65-IDE's File, New, Project makes of this folder (BuildLib's CProjectTemplate): a project named Waves has
+     Waves for Stripes, waves for stripes and WAVES for STRIPES, in names and text. -->
+<ProjectTemplate Name="SFT board program" Word="Stripes" Open="Stripes.hcp65workspace">
+  <Description>A ROM for the SFT board: it draws coloured bars, moved up and down by the first SNES pad.  F5 debugs it on the SFT emulator.</Description>
+</ProjectTemplate>

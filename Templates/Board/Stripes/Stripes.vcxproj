@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- stripes.rom, the template's program, a ROM for the SFT board.  Built by HCP65-IDE's SFT65C816 configurations, not by
+       Visual Studio: the board's ROM layout is SFTBoardLib's SFTBoard.props, and the project names only its image.  Its
+       units are in link order, SFTBoardLib's start up first. -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8E4C2A61-7D3B-4F95-A0C8-5B1E9D7F2A34}</ProjectGuid>
+    <RootNamespace>Stripes</RootNamespace>
+    <Keyword>MakeFileProj</Keyword>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+  </PropertyGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="..\..\..\..\CommonLibraries\HCP65Compile.props" />
+    <Import Project="..\..\..\SFTBoardLib\SFTBoard.props" />
+  </ImportGroup>
+  <PropertyGroup>
+    <NMakeIncludeSearchPath>..\..\..;..\..\..\..\CommonLibraries\Libraries</NMakeIncludeSearchPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>..\..\..;..\..\..\..\CommonLibraries\Libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='SFT65C816'">
+    <HCP65Link>
+      <Image>stripes.rom</Image>
+      <HexFile>stripes.hex</HexFile>
+    </HCP65Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\SFTBoardLib\SFTBoardStart.asm" />
+    <ClCompile Include="..\..\..\SFTBoardLib\SFTBoard.cpp" />
+    <ClCompile Include="Stripes.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\SFTBoardLib\SFTBoard.h" />
+  </ItemGroup>
+</Project>

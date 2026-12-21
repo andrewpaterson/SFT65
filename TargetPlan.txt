@@ -1,5 +1,6 @@
-Status: in progress 2026-12-21 — steps 1, 2, 4 and 6 built
-Next: step 3's IDE check, then steps 5, 7 and 8
+Status: in progress 2026-12-21 — steps 1, 2, 3, 4, 6 and 7 built; step 5 put to me (Q4)
+Next: step 8, the docs
+Waiting on the user: Q4, whether step 5 is wanted at all
 
 An SFT65C816 target for HCP65-IDE
 =================================
@@ -42,6 +43,10 @@ Steps
 3	The default emulator by platform, not toolchain: the SFT emulator (build/SFTEmulator/SFTEmulator on Linux, the
 	x64/Release exe on Windows; HCP65_IDE_SFT_EMULATOR names another).
 	Test: an IDE check where F5 with no tool stops at a breakpoint in a small SFT program, on SFTEmulatorRef.
+	Built 2026-12-21: CIDEDebugging keeps a default emulator for each platform.  debug-sft-default-emulator, on the
+	checks' Input/DebuggingSFT.  The HCP65 and 65C64 debugger checks find their emulators as before (debug-call-stack-65C64
+	passes; the W65C816's start HCP65EmulatorRef in its folder, then wait on TestHCP65Lib's boot card of 2026-12-09, which
+	a run of TestHCP65Lib would make again: not run here, on the 7.4 GB machine).
 4	SFTBoardLib/SFTBoard.props: an '$(Platform)'=='SFT65C816' group with the 512K ROM image's size, fill, load address, text, regions,
 	NoFloats and MathTables.  A project's own lines still win.
 	Test: a project with only its image's name builds Sprites' ROM, byte for byte.
@@ -50,6 +55,8 @@ Steps
 	debugger, as it does the HCP65's.
 5	Edit Configurations: the Card and Load first rows are hidden for a configuration that has an image and no card.
 	Test: a dialog check.
+	Not built: see Q4.  The SFT emulator takes the card the IDE gives (--card, DEBUG_ARGUMENT_CARD) and the debugger
+	loads a Load first file into any emulator, so both rows work for the board as they are.
 6	Sprites moves to SFT65C816: its solution rows, its project's group cut to the image's and hex file's names, its two
 	run configurations without a tool; my private Linux workspace file (Sprites/SFTSprites.hcp65workspace) goes.
 	Test: TestSFTLib's Sprites.hex is unchanged, and F5 debugs it on Linux.
@@ -57,6 +64,10 @@ Steps
 7	New Project offers an SFT ROM program: a solution with the SFT65C816 configurations, SFT.props, SFTBoardLib's start
 	up and a main.  It asks where SFT65 is when it isn't beside the new solution.
 	Test: an IDE check that makes one, builds it and stops at main in SFTEmulatorRef.
+	Built 2026-12-21: the template is SFT65's own, Templates/Board (its program Stripes), and New Project lists the
+	templates of HCP65/Templates and SFT65/Templates, each if it is there.  So nothing need ask where SFT65 is: without
+	SFT65 there is no template, and with it New Project writes the paths to SFTBoardLib again from where the project is
+	made, as it does HCP65's.  debug-sft-new-project; new-project's list of templates has it.
 8	Docs: the IDE's building page (platforms, defines, default emulators) and its New Project page, CLAUDE.md, Sprites'
 	README and ProgramsPlan.txt (its step 2 names the platform; its step 3 gets "the runtime an SFT program links").
 
@@ -67,6 +78,15 @@ Answered 2026-12-21
 Q1	The platform's name: SFT65C816, as HCP65C816 is named.
 Q2	New Project gets an SFT ROM template in this plan (step 7).
 Q3	Sprites' HCP65C816 configurations are dropped; its ROM builds into Output/SFT65C816.
+
+
+Questions for the user
+----------------------
+
+Q4	Step 5, hiding Card and Load first in Edit Configurations for a configuration with an image and no card: (a) don't
+	build it (recommended): both rows work for the SFT board (its emulator takes the card the IDE gives, the debugger loads
+	a Load first file into any emulator), the rule would hide them for HCP65's Boot too, and an image configuration could
+	never be given a card in the dialog, as the row would show only once it had one.  (b) build it as written.
 
 
 Not in this plan

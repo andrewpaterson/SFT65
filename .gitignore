@@ -28,6 +28,8 @@ incremental_db/
 
 # The HCP65 IDE's own files for whoever opened the solution: what is open and chosen, and their settings.
 *.hcp65workspace
+#   but a template's, which a project made from it is opened as.
+!Templates/**/*.hcp65workspace
 *.hcp65user
 *.layout.user
 
