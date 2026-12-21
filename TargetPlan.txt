@@ -1,5 +1,4 @@
-Status: in progress 2026-12-21 — steps 1, 2, 3, 4, 6 and 7 built; step 5 put to me (Q4)
-Next: step 8, the docs
+Status: in progress 2026-12-21 — every step built but step 5, which is put to me (Q4)
 Waiting on the user: Q4, whether step 5 is wanted at all
 
 An SFT65C816 target for HCP65-IDE
@@ -70,6 +69,9 @@ Steps
 	made, as it does HCP65's.  debug-sft-new-project; new-project's list of templates has it.
 8	Docs: the IDE's building page (platforms, defines, default emulators) and its New Project page, CLAUDE.md, Sprites'
 	README and ProgramsPlan.txt (its step 2 names the platform; its step 3 gets "the runtime an SFT program links").
+	Built 2026-12-21: also the IDE's debugging, debugger and code model pages, the architecture page's toolchain
+	platforms, hcp65build's page, and the compiler's predefined macros (language.md, lexical.md), which name the machine
+	defines as the build's; the New Project picture is drawn again with the third template.
 
 
 Answered 2026-12-21

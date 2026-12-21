@@ -43,10 +43,13 @@ Steps
 	Test: each from a small program run in TestSFTLib.
 	Done for Maki walking: the start up, the timer's interrupt, the screen and the first pad.  Not the heap, constructors,
 	the keyboard, the second pad, serial or SPI.
-2	A first solution, Circles, with Debug|HCP65C816 and Release|HCP65C816 and a run configuration with the SFT emulator.
+2	A first solution, Circles, with Debug|SFT65C816 and Release|SFT65C816, the board's own platform (TargetPlan.txt),
+	whose default emulator is the SFT emulator, so its run configuration needs no tool.
 	Test: F5 in the IDE stops at main, steps by source line and shows the locals.
-	Done for Sprites; Circles isn't.
-3	printf and the other stdio calls (Q4).  Libc65 sends them to the HCP65's kernal, so the board needs its own way out.
+	Done for Sprites; Circles isn't.  New Project's SFT board program (Templates/Board) is the place to start it from.
+3	printf and the other stdio calls (Q4).  Libc65 sends them to the HCP65's kernal, so the board needs its own way out:
+	the runtime an SFT program links.  A unit can tell which machine it is built for by __SFT65__ (or __HCP65__), which
+	the build defines from the platform.
 4	Andre65's Tide/Video: MainCircles and MainSprites.  The C is compiled as C++ (CConversions true, files named .cpp).
 	Its assembly is in WDC's syntax and takes its parameters WDC's way, so what is still needed is written again, or in
 	C++.

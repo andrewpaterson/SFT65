@@ -16,6 +16,8 @@ the Andre65 repository.
   lists its files.
 - `Sprites/`: a program for the board, Maki walking, built by HCP65-IDE into a ROM (its `README.md`).  It needs HCP65
   beside SFT65.
+- `Templates/`: programs for the board to start from, which HCP65-IDE's File, New, Project lists beside HCP65's when
+  SFT65 is checked out beside it (its `README.md`).  `Board` is a ROM with the board's start up and a `main`.
 
 ## Building and testing
 
@@ -29,7 +31,10 @@ the Andre65 repository.
   window and `SFT_EMULATOR_INPUT` presses keys and moves the pointer (`SFTRefInput.h`).
 - `Sprites/SFTSprites.sln` is built by HCP65-IDE (F5 debugs it in the emulator) or
   `hcp65build SFTSprites.sln -config "Release|SFT65C816"`, not by Visual Studio.  A board program's configurations are
-  `SFT65C816`'s, and its project imports `SFTBoardLib/SFTBoard.props`, the board's ROM layout.  TestSFTLib runs the ROM in its
+  `SFT65C816`'s, and its project imports `SFTBoardLib/SFTBoard.props`, the board's ROM layout.  F5 starts the SFT
+  emulator for them without a tool (`HCP65_IDE_SFT_EMULATOR` names another), and their units are compiled with
+  `__SFT65__` defined, where an HCP65's have `__HCP65__`.  HCP65-IDE's check `debug-sft-new-project` makes, builds and
+  debugs `Templates/Board`.  TestSFTLib runs the ROM in its
   `Input/Sprites.hex`: copy the Release build's there when the program changes.
 - HCP65's `Tests/Sweep.py` runs TestSFTLib with the other repositories' suites.
 
