@@ -28,7 +28,8 @@ the Andre65 repository.
   The Reference build, `SFTEmulatorRef`, draws in memory, for checks: `SFT_EMULATOR_FRAMES=<folder>` saves pictures of its
   window and `SFT_EMULATOR_INPUT` presses keys and moves the pointer (`SFTRefInput.h`).
 - `Sprites/SFTSprites.sln` is built by HCP65-IDE (F5 debugs it in the emulator) or
-  `hcp65build SFTSprites.sln -config "Release|HCP65C816"`, not by Visual Studio.  TestSFTLib runs the ROM in its
+  `hcp65build SFTSprites.sln -config "Release|SFT65C816"`, not by Visual Studio.  A board program's configurations are
+  `SFT65C816`'s, and its project imports `SFTBoardLib/SFTBoard.props`, the board's ROM layout.  TestSFTLib runs the ROM in its
   `Input/Sprites.hex`: copy the Release build's there when the program changes.
 - HCP65's `Tests/Sweep.py` runs TestSFTLib with the other repositories' suites.
 

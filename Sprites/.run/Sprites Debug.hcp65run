@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<RunConfiguration Name="Sprites Debug" Configuration="Debug|HCP65C816" Tool="..\SFT-Emulator\x64\Release\SFTEmulator.exe" Directory="..\SFT-Emulator\SFTEmulator"/>
+<RunConfiguration Name="Sprites Debug" Configuration="Debug|SFT65C816"/>

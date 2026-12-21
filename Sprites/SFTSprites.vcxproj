@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <!-- Maki walking on a stage, in a ROM for the SFT board.  It is built by HCP65-IDE's W65C816 configurations (its
-       HCP65 groups), not by Visual Studio: a Makefile project with no commands, so its files are only listed here.
+  <!-- Maki walking on a stage, in a ROM for the SFT board.  It is built by HCP65-IDE's SFT65C816 configurations (its
+       HCP65 groups and SFTBoard.props'), not by Visual Studio: a Makefile project with no commands, so its files are only listed here.
        The ClCompile items, .asm included, are the units in link order. -->
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -46,6 +46,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="PropertySheets">
     <Import Project="..\..\CommonLibraries\HCP65Compile.props" />
+    <Import Project="..\SFTBoardLib\SFTBoard.props" />
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <NMakeIncludeSearchPath>..;..\..\CommonLibraries\Libraries</NMakeIncludeSearchPath>
@@ -79,20 +80,10 @@
       <AdditionalIncludeDirectories>..;..\..\CommonLibraries\Libraries;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Platform)'=='HCP65C816'">
-    <HCP65Compile>
-      <NoFloats>true</NoFloats>
-      <MathTables>false</MathTables>
-    </HCP65Compile>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='SFT65C816'">
     <HCP65Link>
       <Image>Sprites.rom</Image>
       <HexFile>Sprites.hex</HexFile>
-      <Limit>0x80000</Limit>
-      <Size>0x80000</Size>
-      <Fill>0xFF</Fill>
-      <Load>0x0</Load>
-      <Text>0x10000</Text>
-      <Regions>0xFF00-0x10000@0xFF00;0x10000-0x80000@0x10000</Regions>
     </HCP65Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -111,6 +102,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\SFTBoardLib\SFTBoard.props" />
     <None Include="Images\MakePictures.py" />
     <None Include="Images\Pictures.hex" />
   </ItemGroup>

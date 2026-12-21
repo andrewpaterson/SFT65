@@ -34,6 +34,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\SFTBoardLib\SFTBoard.props">
+      <Filter>SFTBoardLib</Filter>
+    </None>
     <None Include="Images\MakePictures.py">
       <Filter>Images</Filter>
     </None>

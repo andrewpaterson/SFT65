@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What every program for the SFT board is built with, by HCP65-IDE and hcp65build in its SFT65C816 configurations: a ROM
+  of the board's 512K, its vectors at 0xFF00 and its code from 0x10000, as SFTBoardStart.asm expects, and nothing in
+  memory but itself (no maths tables, no floats).  A program's project imports it and names its image (HCP65Link's
+  Image and HexFile); a setting the project gives as well is the project's.  Visual Studio has no SFT65C816 platform and
+  reads none of it.
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup Condition="'$(Platform)'=='SFT65C816'">
+    <HCP65Compile>
+      <NoFloats>true</NoFloats>
+      <MathTables>false</MathTables>
+    </HCP65Compile>
+    <HCP65Link>
+      <Limit>0x80000</Limit>
+      <Size>0x80000</Size>
+      <Fill>0xFF</Fill>
+      <Load>0x0</Load>
+      <Text>0x10000</Text>
+      <Regions>0xFF00-0x10000@0xFF00;0x10000-0x80000@0x10000</Regions>
+    </HCP65Link>
+  </ItemDefinitionGroup>
+</Project>

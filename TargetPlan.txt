@@ -1,5 +1,5 @@
-Status: not started 2026-12-21 — written and its three questions answered; nothing built
-Next: step 1, when I say to build
+Status: in progress 2026-12-21 — steps 1, 2, 4 and 6 built
+Next: step 3's IDE check, then steps 5, 7 and 8
 
 An SFT65C816 target for HCP65-IDE
 =================================
@@ -18,8 +18,9 @@ Design
 - The compiler, linker, debug records and debug protocol are shared as they are; nothing here touches them.
 - The platform table gets a row for SFT65C816: the W65C816 toolchain, with two more columns, the machine's define and
   its default emulator.  There is no machine enum, and no code tests the machine's name.
-- What differs in the build is data: the board's link layout goes in SFT.props, which the IDE already reads as a
-  property sheet.  The IDE knows nothing of the board's numbers.
+- What differs in the build is data: the board's link layout goes in a property sheet the board's programs import,
+  SFTBoardLib/SFTBoard.props.  The IDE knows nothing of the board's numbers.  (Not SFT.props, as first written: that is
+  the emulator's projects' sheet, and a group in it for SFT65C816 would give them SFT65C816 configurations.)
 - The debugger already asks the configuration HasCard, IsOnCard and HasImage (IDEDebugging.cpp), never the machine, so
   a ROM with no card needs no change there.
 
@@ -30,20 +31,29 @@ Steps
 1	BuildLib: several platforms for a toolchain.  SFT65C816 is read from a solution's rows and from a project's
 	'$(Platform)'=='SFT65C816' groups, and builds into Output/SFT65C816/Debug.
 	Test: TestBuildLib.
+	Built 2026-12-21: BuildLib's table of the toolchains' platforms, each with its toolchain and machine define;
+	CBuildConfiguration::GetPlatform and GetMachineDefine; VisualStudioLib reads SFT65C816 groups.
+	TestBuildConfigurationsMachines.
 2	The platform's define: __SFT65__ for SFT65C816, __HCP65__ for the two HCP65 platforms, beside __W65C816__, for the
 	build and the index alike.
 	Test: TestBuildLib, TestIndexLib.
+	Built 2026-12-21: CCPP65Builder::SetMachineDefine gives every unit the define, Libc65's too; the index adds it
+	beside the target's.  TestBuildHCP65MachineDefine, TestWorkspaceIndexTarget (Input/Target/TargetSFT.sln).
 3	The default emulator by platform, not toolchain: the SFT emulator (build/SFTEmulator/SFTEmulator on Linux, the
 	x64/Release exe on Windows; HCP65_IDE_SFT_EMULATOR names another).
 	Test: an IDE check where F5 with no tool stops at a breakpoint in a small SFT program, on SFTEmulatorRef.
-4	SFT.props: an '$(Platform)'=='SFT65C816' group with the 512K ROM image's size, fill, load address, text, regions,
+4	SFTBoardLib/SFTBoard.props: an '$(Platform)'=='SFT65C816' group with the 512K ROM image's size, fill, load address, text, regions,
 	NoFloats and MathTables.  A project's own lines still win.
 	Test: a project with only its image's name builds Sprites' ROM, byte for byte.
+	Built 2026-12-21, with step 6: Sprites' Release|SFT65C816 ROM and hex are the Release|HCP65C816 build's, byte for
+	byte, and so TestSFTLib's Input/Sprites.hex.  CommonLibraries' HCP65Compile.props compiles Debug|SFT65C816 for the
+	debugger, as it does the HCP65's.
 5	Edit Configurations: the Card and Load first rows are hidden for a configuration that has an image and no card.
 	Test: a dialog check.
 6	Sprites moves to SFT65C816: its solution rows, its project's group cut to the image's and hex file's names, its two
 	run configurations without a tool; my private Linux workspace file (Sprites/SFTSprites.hcp65workspace) goes.
 	Test: TestSFTLib's Sprites.hex is unchanged, and F5 debugs it on Linux.
+	Built 2026-12-21: the ROM is unchanged (step 4).  The run configurations keep their names and lose their tool.
 7	New Project offers an SFT ROM program: a solution with the SFT65C816 configurations, SFT.props, SFTBoardLib's start
 	up and a main.  It asks where SFT65 is when it isn't beside the new solution.
 	Test: an IDE check that makes one, builds it and stops at main in SFTEmulatorRef.
