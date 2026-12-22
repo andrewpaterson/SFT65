@@ -3,6 +3,7 @@
 #include "BaseLib/ConnectSocket.h"
 #include "BaseLib/NaiveFile.h"
 #include "BaseLib/NativeThread.h"
+#include "BaseLib/Logger.h"
 #include "SFTLib/SFT.h"
 #include "SFTLib/SFTSerialLine.h"
 #include "TestLib/Assert.h"
