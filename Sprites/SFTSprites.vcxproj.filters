@@ -13,6 +13,9 @@
     <Filter Include="Source\Pictures">
       <UniqueIdentifier>{9fea75c0-d287-44e6-9dd0-c0eaa90b5001}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Tools">
+      <UniqueIdentifier>{d0e9c1f7-a5c6-4000-ac2c-2e8d04e28eb4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\SFTBoard\SFTBoardStart.asm">
@@ -41,7 +44,7 @@
       <Filter>Source\SFTBoard</Filter>
     </None>
     <None Include="Images\MakePictures.py">
-      <Filter>Images</Filter>
+      <Filter>Tools</Filter>
     </None>
     <None Include="Images\Pictures.hex">
       <Filter>Images</Filter>

@@ -23,7 +23,7 @@
       <Filter>Source\Serial</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTSprites.cpp">
-      <Filter>Source\Programs</Filter>
+      <Filter>Source\Board</Filter>
     </ClCompile>
     <ClCompile Include="TestSFTVideo.cpp">
       <Filter>Source\Board</Filter>
@@ -47,9 +47,6 @@
     </Filter>
     <Filter Include="Source\Debug">
       <UniqueIdentifier>{6e41f44e-80c4-4a65-b065-0bed9939f794}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source\Programs">
-      <UniqueIdentifier>{f4c04305-a5da-456b-921c-cebacdb5f3c0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
