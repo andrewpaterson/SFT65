@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "BaseLib/StringHelper.h"
 #include "BaseLib/GlobalDataTypesIO.h"
 #include "BaseLib/GlobalMemory.h"
 #include "BaseLib/Logger.h"
@@ -97,7 +98,7 @@ bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 
 	for (i = 1; i < argc; i++)
 	{
-		if (strcmp(argv[i], SFT_EMULATOR_ARGUMENT_FAST) == 0)
+		if (StringCompare(argv[i], SFT_EMULATOR_ARGUMENT_FAST) == 0)
 		{
 			mcRunner.SetFast(true);
 		}
