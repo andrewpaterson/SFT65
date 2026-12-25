@@ -1,7 +1,8 @@
 Status: in progress 2026-12-17 — Maki walking (Sprites) built, tested and debugged from the IDE, with its part of
 	steps 1, 2 and 5
-Next: step 1's keyboard, serial, SPI, heap and constructors, when a program wants them
-Waiting on the user: Q3 and Q4, then to be told to build more; Q5 is for the board
+Next: Circles (step 2), when I say so, then step 3's printf to the serial port; step 1's keyboard, SPI, heap and
+	constructors when a program wants them
+Waiting on the user: to be told to build more; Q5 is for the board
 
 Programs for the SFT board, built by the IDE
 ============================================
@@ -50,10 +51,10 @@ Steps
 3	printf and the other stdio calls (Q4).  Libc65 sends them to the HCP65's kernal, so the board needs its own way out:
 	the runtime an SFT program links.  A unit can tell which machine it is built for by __SFT65__ (or __HCP65__), which
 	the build defines from the platform.
-4	Andre65's Tide/Video: MainCircles and MainSprites.  The C is compiled as C++ (CConversions true, files named .cpp).
+4	Andre65's Tide/Video: MainCircles (MainSprites isn't brought over: Q3).  The C is compiled as C++ (CConversions true, files named .cpp).
 	Its assembly is in WDC's syntax and takes its parameters WDC's way, so what is still needed is written again, or in
 	C++.
-	Test: Maki's 64,000 pixels are the ones the WDC build draws.
+	Test: Circles' 64,000 pixels are the ones the WDC build draws.
 5	Done.  The image as Intel hex as well, for the programmer that writes the board's ROM and for the emulator's --rom.
 
 
@@ -63,8 +64,9 @@ Questions for the user
 Q1	Where should the programs live?  Answered 2026-12-17: in the SFT65 repository, Andre65 staying as it is.
 Q2	The compiler's runtime library, Libc65, is in HCP65.  Answered 2026-12-17: the programs need HCP65 checked out beside
 	SFT65; the emulator and its tests still don't.
-Q3	Which programs are brought over?  (a) Circles and Maki.  (b) Circles only.
+Q3	Which programs are brought over?  (a) Circles and Maki.  (b) Circles only.  Answered 2026-12-25: (b), as
+	Sprites has Maki walking already.
 Q4	Where should printf go?  (a) To the serial port, which the emulator can send to a file or a terminal.  (b) To the
-	screen, with Andre65's font.
+	screen, with Andre65's font.  Answered 2026-12-25: (a).
 Q5	For the board itself: does Maki walk without a tear?  The timer is taken to start with the picture, as Andre's video
 	design has it.  If a tear shows, BLANK_UNITS in SFTBoardStart.asm is the number to change.
