@@ -1,4 +1,3 @@
-#include <stdlib.h>
 #include "BaseLib/Logger.h"
 #include "BaseLib/GlobalMemoryAllocator.h"
 #include "StandardLib/ClassDefines.h"
@@ -22,10 +21,10 @@ DESTRUCTABLE(CSFTRefWindowFactory);
 public:
 	CSFTRefInput*	mpcInput;
 
-	void Init(CSFTRefInput* pcInput)
+	void Init(CSFTRefInput* pcInput, const char* szFrames)
 	{
 		PreInit();
-		CWinRefWindowFactory::Init(&gcMemoryAllocator, SFT_REF_WINDOW_WIDTH, SFT_REF_WINDOW_HEIGHT, getenv("SFT_EMULATOR_FRAMES"));
+		CWinRefWindowFactory::Init(&gcMemoryAllocator, SFT_REF_WINDOW_WIDTH, SFT_REF_WINDOW_HEIGHT, (char*)szFrames);
 		mpcInput = pcInput;
 		PostInit();
 	}
@@ -48,11 +47,10 @@ public:
 //
 // The emulator on WinRefLib's reference screen, drawn into memory with
 // nothing on any display and no sound, for checks to run it in.  It takes
-// the same arguments and SFT_EMULATOR_* variables as on screen, and is
-// run from the SFTEmulator directory the same way.  Keys are
-// pressed and the pointer moved only by SFT_EMULATOR_INPUT's script
-// (CSFTRefInput).  SFT_EMULATOR_FRAMES names a folder for every
-// SFT_REF_FRAME_INTERVALth picture of its window.
+// the same arguments as on screen, and is run from the SFTEmulator
+// directory the same way.  Keys are pressed and the pointer moved only
+// by --input's script (CSFTRefInput).  --frames names a folder for
+// every SFT_REF_FRAME_INTERVALth picture of its window.
 //
 //////////////////////////////////////////////////////////////////////////
 int __cdecl main(int argc, char* argv[])
@@ -66,9 +64,9 @@ int __cdecl main(int argc, char* argv[])
 		CSFTRefInput				cRefInput;
 
 		//Rooted while the emulator runs.  Its windows hold it too, so it's freed after the last of them.
-		pNativeFactory = OTMallocHeldByRoot<CSFTRefWindowFactory>(&cRefInput);
+		pNativeFactory = OTMallocHeldByRoot<CSFTRefWindowFactory>(&cRefInput, DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_FRAMES));
 		pNativeFactory->SetFrameInterval(SFT_REF_FRAME_INTERVAL);
-		cRefInput.Init(getenv("SFT_EMULATOR_INPUT"));
+		cRefInput.Init(DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_INPUT));
 		bResult = SFTEmulatorRun(&pNativeFactory, NULL, &cRefInput, "../../../CommonLibraries/Libraries/WinInputLib/xml", argc, argv);
 		cRefInput.Kill();
 		ORoot()->Remove(pNativeFactory);

@@ -7,7 +7,7 @@
 class CWindow;
 
 
-//SFTEmulatorRef's keyboard and mouse, which do what a script says: SFT_EMULATOR_INPUT's, so that a check can type, press the
+//SFTEmulatorRef's keyboard and mouse, which do what a script says: --input's, so that a check can type, press the
 //pads' keys and choose from the menus.  The script is words, each the milliseconds since the first update and what happens
 //then, in the order of their times:
 //

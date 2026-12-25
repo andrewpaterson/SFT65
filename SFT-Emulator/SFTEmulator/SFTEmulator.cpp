@@ -61,6 +61,7 @@ void CSFTEmulatorApp::Init(void)
 	mszROM.Init();
 	mszCard.Init();
 	mszKeepCard.Init();
+	miStopTime = -1;
 	memset(&msDialogLook, 0, sizeof(msDialogLook));
 	mbValid = false;
 	mbInputs = false;
@@ -94,6 +95,7 @@ bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 	const char*	szROM;
 	const char*	szCard;
 	const char*	szKeepCard;
+	const char*	szSeconds;
 	int			i;
 
 	for (i = 1; i < argc; i++)
@@ -109,6 +111,11 @@ bool CSFTEmulatorApp::ParseArguments(int argc, char* argv[])
 	if (szKeepCard)
 	{
 		mszKeepCard.Set(szKeepCard);
+	}
+	szSeconds = DebugLaunchValue(argc, argv, SFT_EMULATOR_ARGUMENT_SECONDS);
+	if (szSeconds)
+	{
+		miStopTime = (int64)atoi(szSeconds) * 1000;
 	}
 	return LoadROM(szROM ? szROM : SFT_EMULATOR_ROM) && (!szCard || InsertCard(szCard)) && JoinSerialLine(argc, argv) &&
 		   mcDebugger.ParseArguments(argc, argv) && (!mcDebugger.IsEnabled() || mcDebugger.Start(&mcDebugTarget));
@@ -220,7 +227,7 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 
 	OTMallocHeld<CEmulatorScreenDraw>(mpScreenDraw, (ARGB32)0);  //Coloured once there is a theme.
 	mpScreenDraw->SetScreen(mcSFT.GetVideo());
-	OTMallocHeld<CSFTEmulatorTick>(mpTick, this, &mcRunner);
+	OTMallocHeld<CSFTEmulatorTick>(mpTick, this, &mcRunner, miStopTime);
 	pBackground = OTMalloc<CClearCanvasDraw>(0);
 	OTMallocHeld<CWindow>(mpWindow, "SFT Emulator", pcNativeFactory, pcSoundFactory, mpTick, pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 	mpWindow->SetContinuous(true);  //The board runs and its screen changes without telling the window.
@@ -300,6 +307,7 @@ void CSFTEmulatorApp::Class(void)
 	U_String(mszROM);
 	U_String(mszCard);
 	U_String(mszKeepCard);
+	U_Int64(miStopTime);
 	M_Pointer(mpWindow);
 	M_Pointer(mpTheme);
 	U_Pointer(msDialogLook.pcTheme);

@@ -1,4 +1,3 @@
-#include <stdlib.h>
 #include "StandardLib/ClassDefines.h"
 #include "WindowLib/Window.h"
 #include "SFTEmulator.h"
@@ -8,14 +7,14 @@
 //
 //
 //////////////////////////////////////////////////////////////////////////
-void CSFTEmulatorTick::Init(CSFTEmulatorApp* pcApp, CSFTEmulatorRunner* pcRunner)
+void CSFTEmulatorTick::Init(CSFTEmulatorApp* pcApp, CSFTEmulatorRunner* pcRunner, int64 iStopTime)
 {
 	PreInit();
 
 	CWindowTick::Init();
 	mpcApp = pcApp;
 	mpcRunner = pcRunner;
-	miStopTime = getenv("SFT_EMULATOR_SECONDS") ? (int64)atoi(getenv("SFT_EMULATOR_SECONDS")) * 1000 : -1;
+	miStopTime = iStopTime;
 
 	PostInit();
 }

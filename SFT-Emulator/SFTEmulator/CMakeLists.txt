@@ -7,7 +7,7 @@
 #   cmake --build build/SFTEmulator
 #   cd SFT65/SFT-Emulator/SFTEmulator && ../../../build/SFTEmulator/SFTEmulator
 #
-# SFT_EMULATOR_SECONDS=n closes the window after n seconds.
+# --seconds n closes the window after n seconds.
 #
 # Add -DBASELIB_ASAN=ON for AddressSanitizer and LeakSanitizer.
 #

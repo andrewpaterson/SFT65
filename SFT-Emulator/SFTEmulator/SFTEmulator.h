@@ -38,6 +38,9 @@
 #define SFT_EMULATOR_ARGUMENT_CARD	DEBUG_ARGUMENT_CARD	//The SD card: an image of a whole one.  The file isn't changed.
 #define SFT_EMULATOR_ARGUMENT_KEEP	"--keep-card"	//A file the card is written to as the emulator closes.
 #define SFT_EMULATOR_ARGUMENT_GDI	"--gdi"			//The window drawn and presented through GDI (X11Lib on Linux), not Vulkan.
+#define SFT_EMULATOR_ARGUMENT_SECONDS	"--seconds"	//The window closes after that many seconds.
+#define SFT_EMULATOR_ARGUMENT_FRAMES	"--frames"	//SFTEmulatorRef: a folder pictures of its window are saved in.
+#define SFT_EMULATOR_ARGUMENT_INPUT	"--input"	//SFTEmulatorRef: the script of keys and the pointer (SFTRefInput.h).
 
 
 //The emulator: the SFT board in a window with a menu bar, which shows what the board's VGA connector does, as big as fits
@@ -60,6 +63,7 @@ protected:
 	CChars						mszROM;				//The file the ROM was read from.
 	CChars						mszCard;			//The SD card's, or empty.
 	CChars						mszKeepCard;		//--keep-card's file, or empty.
+	int64						miStopTime;			//--seconds, in milliseconds, or -1.
 	Ptr<CWindow>				mpWindow;
 	Ptr<CWindowTheme>			mpTheme;
 	SDialogLook					msDialogLook;

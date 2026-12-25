@@ -41,7 +41,7 @@ Steps
 	arrives before the last was read is lost: both happen at 115,200 baud to a program that isn't ready for them.
 6	The keyboard and the SNES pads.  BUILT 2026-12-17: the host's keys type on the board's keyboard and, by the
 	Controllers menu's mappings, press the pads' buttons too.  The pads' registers fill as the board fills them, a bit at
-	a time.  SFTEmulatorRef takes a script of keys and the pointer (SFT_EMULATOR_INPUT) to check them with.
+	a time.  SFTEmulatorRef takes a script of keys and the pointer (--input) to check them with.
 7	The SD card: a card image over SPI.  BUILT 2026-12-17: the port is modelled a clock at a time, as its two shift
 	registers and counter work, so a byte started too soon does what it does on the board.  The card is an SDHC one
 	(CMD0 to CMD59's, reads, writes and runs of them).  File > Insert, Save and Remove Card, --card and --keep-card.

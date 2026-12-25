@@ -24,11 +24,11 @@ the Andre65 repository.
 - Visual Studio: `SFT-Emulator/SFTEmulator.sln`, Release MSVC-x64.  TestSFTLib runs from its project folder.
 - The emulator runs from `SFT-Emulator/SFTEmulator`: `--rom <Intel hex>` (Maki without it), `--fast`, `--gdi`,
   `--card <image>`, `--keep-card <file>`, `--serial-out <file>`, `--serial-in <file>`, `--serial-tcp <port>`;
-  `SFT_EMULATOR_SECONDS=n` closes it after n seconds.  `--debug-tcp <port>`, `--debug-shm <name>`, `--debug-wait` and
+  `--seconds <n>` closes it after n seconds.  `--debug-tcp <port>`, `--debug-shm <name>`, `--debug-wait` and
   `--exit-on-detach` are for a debugger: HCP65-IDE's Debug > Attach to Emulator..., with a solution open whose
   configuration is for a W65C816 (HCP65Kernal.sln's Release|HCP65C816).
-  The Reference build, `SFTEmulatorRef`, draws in memory, for checks: `SFT_EMULATOR_FRAMES=<folder>` saves pictures of its
-  window and `SFT_EMULATOR_INPUT` presses keys and moves the pointer (`SFTRefInput.h`).
+  The Reference build, `SFTEmulatorRef`, draws in memory, for checks: `--frames <folder>` saves pictures of its
+  window and `--input <script>` presses keys and moves the pointer (`SFTRefInput.h`).
 - `Sprites/SFTSprites.sln` is built by HCP65-IDE (F5 debugs it in the emulator) or
   `hcp65build SFTSprites.sln -config "Release|SFT65C816"`, not by Visual Studio.  A board program's configurations are
   `SFT65C816`'s, and its project imports `SFTBoard/SFTBoard.props`, the board's ROM layout.  F5 starts the SFT
