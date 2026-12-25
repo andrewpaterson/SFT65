@@ -10,7 +10,7 @@
 #include "StandardLib/ClassDefines.h"
 #include "StandardLib/Objects.h"
 #include "SupportLib/FontColours.h"
-#include "EmulatorLib/EmulatorFont.h"
+#include "SupportLib/TrueTypeFontFactory.h"
 #include "WindowLib/ClearCanvasDraw.h"
 #include "WindowLib/GridContainer.h"
 #include "WindowLib/JewelImageGenerator.h"
@@ -227,7 +227,7 @@ bool CSFTEmulatorApp::MakeWindow(CNativeWindowFactory* pcNativeFactory, CNativeS
 	mpWindow->SetPartialRedraw(true);
 
 	//The font is white and coloured as it is drawn.
-	pWhite = GenerateEmulatorFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
+	pWhite = ReadTrueTypeFont("Resources/InterVariable.ttf", "Inter 13px", 13.0f, mpWindow->GetColourOrder());
 	if (pWhite.IsNull())
 	{
 		return false;
